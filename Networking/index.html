@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Network Sketchbook</title>
+  <meta name="description" content="Learn computer networking from zero to wizard — in sketches, 3D models and plain words. From 'what is a network?' to BGP, NAT, QUIC, WebRTC and cloud-scale design.">
+  <meta name="theme-color" content="#fff8e7">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%93%A6%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Patrick+Hand&family=Permanent+Marker&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=20261204">
+  <script>
+    // pick the theme before first paint so there is no flash
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem('ns-theme'); } catch (e) {}
+      if (t !== 'light' && t !== 'dark') {
+        t = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      }
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+</head>
+<body>
+  <!-- hand-drawn wobble filter used by some sketches -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <filter id="wobble"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="3"/></filter>
+  </svg>
+
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="topbar">
+    <a class="home-link" href="../index.html" title="All explainers">← <span>All explainers</span></a>
+    <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open chapters" aria-expanded="false">☰</button>
+    <a class="logo" href="#/" aria-label="Network Sketchbook home">
+      <span class="logo-pip" aria-hidden="true">📦</span>
+      <span class="logo-text">Network <b>Sketchbook</b></span>
+    </a>
+    <div class="top-progress" title="Chapters explored">
+      <span class="tp-bar"><i id="tpFill"></i></span><span id="tpText">0/29</span>
+    </div>
+    <button class="icon-btn theme-btn" id="themeBtn" aria-label="Switch day / night">🌙</button>
+  </header>
+
+  <div class="layout">
+    <nav class="sidebar" id="sidebar" aria-label="Chapters"></nav>
+    <div class="scrim" id="scrim"></div>
+    <main id="main" tabindex="-1"></main>
+  </div>
+
+  <div id="confetti" aria-hidden="true"></div>
+
+  <!-- libraries (pinned versions) -->
+  <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/geometries/RoundedBoxGeometry.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/environments/RoomEnvironment.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/roughjs@4.6.6/bundled/rough.js"></script>
+
+  <!-- core -->
+  <script src="js/kit.js?v=20261204"></script>
+  <script src="js/stage.js?v=20261204"></script>
+  <script src="js/sketch.js?v=20261204"></script>
+  <script src="js/ui.js?v=20261204"></script>
+
+  <!-- chapters -->
+  <script src="js/chapters/c01-hello.js?v=20261204"></script>
+  <script src="js/chapters/c02-hardware.js?v=20261204"></script>
+  <script src="js/chapters/c03-wireless.js?v=20261204"></script>
+  <script src="js/chapters/c04-shapes.js?v=20261204"></script>
+  <script src="js/chapters/c05-addresses.js?v=20261204"></script>
+  <script src="js/chapters/c06-osi.js?v=20261204"></script>
+  <script src="js/chapters/c07-tcpudp.js?v=20261204"></script>
+  <script src="js/chapters/c08-dhcpdns.js?v=20261204"></script>
+  <script src="js/chapters/c09-nat.js?v=20261204"></script>
+  <script src="js/chapters/c10-routing.js?v=20261204"></script>
+  <script src="js/chapters/c11-journey.js?v=20261204"></script>
+  <script src="js/chapters/c18-homenet.js?v=20261204"></script>
+  <script src="js/chapters/c19-email.js?v=20261204"></script>
+  <script src="js/chapters/c20-streaming.js?v=20261204"></script>
+  <script src="js/chapters/c21-smarthome.js?v=20261204"></script>
+  <script src="js/chapters/c22-p2p.js?v=20261204"></script>
+  <script src="js/chapters/c12-protocols.js?v=20261204"></script>
+  <script src="js/chapters/c13-security.js?v=20261204"></script>
+  <script src="js/chapters/c23-privacy.js?v=20261204"></script>
+  <script src="js/chapters/c24-webapps.js?v=20261204"></script>
+  <script src="js/chapters/c14-games.js?v=20261204"></script>
+  <script src="js/chapters/c15-scale.js?v=20261204"></script>
+  <script src="js/chapters/c25-cloud.js?v=20261204"></script>
+  <script src="js/chapters/c26-office.js?v=20261204"></script>
+  <script src="js/chapters/c27-monitoring.js?v=20261204"></script>
+  <script src="js/chapters/c16-toolbox.js?v=20261204"></script>
+  <script src="js/chapters/c28-governance.js?v=20261204"></script>
+  <script src="js/chapters/c29-future.js?v=20261204"></script>
+  <script src="js/chapters/c17-world.js?v=20261204"></script>
+
+  <script src="js/home.js?v=20261204"></script>
+  <script src="js/app.js?v=20261204"></script>
+</body>
+</html>

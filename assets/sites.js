@@ -345,5 +345,20 @@ window.SITES = [
     minutes: 180,
   },
 
+  {
+    id: "network-sketchbook",
+    title: "Network Sketchbook",
+    path: "Networking/index.html",
+    category: "networking",
+    topic: "Networking",
+    format: "Interactive guide · 29 chapters",
+    description:
+      "Computer networking from zero to wizard, in sketches, 3D models and plain words: devices and cables, Wi-Fi and 5G, MAC/IP/ports, " +
+      "the OSI layers, TCP vs UDP, DHCP and DNS, NAT, routing and BGP, security, games, streaming, P2P, cloud networks, monitoring and the future.",
+    tags: ["networking", "network", "beginners", "internet", "packets", "hardware", "switch", "router", "modem", "wi-fi", "wireless", "bluetooth", "5g", "satellite", "topology", "mac address", "ip address", "ipv6", "ports", "osi model", "tcp", "udp", "handshake", "dhcp", "dns", "nat", "routing", "bgp", "quic", "webrtc", "vpn", "firewall", "cdn", "p2p", "cloud", "monitoring", "3d"],
+    added: "2026-12-04",
+    minutes: 300,
+  },
+
   // ↓↓↓ ADD NEW SITES HERE ↓↓↓
 ];
