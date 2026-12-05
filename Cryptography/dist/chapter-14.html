@@ -5,12 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ch 14: TLS and HTTPS: Putting It All Together · CryptoSketch</title>
 <meta name="description" content="In about 100 milliseconds, your browser and a server on another continent run almost everything from Chapters 4 to 13. Let’s watch it happen in slow motion.">
-<meta name="theme-color" content="#fdf8ee">
+<meta name="theme-color" content="#fff8ef" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#120c2e" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🔐</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Patrick+Hand&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=86fb719f26">
+<link rel="stylesheet" href="assets/css/style.css?v=f350f38ed5">
 <script>try{var t=localStorage.getItem('cs-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body class="page-chapter world-ocean">
@@ -520,12 +521,12 @@ ctx = ssl.create_default_context()      <span class="hljs-comment"># verifies ce
 </article>
 </div>
 </main>
-<footer class="site-foot"><p>✏️ <b>CryptoSketch</b> · every word comes from <i>Cryptography, Explained</i> · built with doodles, real crypto (Web Crypto API) and too much coffee ☕</p><p><a href="index.html">Home</a> · <a href="start.html">Start</a> · <a href="shorts.html">Shorts</a> · <a href="chapter-20.html">Cheat sheet</a> · <a href="chapter-21.html">Glossary</a></p></footer>
+<footer class="site-foot"><p>✏️ <b>CryptoSketch</b> · every word comes from <i>Cryptography, Explained</i> · built with doodles, real crypto (Web Crypto API) and too much coffee ☕</p><p><a href="index.html">Home</a> · <a href="start.html">Start</a> · <a href="shorts.html">Shorts</a> · <a href="chapter-21.html">Cheat sheet</a> · <a href="chapter-22.html">Glossary</a></p></footer>
 <script>window.PAGE={"ch":14,"title":"TLS and HTTPS: Putting It All Together","quiz":[{"q":"Which handshake message proves the server holds its certificate’s private key?","o":["ClientHello","ServerHello","CertificateVerify","EncryptedExtensions"],"a":2,"why":"A signature over the whole handshake. Mallory can copy the certificate but can’t make this signature."},{"q":"In TLS_AES_256_GCM_SHA384, what is SHA-384 used for?","o":["Bulk encryption","HKDF and the transcript hash","The certificate signature","Compression"],"a":1,"why":"TLS 1.3 suites name only the AEAD and the hash for key derivation."},{"q":"A full TLS 1.3 handshake takes how many round trips?","o":["0","1","2","3"],"a":1,"why":"One round trip (TLS 1.2 needed two). Resumption with 0-RTT can send data immediately."},{"q":"HSTS protects against…","o":["quantum computers","being downgraded to plain HTTP","expired certificates","weak passwords"],"a":1,"why":"It tells the browser: always use HTTPS for this site, even if someone links to http://."}],"fragment":"handshake","secs":["s-14-1","s-14-2","s-14-3","s-14-4","s-14-5","s-14-6","s-14-7","s-14-8","s-14-9","s-14-10","s-14-11","s-14-12","s-14-13","s-14-14","s-14-15","s-14-16"]};</script>
-<script src="assets/vendor/rough.js?v=86fb719f26"></script>
-<script src="assets/js/site-data.js?v=86fb719f26"></script>
-<script src="assets/js/core.js?v=86fb719f26"></script>
-<script src="assets/js/doodles.js?v=86fb719f26"></script>
-<script src="assets/js/widgets-d.js?v=86fb719f26"></script>
+<script src="assets/vendor/rough.js?v=f350f38ed5"></script>
+<script src="assets/js/site-data.js?v=f350f38ed5"></script>
+<script src="assets/js/core.js?v=f350f38ed5"></script>
+<script src="assets/js/doodles.js?v=f350f38ed5"></script>
+<script src="assets/js/widgets-d.js?v=f350f38ed5"></script>
 </body>
 </html>

@@ -19,15 +19,18 @@
     5-colour triadic-ish set used to colour-code the chapters.
 */
 :root{
-  --paper:#FBF7EE; --paper-2:#F4EDDF; --card:#FFFDF8; --grid:rgba(46,74,158,.075);
-  --ink:#26242E; --sub:#5E5A6B; --line:#DCD1BD; --margin:#E9A9A0;
-  --pen:#2E4A9E;
-  --coral:#CF4F33; --teal:#1C8574; --sun:#E0A800; --grape:#7449B0; --sky:#2F6FC9;
-  --coral-t:#FBE2DA; --teal-t:#DAF1EB; --sun-t:#FFF2B8; --grape-t:#ECE2F8; --sky-t:#DFEAFB;
-  --hl:rgba(255,214,51,.55);
-  --sticky:#FFF0A6; --sticky-ink:#3A3320; --tape:rgba(214,196,150,.62);
-  --term:#1F2033; --term-ink:#E9E7F5; --term-dim:#9C9AB8;
-  --shadow:0 1px 0 rgba(0,0,0,.04), 0 10px 24px -14px rgba(60,45,20,.38);
+  --paper:#FFF9EC; --paper-2:#FFF1DA; --card:#FFFDF8; --grid:rgba(96,64,230,.075);
+  --ink:#231C3A; --sub:#5A5370; --line:#E3D2F0; --margin:#FF9FB8;
+  --pen:#3536C9;
+  --coral:#D61F45; --teal:#007D66; --sun:#FFB300; --grape:#7426D9; --sky:#0F62DB; --pink:#C8197A;
+  --sun-ink:#8F6200;
+  --coral-t:#FFDDE4; --teal-t:#C6F4E7; --sun-t:#FFEC9E; --grape-t:#E9DAFF; --sky-t:#D4E6FF; --pink-t:#FFDDF0;
+  --hl:rgba(255,226,0,.62);
+  --sticky:#FFF27A; --sticky-ink:#3A3320; --tape:rgba(255,120,190,.38);
+  --term:#1A1238; --term-ink:#F0ECFF; --term-dim:#A59CD6;
+  --shadow:0 1px 0 rgba(0,0,0,.04), 0 12px 26px -14px rgba(90,40,170,.38);
+  --glow-a:rgba(255,46,154,.16); --glow-b:rgba(0,194,224,.16); --glow-c:rgba(139,61,255,.13);
+  --st-1:#FFF27A; --st-2:#FFC9E6; --st-3:#BDF5E0; --st-4:#CFE3FF;
   --f-hand:"Caveat","Patrick Hand","Comic Sans MS",cursive;
   --f-note:"Patrick Hand","Caveat","Comic Sans MS",cursive;
   --f-body:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;
@@ -36,27 +39,33 @@
   color-scheme:light;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --paper:#1B1A21; --paper-2:#23222B; --card:#25242E; --grid:rgba(255,255,255,.035);
-  --ink:#ECE7DC; --sub:#ABA5B8; --line:#3B3946; --margin:#6E3A36;
-  --pen:#9DB3F5;
-  --coral:#F2896D; --teal:#52C9B1; --sun:#FFD24A; --grape:#BB9CF2; --sky:#7AABF5;
-  --coral-t:#3D2622; --teal-t:#173731; --sun-t:#3A3219; --grape-t:#2E2541; --sky-t:#1D2A42;
-  --hl:rgba(255,210,74,.28);
-  --sticky:#3B3520; --sticky-ink:#F4EBCB; --tape:rgba(200,185,140,.30);
-  --term:#121220; --term-ink:#E9E7F5; --term-dim:#8E8CAA;
-  --shadow:0 12px 26px -16px rgba(0,0,0,.8);
+  --paper:#130F24; --paper-2:#1B1633; --card:#1F1A3A; --grid:rgba(170,150,255,.06);
+  --ink:#F2EEFF; --sub:#B8B0D8; --line:#3A3266; --margin:#7A2E5A;
+  --pen:#9AACFF;
+  --coral:#FF6B86; --teal:#2EE0B8; --sun:#FFD23F; --grape:#C29BFF; --sky:#6CB2FF; --pink:#FF6EC0;
+  --sun-ink:#FFD23F;
+  --coral-t:#3E1428; --teal-t:#0C3A33; --sun-t:#3A300C; --grape-t:#2C1C55; --sky-t:#132C57; --pink-t:#40123A;
+  --hl:rgba(255,210,63,.32);
+  --sticky:#43390A; --sticky-ink:#FFF4C2; --tape:rgba(255,110,192,.30);
+  --term:#0D0A1E; --term-ink:#F0ECFF; --term-dim:#9C94C8;
+  --shadow:0 12px 28px -16px rgba(0,0,0,.85);
+  --glow-a:rgba(255,92,184,.20); --glow-b:rgba(63,224,247,.14); --glow-c:rgba(176,124,255,.20);
+  --st-1:#43390A; --st-2:#4A1638; --st-3:#0D3E35; --st-4:#162F5E;
   color-scheme:dark;
 }}
 :root[data-theme="dark"]{
-  --paper:#1B1A21; --paper-2:#23222B; --card:#25242E; --grid:rgba(255,255,255,.035);
-  --ink:#ECE7DC; --sub:#ABA5B8; --line:#3B3946; --margin:#6E3A36;
-  --pen:#9DB3F5;
-  --coral:#F2896D; --teal:#52C9B1; --sun:#FFD24A; --grape:#BB9CF2; --sky:#7AABF5;
-  --coral-t:#3D2622; --teal-t:#173731; --sun-t:#3A3219; --grape-t:#2E2541; --sky-t:#1D2A42;
-  --hl:rgba(255,210,74,.28);
-  --sticky:#3B3520; --sticky-ink:#F4EBCB; --tape:rgba(200,185,140,.30);
-  --term:#121220; --term-ink:#E9E7F5; --term-dim:#8E8CAA;
-  --shadow:0 12px 26px -16px rgba(0,0,0,.8);
+  --paper:#130F24; --paper-2:#1B1633; --card:#1F1A3A; --grid:rgba(170,150,255,.06);
+  --ink:#F2EEFF; --sub:#B8B0D8; --line:#3A3266; --margin:#7A2E5A;
+  --pen:#9AACFF;
+  --coral:#FF6B86; --teal:#2EE0B8; --sun:#FFD23F; --grape:#C29BFF; --sky:#6CB2FF; --pink:#FF6EC0;
+  --sun-ink:#FFD23F;
+  --coral-t:#3E1428; --teal-t:#0C3A33; --sun-t:#3A300C; --grape-t:#2C1C55; --sky-t:#132C57; --pink-t:#40123A;
+  --hl:rgba(255,210,63,.32);
+  --sticky:#43390A; --sticky-ink:#FFF4C2; --tape:rgba(255,110,192,.30);
+  --term:#0D0A1E; --term-ink:#F0ECFF; --term-dim:#9C94C8;
+  --shadow:0 12px 28px -16px rgba(0,0,0,.85);
+  --glow-a:rgba(255,92,184,.20); --glow-b:rgba(63,224,247,.14); --glow-c:rgba(176,124,255,.20);
+  --st-1:#43390A; --st-2:#4A1638; --st-3:#0D3E35; --st-4:#162F5E;
   color-scheme:dark;
 }
 .c-coral{--c:var(--coral);--ct:var(--coral-t)} .c-teal{--c:var(--teal);--ct:var(--teal-t)}
@@ -347,6 +356,39 @@ footer{max-width:780px;margin:40px auto 0;text-align:center;font-family:var(--f-
   .sticky{transform:none!important;padding:24px 18px 16px}
 }
 @media print{.topbar,nav.toc,.totop,.cta,.pcards,.index-title,.index-sub{display:none}.layout{display:block}body{background:#fff}}
+
+/* ===== Vibrant theme layer ===== */
+.c-sun{--c-ink:var(--sun-ink);--on-c:#2A2200}
+body{background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px),
+  radial-gradient(900px 560px at -6% -4%,var(--glow-a),transparent 65%),radial-gradient(820px 560px at 106% 6%,var(--glow-b),transparent 65%),
+  radial-gradient(1000px 760px at 50% 110%,var(--glow-c),transparent 65%);
+  background-size:28px 28px,28px 28px,auto,auto,auto;background-attachment:scroll,scroll,fixed,fixed,fixed}
+.topbar{border-bottom:0}
+.topbar::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:3px;background:linear-gradient(90deg,var(--coral),var(--sun),var(--teal),var(--sky),var(--grape),var(--pink));opacity:.85}
+.pencil{bottom:-3px;z-index:1}
+.pencil i{background:repeating-linear-gradient(90deg,var(--coral) 0 14px,var(--sun) 14px 28px,var(--teal) 28px 42px,var(--sky) 42px 56px,var(--grape) 56px 70px,var(--pink) 70px 84px)}
+.brand span{background:linear-gradient(90deg,var(--coral),var(--pink),var(--grape));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero h1 em{background:linear-gradient(90deg,var(--pen),var(--grape),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+.kicker{color:var(--pink)}
+.stats li{background:var(--card);border-color:color-mix(in srgb,var(--grape) 35%,var(--line))}
+.stats li:nth-child(4n+1) b{color:var(--pen)} .stats li:nth-child(4n+2) b{color:var(--pink)} .stats li:nth-child(4n+3) b{color:var(--teal)} .stats li:nth-child(4n+4) b{color:var(--grape)}
+.btn.primary{background:linear-gradient(135deg,var(--pen),var(--grape) 60%,var(--pink));color:var(--paper)}
+.btn.alt{background:linear-gradient(135deg,var(--st-1),var(--st-2))}
+.tbtn[aria-pressed="true"]{background:linear-gradient(135deg,var(--st-1),var(--st-2))}
+.pcard{background:linear-gradient(160deg,var(--ct),color-mix(in srgb,var(--c) 16%,var(--ct)));box-shadow:4px 4px 0 var(--c)}
+.pcard b,.toc-part ol a span{color:var(--c-ink,var(--c))}
+.part-head{background:linear-gradient(135deg,var(--ct) 10%,color-mix(in srgb,var(--c) 24%,var(--card)));box-shadow:7px 7px 0 var(--c)}
+.part-doodle{border-style:solid;border-width:3px;box-shadow:0 0 0 6px color-mix(in srgb,var(--c) 18%,transparent)}
+.sec h2 .num{color:var(--on-c,var(--paper))}
+.sec h2{text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--c,var(--pen)) 55%,transparent);text-decoration-thickness:4px;text-underline-offset:8px;text-decoration-skip-ink:none}
+.sticky{background:var(--sticky)}
+.sec:nth-of-type(4n+1) .sticky{--sticky:var(--st-1)} .sec:nth-of-type(4n+2) .sticky{--sticky:var(--st-2)}
+.sec:nth-of-type(4n+3) .sticky{--sticky:var(--st-3)} .sec:nth-of-type(4n+4) .sticky{--sticky:var(--st-4)}
+.stamp.warn{color:var(--sun-ink);border-color:var(--sun);filter:none}
+.widget{background:linear-gradient(160deg,var(--card) 55%,color-mix(in srgb,var(--c,var(--pen)) 10%,var(--card)))}
+.myth .r{background:linear-gradient(135deg,var(--teal-t),color-mix(in srgb,var(--sky) 12%,var(--card)))}
+.myth .m{background:linear-gradient(135deg,var(--coral-t),var(--pink-t))}
+.toc-part-link:hover{background:linear-gradient(90deg,var(--ct),transparent)}
 </style>
 </head>
 <body>
@@ -411,7 +453,7 @@ footer{max-width:780px;margin:40px auto 0;text-align:center;font-family:var(--f-
     <div class="tldr-banner" id="bigpicture"><span>📌 Big-picture mode: only the "In plain words" notes are showing.</span><button class="tbtn" id="tldrOff">Show everything</button></div>
     <section class="part c-sky" id="intro">{{INTRO}}</section>
     {{BODY}}
-    <footer>Made from <em>PQC: The Complete Practical Guide (Plain-Language Edition)</em>. Status as of mid-2026: re-check versions and draft statuses before production decisions. ✎</footer>
+    <footer>Made from <em>PQC: The Complete Practical Guide (Plain-Language Edition)</em>. Facts checked on 5 December 2026: re-check versions and draft statuses before production decisions. ✎</footer>
   </div>
 </main>
 </div>

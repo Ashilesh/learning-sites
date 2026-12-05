@@ -139,8 +139,8 @@
   W.paint = {
     title: 'Mix a secret colour in public', chip: '🎨 Paint lab', xp: 30, sub: 'Mixing paint is easy; un-mixing is impossible. Pick secret colours for Alice and Bob, then exchange the mixtures in public.',
     init(el, api) {
-      const SW = ['#ef476f', '#118ab2', '#06d6a0', '#8338ec', '#fb8500', '#2b2d42', '#ff8fab', '#7c4d2b'];
-      const Y = [255, 209, 102];
+      const SW = ['#ff2e74', '#0096ff', '#00d68f', '#8b2cff', '#ff7a00', '#1d1340', '#ff6fa5', '#7c4d2b'];
+      const Y = [255, 204, 0];
       const toRgb = (hx) => [1, 3, 5].map((i) => parseInt(hx.slice(i, i + 2), 16));
       const css = (c) => `rgb(${c.map((x) => Math.round(x)).join(',')})`;
       const mix = (...cs) => [0, 1, 2].map((i) => cs.reduce((a, c) => a + c[i], 0) / cs.length);

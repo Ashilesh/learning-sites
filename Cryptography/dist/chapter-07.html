@@ -5,12 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ch 7: Message Authentication Codes: Tamper-Proof Seals · CryptoSketch</title>
 <meta name="description" content="Mallory can change a message AND recompute its hash. So how does your server know a webhook really came from GitHub?">
-<meta name="theme-color" content="#fdf8ee">
+<meta name="theme-color" content="#fff8ef" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#120c2e" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🔐</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Patrick+Hand&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=86fb719f26">
+<link rel="stylesheet" href="assets/css/style.css?v=f350f38ed5">
 <script>try{var t=localStorage.getItem('cs-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body class="page-chapter world-coral">
@@ -266,12 +267,12 @@ fake = hmac.new(secret_key, <span class="hljs-string">b&quot;Transfer $9999 to M
 </article>
 </div>
 </main>
-<footer class="site-foot"><p>✏️ <b>CryptoSketch</b> · every word comes from <i>Cryptography, Explained</i> · built with doodles, real crypto (Web Crypto API) and too much coffee ☕</p><p><a href="index.html">Home</a> · <a href="start.html">Start</a> · <a href="shorts.html">Shorts</a> · <a href="chapter-20.html">Cheat sheet</a> · <a href="chapter-21.html">Glossary</a></p></footer>
+<footer class="site-foot"><p>✏️ <b>CryptoSketch</b> · every word comes from <i>Cryptography, Explained</i> · built with doodles, real crypto (Web Crypto API) and too much coffee ☕</p><p><a href="index.html">Home</a> · <a href="start.html">Start</a> · <a href="shorts.html">Shorts</a> · <a href="chapter-21.html">Cheat sheet</a> · <a href="chapter-22.html">Glossary</a></p></footer>
 <script>window.PAGE={"ch":7,"title":"Message Authentication Codes: Tamper-Proof Seals","quiz":[{"q":"Why is hash(key + message) a bad MAC?","o":["It is too slow","Length-extension attacks","It needs a public key","It is not deterministic"],"a":1,"why":"With Merkle–Damgård hashes, an attacker can append data and compute a valid hash without the key. Use HMAC."},{"q":"Comparing tags with a normal == is risky because…","o":["it is slow","it leaks timing, byte by byte","it ignores case","it uses floating point"],"a":1,"why":"An early mismatch returns faster. Use constant-time comparison like hmac.compare_digest."},{"q":"The correct way to combine a cipher and a MAC is…","o":["MAC-then-Encrypt","Encrypt-and-MAC","Encrypt-then-MAC","Hash-then-Encode"],"a":2,"why":"Encrypt-then-MAC rejects tampered data before decrypting. Better still: use an AEAD."},{"q":"What can a MAC NOT give you?","o":["Integrity","Authenticity","Non-repudiation","Tamper detection"],"a":2,"why":"Both sides hold the same key, so Bob could have made the tag himself. For public proof you need a signature."}],"fragment":"seal","secs":["s-7-1","s-7-2","s-7-3","s-7-4","s-7-5","s-7-6","s-7-7","s-7-8"]};</script>
-<script src="assets/vendor/rough.js?v=86fb719f26"></script>
-<script src="assets/js/site-data.js?v=86fb719f26"></script>
-<script src="assets/js/core.js?v=86fb719f26"></script>
-<script src="assets/js/doodles.js?v=86fb719f26"></script>
-<script src="assets/js/widgets-b.js?v=86fb719f26"></script>
+<script src="assets/vendor/rough.js?v=f350f38ed5"></script>
+<script src="assets/js/site-data.js?v=f350f38ed5"></script>
+<script src="assets/js/core.js?v=f350f38ed5"></script>
+<script src="assets/js/doodles.js?v=f350f38ed5"></script>
+<script src="assets/js/widgets-b.js?v=f350f38ed5"></script>
 </body>
 </html>

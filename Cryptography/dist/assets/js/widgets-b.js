@@ -486,7 +486,7 @@
       const pw = h('input', { type: 'text', value: 'P@ssw0rd!', autocomplete: 'off', spellcheck: 'false' }); const out = h('div', { class: 'w-out big' });
       const run = debounce(async () => {
         const x = hex(await sha('SHA-1', pw.value)).toUpperCase();
-        out.innerHTML = `SHA-1 = <b><span style="background:var(--sun);color:#2b2d42;padding:0 3px;border-radius:4px">${x.slice(0, 5)}</span>${x.slice(5)}</b><br>📤 Sent to the service: <b>${x.slice(0, 5)}</b> (just 5 characters)<br>📥 It replies with hundreds of leaked hashes starting with ${x.slice(0, 5)}…<br>🔒 Your browser checks for <b>${x.slice(5, 12)}…</b> locally. The service never learns your password or even its full hash.`;
+        out.innerHTML = `SHA-1 = <b><span style="background:var(--sun);color:#1d1340;padding:0 3px;border-radius:4px">${x.slice(0, 5)}</span>${x.slice(5)}</b><br>📤 Sent to the service: <b>${x.slice(0, 5)}</b> (just 5 characters)<br>📥 It replies with hundreds of leaked hashes starting with ${x.slice(0, 5)}…<br>🔒 Your browser checks for <b>${x.slice(5, 12)}…</b> locally. The service never learns your password or even its full hash.`;
         api.done('Understood k-anonymity');
       }, 150);
       pw.addEventListener('input', run); el.append(field('Password', pw), out); run();

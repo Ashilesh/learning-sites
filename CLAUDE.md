@@ -35,6 +35,8 @@ helm-visualizer/    Helm Topology (interactive tool: real Helm compiled to WebAs
                     means recomputing that hash. Home link is a dashed .home-link first in .topbar.
 OS/                 OS Sketchbook (index + 12 chapter pages + css/ + js/, three.js vendored). Header + chapter drawer
                     are built by js/core.js (CHAPTERS): the dashed .home-link lives there, not in each page.
+IOT/                IoT Sketchbook (single page + css/ + js/, three.js r128 from a CDN). Chapters register via IOT.add()
+                    in js/ch*.js; IOT.boot (js/core.js) builds them and the #toc. Home link is a dashed .home-link first in .topbar.
 <TOPIC>/            ← new sub-sites go in their own top-level folder
 ```
 
@@ -66,9 +68,9 @@ Use relative paths only (no leading `/`) so it works at both `user.github.io/` a
 
 ## Existing categories (ids)
 
-security, networking, systems, web, data, ai, cloud, architecture, algorithms, quantum, graphics
-(Only `security`, `networking`, `systems`, `web`, `cloud`, `architecture`, `quantum` and `graphics` currently have sites.
-`architecture` is shown as "System Design".)
+security, networking, systems, iot, web, data, ai, cloud, architecture, algorithms, quantum, graphics
+(Only `security`, `networking`, `systems`, `iot`, `web`, `cloud`, `architecture`, `quantum` and `graphics` currently have sites.
+`architecture` is shown as "System Design"; `iot` as "IoT & Electronics".)
 
 ## Theme
 

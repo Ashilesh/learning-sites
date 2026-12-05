@@ -2,7 +2,7 @@
 (() => {
   'use strict';
   const { h } = window.CS;
-  const C = { sun: '#ffd166', coral: '#ef476f', mint: '#06d6a0', ocean: '#118ab2', grape: '#8338ec', orange: '#fb8500', sky: '#a2d2ff', pink: '#ffafcc', skin: '#ffd9b8', skin2: '#e0a878', skin3: '#9a6643', hair: '#5a3825', dark: '#2b2d42', paper: '#fffdf7' };
+  const C = { sun: '#ffcc00', coral: '#ff2e74', mint: '#00d68f', ocean: '#0096ff', grape: '#8b2cff', orange: '#ff7a00', sky: '#8fd0ff', pink: '#ff9ec4', skin: '#ffd9b8', skin2: '#e0a878', skin3: '#9a6643', hair: '#5a3825', dark: '#1d1340', paper: '#fffdf9' };
 
   function pen(svg, seed = 1) {
     const rc = rough.svg(svg);

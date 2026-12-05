@@ -525,7 +525,7 @@
     title: 'A wall of lava lamps', chip: '🌋 Entropy', xp: 10, sub: 'Cloudflare photographs ~100 lava lamps and mixes the chaos into its random number generators. Snap a “photo” of these blobs and hash it.',
     init(el, api) {
       const n = 8, svg = h('svg', { viewBox: '0 0 400 170', style: 'width:100%;max-width:520px;color:var(--ink)' });
-      const cols = ['#ef476f', '#ffd166', '#06d6a0', '#118ab2', '#8338ec', '#fb8500', '#ff8fab', '#7ee8c6'];
+      const cols = ['#ff2e74', '#ffcc00', '#00d68f', '#0096ff', '#8b2cff', '#ff7a00', '#ff6fa5', '#4dffc3'];
       const blobs = [];
       for (let i = 0; i < n; i++) {
         const x = 20 + i * 48;

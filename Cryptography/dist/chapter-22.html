@@ -5,12 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ch 22: Glossary · CryptoSketch</title>
 <meta name="description" content="Every term in the guide, decoded. Flip the flashcards and find out how many you know cold.">
-<meta name="theme-color" content="#fdf8ee">
+<meta name="theme-color" content="#fff8ef" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#120c2e" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🔐</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Patrick+Hand&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=86fb719f26">
+<link rel="stylesheet" href="assets/css/style.css?v=f350f38ed5">
 <script>try{var t=localStorage.getItem('cs-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body class="page-chapter world-grape">
@@ -74,6 +75,10 @@
 <td>Advanced Encryption Standard, the world&#39;s most-used symmetric block cipher</td>
 </tr>
 <tr>
+<td><strong>AES-KW (key wrap)</strong></td>
+<td>Authenticated encryption mode for encrypting one key with another</td>
+</tr>
+<tr>
 <td><strong>ALPN</strong></td>
 <td>TLS extension for choosing the application protocol (HTTP/2, HTTP/1.1)</td>
 </tr>
@@ -84,6 +89,10 @@
 <tr>
 <td><strong>ARQC</strong></td>
 <td>Authorization Request Cryptogram: the one-time MAC a payment chip computes for each transaction</td>
+</tr>
+<tr>
+<td><strong>Ascon</strong></td>
+<td>NIST&#39;s lightweight AEAD and hash family for small devices (SP 800-232, 2025)</td>
 </tr>
 <tr>
 <td><strong>ASN.1 / DER</strong></td>
@@ -124,6 +133,10 @@
 <tr>
 <td><strong>Block cipher</strong></td>
 <td>Encrypts fixed-size blocks (AES uses 16 bytes)</td>
+</tr>
+<tr>
+<td><strong>BLS signature</strong></td>
+<td>Pairing-based signature scheme whose signatures can be added together into one</td>
 </tr>
 <tr>
 <td><strong>Brute force</strong></td>
@@ -170,12 +183,20 @@
 <td>Encrypted, unreadable data</td>
 </tr>
 <tr>
+<td><strong>Cold boot attack</strong></td>
+<td>Reading encryption keys out of a computer&#39;s memory shortly after power-off</td>
+</tr>
+<tr>
 <td><strong>Collision</strong></td>
 <td>Two different inputs with the same hash</td>
 </tr>
 <tr>
 <td><strong>Constant time</strong></td>
 <td>Code whose running time doesn&#39;t depend on secret values</td>
+</tr>
+<tr>
+<td><strong>Content Credentials (C2PA)</strong></td>
+<td>Signed manifest in an image or video recording who made it and how it was edited</td>
 </tr>
 <tr>
 <td><strong>CRL</strong></td>
@@ -286,6 +307,10 @@
 <td>Unforgeability under chosen-message attack: the standard security goal for MACs and signatures</td>
 </tr>
 <tr>
+<td><strong>Fault injection</strong></td>
+<td>Glitching a chip (voltage, clock, laser) so it miscalculates and leaks secrets</td>
+</tr>
+<tr>
 <td><strong>Feistel network</strong></td>
 <td>Cipher design that splits the block in two and mixes one half into the other each round (DES)</td>
 </tr>
@@ -302,12 +327,20 @@
 <td>Stealing a long-term key later doesn&#39;t expose past sessions</td>
 </tr>
 <tr>
+<td><strong>Garbled circuit</strong></td>
+<td>Yao&#39;s technique for two parties to compute a function on private inputs</td>
+</tr>
+<tr>
 <td><strong>GCM</strong></td>
 <td>Galois/Counter Mode, an AEAD mode for block ciphers</td>
 </tr>
 <tr>
 <td><strong>Hash function</strong></td>
 <td>A one-way function producing a fixed-size fingerprint</td>
+</tr>
+<tr>
+<td><strong>Hidden volume</strong></td>
+<td>An encrypted volume concealed in another one&#39;s free space, for plausible deniability</td>
 </tr>
 <tr>
 <td><strong>HKDF</strong></td>
@@ -340,6 +373,10 @@
 <tr>
 <td><strong>Hybrid encryption</strong></td>
 <td>Public-key crypto to protect a key + symmetric crypto for the data</td>
+</tr>
+<tr>
+<td><strong>Identity-based encryption (IBE)</strong></td>
+<td>Encryption where a name or email address is the public key; a central key generator issues private keys</td>
 </tr>
 <tr>
 <td><strong>IND-CPA / IND-CCA</strong></td>
@@ -388,6 +425,10 @@
 <tr>
 <td><strong>Linear cryptanalysis</strong></td>
 <td>Breaking a cipher using slightly biased relationships between plaintext, ciphertext and key bits</td>
+</tr>
+<tr>
+<td><strong>LMS / XMSS</strong></td>
+<td>Stateful hash-based signatures approved for post-quantum firmware signing (NIST SP 800-208)</td>
 </tr>
 <tr>
 <td><strong>MAC</strong></td>
@@ -442,6 +483,14 @@
 <td>Standard for granting an app limited access to an account (authorization, not login)</td>
 </tr>
 <tr>
+<td><strong>Oblivious HTTP (OHTTP)</strong></td>
+<td>Splits a request between a relay (sees who) and a gateway (sees what) so neither sees both</td>
+</tr>
+<tr>
+<td><strong>Oblivious transfer (OT)</strong></td>
+<td>Receiver gets one of two messages; the sender doesn&#39;t learn which, and the receiver learns nothing about the other</td>
+</tr>
+<tr>
 <td><strong>OCSP</strong></td>
 <td>Online protocol for checking whether a certificate is revoked</td>
 </tr>
@@ -462,6 +511,10 @@
 <td>Login standard built on OAuth 2.0; issues a signed ID token</td>
 </tr>
 <tr>
+<td><strong>Pairing</strong></td>
+<td>A map on special elliptic curves that lets anyone check relationships between hidden numbers</td>
+</tr>
+<tr>
 <td><strong>PAKE</strong></td>
 <td>Password-Authenticated Key Exchange (e.g. SAE in WPA3)</td>
 </tr>
@@ -480,6 +533,10 @@
 <tr>
 <td><strong>Pepper</strong></td>
 <td>A secret added to passwords before hashing, stored separately from the database</td>
+</tr>
+<tr>
+<td><strong>PIR (private information retrieval)</strong></td>
+<td>Fetching a database record without the server learning which one</td>
 </tr>
 <tr>
 <td><strong>PKCE</strong></td>
@@ -518,6 +575,10 @@
 <td>Proof technique that treats a hash function as a perfectly random function</td>
 </tr>
 <tr>
+<td><strong>Ransomware</strong></td>
+<td>Malware that encrypts victims&#39; files with hybrid encryption and demands payment for the key</td>
+</tr>
+<tr>
 <td><strong>Reduction</strong></td>
 <td>A proof that breaking a scheme would also solve a problem believed to be hard</td>
 </tr>
@@ -532,6 +593,10 @@
 <tr>
 <td><strong>Root CA</strong></td>
 <td>A self-signed CA certificate trusted directly by devices</td>
+</tr>
+<tr>
+<td><strong>Rowhammer</strong></td>
+<td>Flipping bits in memory by rapidly reading neighboring rows</td>
 </tr>
 <tr>
 <td><strong>RSA</strong></td>
@@ -560,6 +625,10 @@
 <tr>
 <td><strong>Secure Boot</strong></td>
 <td>Each startup stage verifies the digital signature of the next</td>
+</tr>
+<tr>
+<td><strong>Selective disclosure (SD-JWT, mDL)</strong></td>
+<td>Revealing only chosen claims from a signed credential, using salted hashes</td>
 </tr>
 <tr>
 <td><strong>Semantic security</strong></td>
@@ -638,6 +707,10 @@
 <td>The list of root certificates a device trusts</td>
 </tr>
 <tr>
+<td><strong>Verifiable credential</strong></td>
+<td>A digitally signed set of claims about you, kept in a wallet app</td>
+</tr>
+<tr>
 <td><strong>VPN</strong></td>
 <td>Virtual Private Network: an encrypted tunnel for network traffic</td>
 </tr>
@@ -679,12 +752,12 @@
 </article>
 </div>
 </main>
-<footer class="site-foot"><p>✏️ <b>CryptoSketch</b> · every word comes from <i>Cryptography, Explained</i> · built with doodles, real crypto (Web Crypto API) and too much coffee ☕</p><p><a href="index.html">Home</a> · <a href="start.html">Start</a> · <a href="shorts.html">Shorts</a> · <a href="chapter-20.html">Cheat sheet</a> · <a href="chapter-21.html">Glossary</a></p></footer>
+<footer class="site-foot"><p>✏️ <b>CryptoSketch</b> · every word comes from <i>Cryptography, Explained</i> · built with doodles, real crypto (Web Crypto API) and too much coffee ☕</p><p><a href="index.html">Home</a> · <a href="start.html">Start</a> · <a href="shorts.html">Shorts</a> · <a href="chapter-21.html">Cheat sheet</a> · <a href="chapter-22.html">Glossary</a></p></footer>
 <script>window.PAGE={"ch":22,"title":"Glossary","quiz":[{"q":"AEAD stands for…","o":["Advanced Encryption And Decryption","Authenticated Encryption with Associated Data","Asymmetric Elliptic Algorithm Design","Automatic Encrypted Archive Data"],"a":1,"why":"Encryption that also detects tampering: AES-GCM, ChaCha20-Poly1305."},{"q":"A CSPRNG is…","o":["a certificate format","a cryptographically secure pseudo-random number generator","a cipher suite","a key-exchange protocol"],"a":1,"why":"Seeded with true randomness and unpredictable even after lots of output."},{"q":"A KEM…","o":["generates a fresh secret and wraps it for someone’s public key","hashes passwords","signs certificates","compresses traffic"],"a":0,"why":"Key Encapsulation Mechanism. ML-KEM is the post-quantum one."},{"q":"Forward secrecy means…","o":["keys move forward in time","stealing a long-term key later can’t decrypt past sessions","messages are sent faster","certificates renew automatically"],"a":1,"why":"Ephemeral keys are deleted after each session."}],"fragment":"cypherpunk","secs":[]};</script>
-<script src="assets/vendor/rough.js?v=86fb719f26"></script>
-<script src="assets/js/site-data.js?v=86fb719f26"></script>
-<script src="assets/js/core.js?v=86fb719f26"></script>
-<script src="assets/js/doodles.js?v=86fb719f26"></script>
-<script src="assets/js/widgets-d.js?v=86fb719f26"></script>
+<script src="assets/vendor/rough.js?v=f350f38ed5"></script>
+<script src="assets/js/site-data.js?v=f350f38ed5"></script>
+<script src="assets/js/core.js?v=f350f38ed5"></script>
+<script src="assets/js/doodles.js?v=f350f38ed5"></script>
+<script src="assets/js/widgets-d.js?v=f350f38ed5"></script>
 </body>
 </html>

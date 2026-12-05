@@ -1,5 +1,9 @@
+<!DOCTYPE html>
+<html lang="en">
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Quantum-Safe Locks</title>
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -7,25 +11,32 @@
 <style>
 /* Layout: one reading column of "chapters", each pairing a kid-level story with a real-life card and one hands-on toy; two 3D stages (hero lock, live network). */
 :root{
-  --bg:#F4F7FF; --card:#FFFFFF; --ink:#1A2142; --sub:#56608A; --line:#DCE2F4;
-  --coral:#F2553F; --sun:#F7B500; --mint:#14A97C; --sky:#2F7CF6; --grape:#7A4FE8;
-  --coral-t:#FFE9E5; --sun-t:#FFF3CC; --mint-t:#DDF6EE; --sky-t:#E2EDFF; --grape-t:#EEE7FF;
-  --chip:#EEF1FB; --shadow:0 10px 30px -18px rgba(26,33,66,.45);
-  --term-bg:#11163A; --term-fg:#E7EBFF; --term-dim:#9AA4D6; --term-sun:#FFCB3D; --term-mint:#4BE0AE; --term-coral:#FF8A78; --term-sky:#8DB8FF; --term-line:#2A3270;
+  --bg:#FBF8FF; --card:#FFFFFF; --ink:#1A1240; --sub:#4E4878; --line:#E4DBFA;
+  /* bright fills (shapes, bars, borders, 3D) */
+  --coral:#FF2D55; --sun:#FFB800; --mint:#00C48C; --sky:#1E7BFF; --grape:#8B3DFF; --pink:#FF2E9A; --cyan:#00C2E0; --orange:#FF6B00;
+  /* text-safe versions of the same hues (>= 4.5:1 on cards and tints) */
+  --coral-ink:#C50C40; --sun-ink:#8A5300; --mint-ink:#00785A; --sky-ink:#0A5CD6; --grape-ink:#6A1FD8; --pink-ink:#B8106E; --cyan-ink:#00708A; --orange-ink:#B54400;
+  --coral-t:#FFE2EA; --sun-t:#FFF0BF; --mint-t:#CFF8EA; --sky-t:#DCEAFF; --grape-t:#EDE1FF; --pink-t:#FFE0F1; --cyan-t:#D2F5FB; --orange-t:#FFE6D3;
+  --chip:#F1EBFF; --shadow:0 14px 34px -20px rgba(74,31,160,.45); --glow:.20;
+  --term-bg:#150C3D; --term-fg:#EFEAFF; --term-dim:#A99FE0; --term-sun:#FFD23F; --term-mint:#3DF5B5; --term-coral:#FF7A95; --term-sky:#8CC3FF; --term-line:#33236E;
   --f-display:"Baloo 2","Trebuchet MS",system-ui,sans-serif;
   --f-body:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;
   --f-mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --bg:#0D1230; --card:#161D45; --ink:#EEF1FF; --sub:#A7B0D8; --line:#2A3468;
-  --coral:#FF7A66; --sun:#FFCB3D; --mint:#34D6A2; --sky:#5C9BFF; --grape:#A585FF;
-  --coral-t:#3A1F2A; --sun-t:#3A3220; --mint-t:#133A39; --sky-t:#17295A; --grape-t:#2A2260;
-  --chip:#202A5C; --shadow:0 10px 30px -18px rgba(0,0,0,.8); color-scheme:dark}}
+  --bg:#0C0824; --card:#17113A; --ink:#F6F3FF; --sub:#BDB5E6; --line:#33296B;
+  --coral:#FF4D73; --sun:#FFC93D; --mint:#2EE8A8; --sky:#5AA8FF; --grape:#B07CFF; --pink:#FF5CB8; --cyan:#3FE0F7; --orange:#FF8F45;
+  --coral-ink:#FF6F8E; --sun-ink:#FFD25E; --mint-ink:#4CF0B8; --sky-ink:#7DBAFF; --grape-ink:#C19BFF; --pink-ink:#FF7CC6; --cyan-ink:#5FE6F9; --orange-ink:#FFA165;
+  --coral-t:#3E1030; --sun-t:#3B2A0C; --mint-t:#0B3A34; --sky-t:#102B5E; --grape-t:#2B1766; --pink-t:#3F1040; --cyan-t:#0B3442; --orange-t:#3D1E0C;
+  --chip:#251C55; --shadow:0 14px 34px -18px rgba(0,0,0,.85); --glow:.30;
+  --term-bg:#0A0620; --term-line:#33236E; color-scheme:dark}}
 :root[data-theme="dark"]{
-  --bg:#0D1230; --card:#161D45; --ink:#EEF1FF; --sub:#A7B0D8; --line:#2A3468;
-  --coral:#FF7A66; --sun:#FFCB3D; --mint:#34D6A2; --sky:#5C9BFF; --grape:#A585FF;
-  --coral-t:#3A1F2A; --sun-t:#3A3220; --mint-t:#133A39; --sky-t:#17295A; --grape-t:#2A2260;
-  --chip:#202A5C; --shadow:0 10px 30px -18px rgba(0,0,0,.8); color-scheme:dark}
+  --bg:#0C0824; --card:#17113A; --ink:#F6F3FF; --sub:#BDB5E6; --line:#33296B;
+  --coral:#FF4D73; --sun:#FFC93D; --mint:#2EE8A8; --sky:#5AA8FF; --grape:#B07CFF; --pink:#FF5CB8; --cyan:#3FE0F7; --orange:#FF8F45;
+  --coral-ink:#FF6F8E; --sun-ink:#FFD25E; --mint-ink:#4CF0B8; --sky-ink:#7DBAFF; --grape-ink:#C19BFF; --pink-ink:#FF7CC6; --cyan-ink:#5FE6F9; --orange-ink:#FFA165;
+  --coral-t:#3E1030; --sun-t:#3B2A0C; --mint-t:#0B3A34; --sky-t:#102B5E; --grape-t:#2B1766; --pink-t:#3F1040; --cyan-t:#0B3442; --orange-t:#3D1E0C;
+  --chip:#251C55; --shadow:0 14px 34px -18px rgba(0,0,0,.85); --glow:.30;
+  --term-bg:#0A0620; --term-line:#33236E; color-scheme:dark}
 
 *{box-sizing:border-box}
 body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.6;
@@ -37,7 +48,7 @@ h2{font-size:clamp(30px,4.4vw,44px);font-weight:800}
 h3{font-size:22px;font-weight:700}
 p{margin:0}
 code,.mono{font-family:var(--f-mono);font-size:.86em}
-a{color:var(--sky)}
+a{color:var(--sky-ink)}
 button{font:inherit;cursor:pointer}
 :focus-visible{outline:3px solid var(--sky);outline-offset:2px;border-radius:8px}
 
@@ -47,7 +58,7 @@ nav.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:co
   padding:10px max(16px,env(safe-area-inset-left,0px))}
 nav.top .wrap{display:flex;gap:6px;align-items:center;overflow-x:auto;scrollbar-width:none}
 nav.top .brand{font-family:var(--f-display);font-weight:800;font-size:20px;margin-right:10px;white-space:nowrap}
-nav.top .brand span{color:var(--mint)}
+nav.top .brand span{color:var(--mint-ink)}
 nav.top a{text-decoration:none;color:var(--sub);font-weight:700;font-size:14px;padding:6px 11px;border-radius:999px;white-space:nowrap}
 nav.top a:hover{background:var(--chip);color:var(--ink)}
 nav.top a.live{background:var(--ink);color:var(--bg)}
@@ -56,7 +67,7 @@ nav.top a.home-link{border:1px solid var(--line);color:var(--ink);margin-right:4
 /* hero */
 .hero{display:grid;grid-template-columns:1.05fr 1fr;gap:24px;align-items:center;padding-block:40px 24px}
 .hero h1{font-size:clamp(42px,6.6vw,78px);font-weight:800;letter-spacing:-.01em}
-.hero h1 .q{color:var(--grape)} .hero h1 .s{color:var(--mint)}
+.hero h1 .q{color:var(--grape-ink)} .hero h1 .s{color:var(--mint-ink)}
 .hero p.lead{font-size:20px;color:var(--sub);margin-top:16px;max-width:34ch}
 .hero .ctas{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
 .btn{border:0;border-radius:14px;padding:11px 18px;font-weight:800;background:var(--chip);color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;gap:8px}
@@ -70,11 +81,12 @@ nav.top a.home-link{border:1px solid var(--line);color:var(--ink);margin-right:4
 /* words strip */
 .words{display:flex;gap:8px;flex-wrap:wrap;padding-block:6px 30px}
 .word{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:14px;font-weight:700}
-.word b{color:var(--grape)}
+.word b{color:var(--grape-ink)}
 .word[data-tip]{cursor:help}
 
 /* chapters */
-section.ch{padding-block:56px;border-top:1px solid var(--line)}
+section.ch{padding-block:56px;border-top:1px solid var(--line);scroll-margin-top:58px}
+#dates{scroll-margin-top:72px}
 .ch-head{display:grid;gap:10px;margin-bottom:26px;max-width:760px}
 .eyebrow{font-family:var(--f-mono);font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--sub);font-weight:600}
 .ch-head p{font-size:19px;color:var(--sub)}
@@ -84,8 +96,8 @@ section.ch{padding-block:56px;border-top:1px solid var(--line)}
 .kid{background:var(--sun-t)}
 .real{background:var(--sky-t)}
 .tag{font-family:var(--f-mono);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
-.kid .tag{color:color-mix(in srgb,var(--sun) 55%,var(--ink))}
-.real .tag{color:var(--sky)}
+.kid .tag{color:var(--sun-ink)}
+.real .tag{color:var(--sky-ink)}
 .kid p,.real p{font-size:17px}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:var(--shadow);min-width:0}
 .panel h3{margin-bottom:6px}
@@ -93,10 +105,10 @@ section.ch{padding-block:56px;border-top:1px solid var(--line)}
 .stack{display:grid;gap:18px}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:3px 10px;font-size:13px;font-weight:800;white-space:nowrap}
-.pill.safe{background:var(--mint-t);color:var(--mint)}
-.pill.risk{background:var(--coral-t);color:var(--coral)}
-.pill.warn{background:var(--sun-t);color:color-mix(in srgb,var(--sun) 60%,var(--ink))}
-.pill.info{background:var(--sky-t);color:var(--sky)}
+.pill.safe{background:var(--mint-t);color:var(--mint-ink)}
+.pill.risk{background:var(--coral-t);color:var(--coral-ink)}
+.pill.warn{background:var(--sun-t);color:var(--sun-ink)}
+.pill.info{background:var(--sky-t);color:var(--sky-ink)}
 .dot{width:9px;height:9px;border-radius:50%;background:currentColor;display:inline-block}
 
 /* jobs */
@@ -138,12 +150,12 @@ td.num{font-variant-numeric:tabular-nums;font-family:var(--f-mono);font-size:14p
 /* mosca */
 .sliders{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 .sliders label{display:grid;gap:4px;font-weight:700;font-size:15px}
-.sliders output{font-family:var(--f-mono);color:var(--grape)}
+.sliders output{font-family:var(--f-mono);color:var(--grape-ink)}
 input[type=range]{width:100%;accent-color:var(--grape)}
 .timeline{position:relative;height:96px;margin-top:18px;border-radius:14px;background:var(--chip);overflow:hidden}
 .tl-bar{position:absolute;height:26px;border-radius:8px;display:flex;align-items:center;padding:0 8px;font-size:12px;font-weight:800;color:#fff;white-space:nowrap;overflow:hidden;transition:width .3s,left .3s}
 .tl-q{position:absolute;top:0;bottom:0;width:3px;background:var(--grape);transition:left .3s}
-.tl-q span{position:absolute;top:4px;left:6px;font-size:12px;font-weight:800;color:var(--grape);white-space:nowrap}
+.tl-q span{position:absolute;top:4px;left:6px;font-size:12px;font-weight:800;color:var(--grape-ink);white-space:nowrap}
 .verdict{margin-top:12px;font-weight:800;font-size:18px}
 
 /* kem */
@@ -151,7 +163,7 @@ input[type=range]{width:100%;accent-color:var(--grape)}
 .person{background:var(--chip);border-radius:18px;padding:14px;min-height:150px;display:grid;gap:8px;align-content:start}
 .person b{font-family:var(--f-display);font-size:20px}
 .wire{display:grid;gap:8px;justify-items:center;min-width:120px}
-.parcel{font-family:var(--f-mono);font-size:12px;border-radius:10px;padding:6px 10px;background:var(--grape-t);color:var(--grape);font-weight:600;opacity:.25;transition:opacity .3s,transform .5s}
+.parcel{font-family:var(--f-mono);font-size:12px;border-radius:10px;padding:6px 10px;background:var(--grape-t);color:var(--grape-ink);font-weight:600;opacity:.25;transition:opacity .3s,transform .5s}
 .parcel.show{opacity:1}
 .item{font-size:14px;border-radius:10px;padding:6px 10px;background:var(--card);border:1px solid var(--line);opacity:.3;transition:opacity .3s}
 .item.show{opacity:1}
@@ -170,14 +182,14 @@ input[type=range]{width:100%;accent-color:var(--grape)}
 
 /* sizes */
 .bars{display:grid;gap:8px}
-.bar{display:grid;grid-template-columns:150px 1fr 84px;gap:10px;align-items:center;font-size:14px}
+.bar{display:grid;grid-template-columns:150px 1fr 100px;gap:10px;align-items:center;font-size:14px}
 .bar .track{height:18px;border-radius:6px;background:var(--chip);position:relative;overflow:hidden}
 .bar .fill{position:absolute;inset:0 auto 0 0;border-radius:6px;min-width:3px;transition:width .6s}
-.bar .v{font-family:var(--f-mono);font-variant-numeric:tabular-nums;text-align:right;font-size:13px}
+.bar .v{font-family:var(--f-mono);font-variant-numeric:tabular-nums;text-align:right;font-size:13px;white-space:nowrap}
 .bar .nm{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .hs{position:relative;margin-top:8px}
 .hs-line{position:absolute;top:-6px;bottom:-6px;width:2px;background:var(--grape)}
-.hs-line span{position:absolute;bottom:100%;left:-40px;width:140px;font-size:12px;color:var(--grape);font-weight:800}
+.hs-line span{position:absolute;bottom:100%;left:-40px;width:140px;font-size:12px;color:var(--grape-ink);font-weight:800}
 
 /* cipher */
 .suite-input{display:flex;gap:8px;flex-wrap:wrap}
@@ -194,11 +206,11 @@ input[type=range]{width:100%;accent-color:var(--grape)}
 .role h4{margin:0;font-family:var(--f-display);font-size:18px}
 .role .k{font-size:14px}
 .role .g{font-size:13px;color:var(--sub)}
-.c-kx{background:var(--coral-t);color:var(--ink)} .c-kx .seg-t,.seg.c-kx{color:var(--coral)}
-.c-auth{background:var(--grape-t)} .seg.c-auth{color:var(--grape)}
-.c-ciph{background:var(--sky-t)} .seg.c-ciph{color:var(--sky)}
-.c-mode{background:var(--mint-t)} .seg.c-mode{color:var(--mint)}
-.c-hash{background:var(--sun-t)} .seg.c-hash{color:color-mix(in srgb,var(--sun) 60%,var(--ink))}
+.c-kx{background:var(--coral-t);color:var(--ink)} .c-kx .seg-t,.seg.c-kx{color:var(--coral-ink)}
+.c-auth{background:var(--grape-t)} .seg.c-auth{color:var(--grape-ink)}
+.c-ciph{background:var(--sky-t)} .seg.c-ciph{color:var(--sky-ink)}
+.c-mode{background:var(--mint-t)} .seg.c-mode{color:var(--mint-ink)}
+.c-hash{background:var(--sun-t)} .seg.c-hash{color:var(--sun-ink)}
 .c-pre{background:var(--chip)} .seg.c-pre{color:var(--sub)}
 .wirebox{font-family:var(--f-mono);font-size:13px;background:var(--term-bg);color:var(--term-fg);border-radius:14px;padding:14px 16px;overflow-x:auto;white-space:pre;line-height:1.55}
 .wirebox .hl{color:var(--term-sun)} .wirebox .ok{color:var(--term-mint)} .wirebox .bad{color:var(--term-coral)} .wirebox .dim{opacity:.6}
@@ -209,9 +221,9 @@ select{font:inherit;font-size:14px;padding:9px 10px;border-radius:10px;border:2p
 .meter{border-radius:16px;padding:14px;display:grid;gap:4px;background:var(--chip)}
 .meter b{font-size:15px}
 .meter .big{font-family:var(--f-display);font-size:24px;font-weight:800}
-.meter.safe{background:var(--mint-t)} .meter.safe .big{color:var(--mint)}
-.meter.risk{background:var(--coral-t)} .meter.risk .big{color:var(--coral)}
-.meter.warn{background:var(--sun-t)} .meter.warn .big{color:color-mix(in srgb,var(--sun) 60%,var(--ink))}
+.meter.safe{background:var(--mint-t)} .meter.safe .big{color:var(--mint-ink)}
+.meter.risk{background:var(--coral-t)} .meter.risk .big{color:var(--coral-ink)}
+.meter.warn{background:var(--sun-t)} .meter.warn .big{color:var(--sun-ink)}
 
 /* live */
 .live-shell{background:var(--card);border:1px solid var(--line);border-radius:26px;box-shadow:var(--shadow);overflow:hidden}
@@ -258,7 +270,7 @@ select{font:inherit;font-size:14px;padding:9px 10px;border-radius:10px;border:2p
 .word code{font-size:12px;color:var(--sub);margin-left:2px}
 .st code.actual{display:block;font-size:11.5px;line-height:1.5;color:var(--ink);background:var(--chip);border-radius:8px;padding:6px 8px;overflow-wrap:anywhere}
 .phase code.cfg{display:block;font-size:11.5px;line-height:1.5;background:var(--term-bg);color:var(--term-fg);border-radius:8px;padding:8px;white-space:pre-wrap;overflow-wrap:anywhere}
-.step-actual .ok{color:var(--mint)} .step-actual .bad{color:var(--coral)}
+.step-actual .ok{color:var(--mint-ink)} .step-actual .bad{color:var(--coral-ink)}
 .step-actual{margin-top:8px;font-family:var(--f-mono);font-size:13px;background:var(--chip);border-radius:10px;padding:8px 10px;overflow-wrap:anywhere}
 @media (max-width:680px){.rhead{display:none}.rrow{grid-template-columns:1fr;gap:2px}.rrow .arr{display:none}}
 
@@ -267,7 +279,7 @@ select{font:inherit;font-size:14px;padding:9px 10px;border-radius:10px;border:2p
 .tile{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;display:grid;gap:4px;align-content:start}
 .tile b{font-family:var(--f-display);font-size:34px;line-height:1.05;font-variant-numeric:tabular-nums}
 .tile span{font-size:14px;color:var(--sub)}
-.tile.safe b{color:var(--mint)} .tile.risk b{color:var(--coral)} .tile.warn b{color:color-mix(in srgb,var(--sun) 60%,var(--ink))}
+.tile.safe b{color:var(--mint-ink)} .tile.risk b{color:var(--coral-ink)} .tile.warn b{color:var(--sun-ink)}
 .realtbl{max-height:520px;overflow:auto;margin-top:12px;border:1px solid var(--line);border-radius:14px}
 .realtbl table{min-width:1000px}
 .realtbl th{position:sticky;top:0;background:var(--card);z-index:1}
@@ -278,7 +290,7 @@ select{font:inherit;font-size:14px;padding:9px 10px;border-radius:10px;border:2p
 #trend text{font-family:var(--f-body);font-size:12px;fill:var(--sub)}
 #trend .lab{font-weight:800;fill:var(--ink);font-size:13px}
 .src{font-size:13px;color:var(--sub);margin-top:8px}
-.src a{color:var(--sky)}
+.src a{color:var(--sky-ink)}
 @media (max-width:960px){.tiles{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:680px){.tiles{grid-template-columns:1fr 1fr}.tile b{font-size:28px}}
 
@@ -292,17 +304,32 @@ select{font:inherit;font-size:14px;padding:9px 10px;border-radius:10px;border:2p
 /* phases */
 .phases{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;counter-reset:ph}
 .phase{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;display:grid;gap:6px;align-content:start}
-.phase .pn{font-family:var(--f-mono);font-size:12px;color:var(--grape);font-weight:600}
+.phase .pn{font-family:var(--f-mono);font-size:12px;color:var(--grape-ink);font-weight:600}
 .phase b{font-family:var(--f-display);font-size:19px}
 .phase p{font-size:14px;color:var(--sub)}
 .phase .kidline{font-size:14px;color:var(--ink);background:var(--sun-t);border-radius:10px;padding:6px 9px}
 
+/* key dates */
+.keydates{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:0;position:relative}
+.keydates li{display:grid;grid-template-columns:120px auto 1fr;gap:12px;align-items:start;padding:10px 0 10px 22px;position:relative;border-left:3px solid var(--line);margin-left:6px}
+.keydates li::before{content:"";position:absolute;left:-9px;top:14px;width:15px;height:15px;border-radius:50%;background:var(--card);border:3px solid var(--sub)}
+.keydates li.done::before{border-color:var(--mint);background:var(--mint)}
+.keydates li.next::before{border-color:var(--sun)}
+.keydates li.due::before{border-color:var(--coral)}
+.keydates .when{font-family:var(--f-mono);font-weight:600;font-size:14px}
+.keydates p{font-size:15px;margin:0}
+.keydates .pill{justify-self:start}
+@media (max-width:640px){.keydates li{grid-template-columns:1fr;gap:4px}}
+footer .sources{margin-top:14px}
+footer .sources summary{cursor:pointer;font-weight:700;color:var(--ink)}
+footer .sources ul{margin:10px 0 0;padding-left:18px;display:grid;gap:6px}
+footer .sources a{color:var(--sky-ink)}
 /* myths */
 .myths{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
 .myth{border:0;text-align:left;border-radius:18px;padding:16px;background:var(--coral-t);color:var(--ink);display:grid;gap:8px;min-height:140px;align-content:start}
-.myth .lab{font-family:var(--f-mono);font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--coral)}
+.myth .lab{font-family:var(--f-mono);font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--coral-ink)}
 .myth.flip{background:var(--mint-t)}
-.myth.flip .lab{color:var(--mint)}
+.myth.flip .lab{color:var(--mint-ink)}
 .myth span.t{font-size:16px;font-weight:700}
 
 /* quiz */
@@ -334,7 +361,7 @@ footer{padding-block:40px 60px;color:var(--sub);font-size:14px;border-top:1px so
   .steps{grid-template-columns:repeat(2,1fr)}
   .kem{grid-template-columns:1fr}
   .wire{flex-direction:row}
-  .bar{grid-template-columns:104px 1fr 64px}
+  .bar{grid-template-columns:104px 1fr auto}
   #net3d{height:460px}
   .stats{grid-template-columns:repeat(2,1fr)}
   .stat{border-right:0;border-top:1px solid var(--line)}
@@ -342,6 +369,80 @@ footer{padding-block:40px 60px;color:var(--sub);font-size:14px;border-top:1px so
   .legend{font-size:12px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+/* ===== Vibrant theme layer ===== */
+body{background:
+  radial-gradient(900px 560px at -8% -6%,color-mix(in srgb,var(--pink) calc(var(--glow)*100%),transparent),transparent 65%),
+  radial-gradient(820px 560px at 108% 4%,color-mix(in srgb,var(--cyan) calc(var(--glow)*100%),transparent),transparent 65%),
+  radial-gradient(1000px 760px at 50% 108%,color-mix(in srgb,var(--grape) calc(var(--glow)*90%),transparent),transparent 65%),
+  var(--bg);background-attachment:fixed}
+::selection{background:color-mix(in srgb,var(--pink) 35%,transparent)}
+:focus-visible{outline-color:var(--grape)}
+nav.top{border-bottom:0;box-shadow:0 1px 0 var(--line)}
+nav.top::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:3px;background:linear-gradient(90deg,var(--coral),var(--sun),var(--mint),var(--cyan),var(--sky),var(--grape),var(--pink))}
+nav.top .brand span,.hero h1 .s{background:linear-gradient(90deg,var(--mint-ink),var(--cyan-ink));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero h1 .q{background:linear-gradient(90deg,var(--grape-ink),var(--pink-ink));-webkit-background-clip:text;background-clip:text;color:transparent}
+nav.top a:hover{background:color-mix(in srgb,var(--grape) 16%,transparent);color:var(--ink)}
+nav.top a.live{background:linear-gradient(135deg,#C50C40,#B54400);color:#fff}
+nav.top a.home-link{border:1.5px dashed color-mix(in srgb,var(--grape) 60%,var(--line))}
+.theme-btn{margin-left:auto;flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:1.5px solid color-mix(in srgb,var(--grape) 50%,var(--line));background:var(--card);color:var(--grape-ink)}
+.theme-btn:hover{background:var(--grape-t)}
+.btn{background:var(--chip);border:1.5px solid color-mix(in srgb,var(--grape) 25%,transparent)}
+.btn:hover{border-color:var(--grape)}
+.btn.primary{background:linear-gradient(135deg,#6A1FD8,#B8106E);color:#fff;border-color:transparent;box-shadow:0 10px 24px -12px #B8106E}
+.btn[aria-pressed="true"]{background:linear-gradient(135deg,#0A5CD6,#6A1FD8);color:#fff;border-color:transparent}
+#hero3d{background:radial-gradient(circle at 50% 45%,color-mix(in srgb,var(--grape) 30%,transparent),color-mix(in srgb,var(--pink) 12%,transparent) 45%,transparent 72%)}
+#net3d{background:radial-gradient(ellipse at 50% 40%,color-mix(in srgb,var(--sky) 26%,transparent),color-mix(in srgb,var(--grape) 10%,transparent) 50%,transparent 78%)}
+.word{border:1.5px solid color-mix(in srgb,var(--grape) 28%,var(--line))}
+.word:nth-child(5n+1) b{color:var(--grape-ink)} .word:nth-child(5n+2) b{color:var(--pink-ink)} .word:nth-child(5n+3) b{color:var(--sky-ink)}
+.word:nth-child(5n+4) b{color:var(--mint-ink)} .word:nth-child(5n+5) b{color:var(--orange-ink)}
+/* one colour pair per chapter */
+section.ch{--acc:var(--grape);--acc2:var(--pink);--acc-ink:var(--grape-ink);border-top:0;
+  background:linear-gradient(90deg,transparent,var(--acc),var(--acc2),transparent) top/100% 3px no-repeat}
+section.ch:nth-of-type(6n+2){--acc:var(--sky);--acc2:var(--cyan);--acc-ink:var(--sky-ink)}
+section.ch:nth-of-type(6n+3){--acc:var(--coral);--acc2:var(--orange);--acc-ink:var(--coral-ink)}
+section.ch:nth-of-type(6n+4){--acc:var(--mint);--acc2:var(--cyan);--acc-ink:var(--mint-ink)}
+section.ch:nth-of-type(6n+5){--acc:var(--pink);--acc2:var(--grape);--acc-ink:var(--pink-ink)}
+section.ch:nth-of-type(6n+6){--acc:var(--sun);--acc2:var(--orange);--acc-ink:var(--sun-ink)}
+.eyebrow{justify-self:start;padding:4px 12px;border-radius:999px;color:var(--acc-ink,var(--sub));
+  background:color-mix(in srgb,var(--acc,var(--grape)) 14%,var(--card));border:1.5px solid color-mix(in srgb,var(--acc,var(--grape)) 50%,transparent)}
+.ch-head h2::after{content:"";display:block;width:88px;height:6px;border-radius:6px;margin-top:14px;background:linear-gradient(90deg,var(--acc),var(--acc2))}
+.panel{border:1.5px solid transparent;background:linear-gradient(var(--card),var(--card)) padding-box,
+  linear-gradient(135deg,color-mix(in srgb,var(--acc,var(--grape)) 65%,transparent),color-mix(in srgb,var(--acc2,var(--pink)) 30%,transparent) 60%,color-mix(in srgb,var(--acc,var(--grape)) 50%,transparent)) border-box}
+.kid{background:linear-gradient(135deg,var(--sun-t),var(--orange-t));box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--sun) 45%,transparent)}
+.real{background:linear-gradient(135deg,var(--sky-t),var(--cyan-t));box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--sky) 40%,transparent)}
+.pill{box-shadow:inset 0 0 0 1.5px var(--pc,transparent)}
+.pill.safe{--pc:var(--mint)} .pill.risk{--pc:var(--coral)} .pill.warn{--pc:var(--sun);color:var(--sun-ink)} .pill.info{--pc:var(--sky)}
+.job,.algo,.qq{box-shadow:inset 0 5px 0 var(--acc),var(--shadow)}
+.job:hover,.algo:hover{transform:translateY(-3px);transition:transform .2s}
+.job .ico{color:#fff}
+.job .ico.g-sky{background:linear-gradient(135deg,#1E7BFF,#8B3DFF)}
+.job .ico.g-mint{background:linear-gradient(135deg,#00C48C,#00C2E0);color:#0B1B33}
+.job .ico.g-grape{background:linear-gradient(135deg,#8B3DFF,#FF2E9A)}
+.job .ico.g-coral{background:linear-gradient(135deg,#FF2D55,#FF6B00);color:#1A1240}
+.step.on{border-color:var(--sky);box-shadow:0 12px 24px -14px var(--sky)}
+.step.danger.on{box-shadow:0 12px 24px -14px var(--coral)}
+.tile{--tc:var(--grape);border:1.5px solid color-mix(in srgb,var(--tc) 45%,transparent);background:linear-gradient(150deg,color-mix(in srgb,var(--tc) 20%,var(--card)),var(--card) 72%)}
+.tile.safe{--tc:var(--mint)} .tile.risk{--tc:var(--coral)} .tile.warn{--tc:var(--sun)} .tile.info{--tc:var(--sky)}
+.tile.info b{color:var(--sky-ink)}
+.st{background:linear-gradient(180deg,color-mix(in srgb,var(--sc,var(--grape)) 12%,var(--card)),var(--card) 55%)}
+.st.safe{--sc:var(--mint)} .st.warn{--sc:var(--sun)} .st.risk{--sc:var(--coral)}
+.phase{box-shadow:inset 0 5px 0 var(--acc)}
+.phase:nth-child(4n+2){box-shadow:inset 0 5px 0 var(--acc2)}
+.myth{background:linear-gradient(135deg,var(--coral-t),var(--pink-t));box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--coral) 40%,transparent);transition:transform .2s}
+.myth:hover{transform:rotate(-1deg) translateY(-2px)}
+.myth.flip{background:linear-gradient(135deg,var(--mint-t),var(--cyan-t));box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--mint) 45%,transparent)}
+.presets button[aria-pressed="true"]{background:linear-gradient(135deg,#6A1FD8,#B8106E);color:#fff;border-color:transparent}
+.seg-ctl button[aria-pressed="true"]{color:var(--grape-ink);box-shadow:0 2px 10px -3px color-mix(in srgb,var(--grape) 70%,transparent)}
+.opts button:hover{border-color:var(--grape)}
+.meter{background:linear-gradient(135deg,var(--chip),var(--grape-t))}
+.meter.safe{background:linear-gradient(135deg,var(--mint-t),var(--cyan-t))}
+.meter.risk{background:linear-gradient(135deg,var(--coral-t),var(--pink-t))}
+.meter.warn{background:linear-gradient(135deg,var(--sun-t),var(--orange-t))}
+.live-shell{border:1.5px solid color-mix(in srgb,var(--sky) 40%,var(--line))}
+.keydates li.done .when{color:var(--mint-ink)} .keydates li.next .when{color:var(--sun-ink)} .keydates li.due .when{color:var(--coral-ink)}
+.keydates li{border-left-color:color-mix(in srgb,var(--grape) 35%,var(--line))}
+footer{border-top:0;background:linear-gradient(90deg,var(--coral),var(--sun),var(--mint),var(--sky),var(--grape),var(--pink)) top/100% 3px no-repeat}
+footer .sources a,.src a,a{color:var(--sky-ink)}
 </style>
 
 <nav class="top" aria-label="Chapters">
@@ -359,9 +460,13 @@ footer{padding-block:40px 60px;color:var(--sub);font-size:14px;border-top:1px so
     <a href="#realdata">Real data</a>
     <a href="#today">What's live today</a>
     <a href="#plan">The plan</a>
+    <a href="#dates">Key dates</a>
+    <a href="#myths">Myths</a>
     <a href="#quiz">Quiz</a>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="Toggle light or dark theme" title="Toggle theme"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 0 0 16z" fill="currentColor"/></svg></button>
   </div>
 </nav>
+<script>(function(){var b=document.getElementById("themeBtn"),r=document.documentElement;b.addEventListener("click",function(){var c=r.getAttribute("data-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"),n=c==="dark"?"light":"dark";r.setAttribute("data-theme",n);try{localStorage.setItem("theme",n)}catch(e){}});})();</script>
 
 <div class="wrap">
 
@@ -402,13 +507,13 @@ footer{padding-block:40px 60px;color:var(--sub);font-size:14px;border-top:1px so
     <p>The new quantum-safe locks don't change these jobs. They only replace the tools a quantum computer could break.</p>
   </div>
   <div class="jobs">
-    <div class="job"><div class="ico" style="background:var(--sky-t);color:var(--sky)"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></div>
+    <div class="job"><div class="ico g-sky"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></div>
       <h3>Keep it secret</h3><p>Like a sealed envelope only your friend can open.</p><p class="ex"><b>Real life:</b> your bank balance travels scrambled with AES-GCM.</p></div>
-    <div class="job"><div class="ico" style="background:var(--mint-t);color:var(--mint)"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></div>
+    <div class="job"><div class="ico g-mint"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></div>
       <h3>Spot tampering</h3><p>Like the seal on a medicine bottle. If it's broken, you know.</p><p class="ex"><b>Real life:</b> a 16-byte AEAD tag on every TLS record.</p></div>
-    <div class="job"><div class="ico" style="background:var(--grape-t);color:var(--grape)"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="11" r="2.5"/><path d="M14 10h4M14 14h4M6 16c.8-1.5 2-2 3-2s2.2.5 3 2"/></svg></div>
+    <div class="job"><div class="ico g-grape"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="11" r="2.5"/><path d="M14 10h4M14 14h4M6 16c.8-1.5 2-2 3-2s2.2.5 3 2"/></svg></div>
       <h3>Prove who you are</h3><p>Like checking someone's ID card at the door.</p><p class="ex"><b>Real life:</b> mybank.com's certificate, signed by a Certificate Authority.</p></div>
-    <div class="job"><div class="ico" style="background:var(--coral-t);color:var(--coral)"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19c3-1 4-6 7-6 2 0 1 4 3 4s2-3 4-3"/><path d="M4 21h16"/></svg></div>
+    <div class="job"><div class="ico g-coral"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19c3-1 4-6 7-6 2 0 1 4 3 4s2-3 4-3"/><path d="M4 21h16"/></svg></div>
       <h3>No take-backs</h3><p>Like signing a contract in front of a witness. You can't say "that wasn't me".</p><p class="ex"><b>Real life:</b> a signed app update from your phone's maker.</p></div>
   </div>
 
@@ -482,7 +587,7 @@ footer{padding-block:40px 60px;color:var(--sub);font-size:14px;border-top:1px so
       <p><b>Grover's trick (1996)</b> only helps the robot guess faster. A 256-bit key acts like a 128-bit key. That's still more guesses than there are grains of sand on every beach, times a lot more.</p>
     </div>
     <div class="real"><span class="tag">In real life</span>
-      <p>Breaking RSA-2048 needs thousands of reliable "logical" qubits. A 2025 estimate by Craig Gidney at Google put it under <b>one million physical qubits</b> running for about a week, down from about 20 million in earlier estimates.</p>
+      <p>Breaking RSA-2048 needs thousands of reliable "logical" qubits. A 2025 estimate by Craig Gidney at Google put it under <b>one million physical qubits</b> running for about a week, down from about 20 million in earlier estimates. In March 2026 another Google team estimated that the 256-bit elliptic curves behind X25519 and ECDSA could fall to <b>fewer than 500,000 physical qubits</b>.</p>
       <p>Today's machines have hundreds to a few thousand physical qubits. Most experts point to the <b>2030s</b>, and governments plan for the early end.</p>
     </div>
   </div>
@@ -536,7 +641,7 @@ footer{padding-block:40px 60px;color:var(--sub);font-size:14px;border-top:1px so
   <div class="ch-head">
     <div class="eyebrow">Chapter 5 · The new locks</div>
     <h2>New maths puzzles the robot isn't good at</h2>
-    <p>"Post-quantum" locks are ordinary software on ordinary computers. They're built on puzzles with no known quantum shortcut. NIST published the first three as standards in August 2024.</p>
+    <p>"Post-quantum" locks are ordinary software on ordinary computers. They're built on puzzles with no known practical quantum shortcut. NIST published the first three as standards in August 2024.</p>
   </div>
 
   <div class="panel">
@@ -713,8 +818,8 @@ footer{padding-block:40px 60px;color:var(--sub);font-size:14px;border-top:1px so
     <div class="panel">
       <h3>The whole internet, according to Cloudflare</h3>
       <p class="hint">Share of human HTTPS traffic reaching Cloudflare that uses post-quantum key exchange.</p>
-      <svg id="trend" viewBox="0 0 420 230" role="img" aria-label="Post-quantum share of human traffic on Cloudflare: 29% in January 2025, 52% in December 2025, about 67% in April 2026"></svg>
-      <p class="src">Sources: <a href="https://blog.cloudflare.com/radar-2025-year-in-review/" target="_blank" rel="noopener">Cloudflare Radar 2025 Year in Review</a> (29% → 52% during 2025) · <a href="https://x.com/CloudflareRadar/status/2044364347183337528" target="_blank" rel="noopener">Cloudflare Radar, April 2026</a> (about 67%) · live figures at <a href="https://radar.cloudflare.com/post-quantum" target="_blank" rel="noopener">radar.cloudflare.com/post-quantum</a>. The purple dot is our own test of 50 sites, a different and much smaller sample.</p>
+      <svg id="trend" viewBox="0 0 420 230" role="img" aria-label="Post-quantum share of human traffic on Cloudflare: 29% in January 2025, 52% in December 2025, about 67% in April 2026, 73% in December 2026"></svg>
+      <p class="src">Sources: <a href="https://blog.cloudflare.com/radar-2025-year-in-review/" target="_blank" rel="noopener">Cloudflare Radar 2025 Year in Review</a> (29% → 52% during 2025) · <a href="https://x.com/CloudflareRadar/status/2044364347183337528" target="_blank" rel="noopener">Cloudflare Radar, April 2026</a> (about 67%) · <a href="https://blog.cloudflare.com/project-quantum-leap/" target="_blank" rel="noopener">Cloudflare blog, 3 Dec 2026</a> (73% of human connections) · live figures at <a href="https://radar.cloudflare.com/post-quantum" target="_blank" rel="noopener">radar.cloudflare.com/post-quantum</a>. The purple ring is our own test of 50 sites, a different and much smaller sample.</p>
     </div>
   </div>
   <div class="panel" style="margin-top:18px">
@@ -735,16 +840,17 @@ footer{padding-block:40px 60px;color:var(--sub);font-size:14px;border-top:1px so
   <div class="duo" style="margin-top:18px">
     <div class="panel">
       <h3>SSH to code-hosting services</h3>
-      <p class="hint">Our OpenSSH 10.3 client offered <code>mlkem768x25519-sha256</code> first. This is what each server picked.</p>
+      <p class="hint">Our OpenSSH 10.3 client offered its built-in default, <code>mlkem768x25519-sha256</code>, first. This is what each server picked. Mac users: macOS ships <code>/etc/ssh/crypto.conf</code>, which moves classical <code>ecdh-sha2-nistp256</code> to the front, so we ran <code>ssh -F /dev/null</code> to test OpenSSH's real default.</p>
       <div class="tbl"><table style="min-width:460px"><thead><tr><th>Server</th><th>Key exchange</th><th>Host key</th><th>Cipher</th><th>Verdict</th></tr></thead><tbody id="sshBody"></tbody></table></div>
     </div>
     <div class="kid"><span class="tag">What this tells us, kid size</span>
-      <p><b>Most big front doors now have the new double lock.</b> About two out of three sites we tried used the quantum-safe handshake, close to Cloudflare's own number.</p>
+      <p><b>Most big front doors now have the new double lock.</b> About seven out of ten sites we tried used the quantum-safe handshake, in line with Cloudflare's own number (73%).</p>
       <p><b>Nobody has a quantum-safe ID card yet.</b> Every certificate was still RSA or ECDSA, because PQ certificates for the web aren't ready.</p>
-      <p><b>Some doors are still old.</b> A few big banks, payment and government sites still talk TLS 1.2, and the code-hosting SSH servers still use a classical handshake. A collector could record those today.</p>
+      <p><b>Some doors are still old.</b> About one site in four still uses a classical-only handshake, and a few big banks, payment and government sites still talk TLS 1.2. A collector could record those today.</p>
+      <p><b>SSH has caught up.</b> GitHub, GitLab and Bitbucket all picked the quantum-safe SSH handshake when our client offered it.</p>
     </div>
   </div>
-  <p class="src">How we measured: <code>openssl s_client -connect &lt;site&gt;:443 -servername &lt;site&gt; -showcerts</code> with default settings, and <code>ssh -vv git@&lt;host&gt;</code> with authentication turned off. One measurement from one location; big sites can answer differently depending on which server you reach. The cipher suite partly reflects OpenSSL's own preference order, so a browser may see a different one; the handshake group and certificate would be the same.</p>
+  <p class="src">How we measured: <code>openssl s_client -connect &lt;site&gt;:443 -servername &lt;site&gt; -showcerts</code> with default settings, and <code>ssh -F /dev/null -vv git@&lt;host&gt;</code> with authentication turned off. One measurement from one location; big sites can answer differently depending on which server you reach. The cipher suite partly reflects OpenSSL's own preference order, so a browser may see a different one; the handshake group and certificate would be the same.</p>
 </section>
 
 <!-- 9 -->
@@ -762,7 +868,7 @@ footer{padding-block:40px 60px;color:var(--sub);font-size:14px;border-top:1px so
   <div class="ch-head">
     <div class="eyebrow">Chapter 11 · The plan</div>
     <h2>Changing every lock in a city, in the right order</h2>
-    <p>Governments set the dates: NIST says old public-key locks are discouraged by 2030 and banned by 2035. The EU wants high-risk systems protected by 2030. Companies follow eight phases.</p>
+    <p>Governments set the dates. NIST's final transition plan (IR 8547, October 2026) deprecates today's public-key locks after 2030 and disallows them after 2035. The most sensitive US federal systems must use quantum-safe key exchange by the end of 2030 and quantum-safe signatures by the end of 2031. The EU wants high-risk systems protected by 2030. Companies follow eight phases.</p>
   </div>
   <div class="phases" id="phases"></div>
   <div class="duo" style="margin-top:18px">
@@ -772,6 +878,26 @@ footer{padding-block:40px 60px;color:var(--sub);font-size:14px;border-top:1px so
     <div class="real"><span class="tag">In real life: a payments company</span>
       <p><b>Do now:</b> turn on <code>X25519MLKEM768</code> at the load balancer, upgrade Envoy and the service mesh, upgrade to OpenSSH 10. <b>Plan:</b> move the HSM that signs settlement files to ML-DSA or LMS, ask partner banks about PQ PGP, re-wrap database keys. <b>Keep for now:</b> 10-minute JWTs signed with ES256, with room for bigger tokens later.</p>
     </div>
+  </div>
+  <div class="panel dates" id="dates" style="margin-top:18px">
+    <h3>Key dates, past and coming</h3>
+    <p class="hint">What has already happened, and the deadlines governments have set. Checked 5 December 2026.</p>
+    <ol class="keydates">
+      <li class="done"><span class="when">Aug 2024</span><span class="pill safe">Done</span><p>NIST publishes the first three standards: ML-KEM (FIPS 203), ML-DSA (FIPS 204), SLH-DSA (FIPS 205).</p></li>
+      <li class="done"><span class="when">Mar 2025</span><span class="pill safe">Done</span><p>NIST picks HQC as a backup secret-box maker built on different maths.</p></li>
+      <li class="done"><span class="when">Apr 2025</span><span class="pill safe">Done</span><p>OpenSSH 10.0 makes the hybrid ML-KEM handshake its default.</p></li>
+      <li class="done"><span class="when">2025</span><span class="pill safe">Done</span><p>Quantum-safe share of human traffic at Cloudflare grows from 29% to 52%.</p></li>
+      <li class="done"><span class="when">Aug 2026</span><span class="pill safe">Done</span><p>RFC 10024 makes the hybrid TLS groups, such as X25519MLKEM768, an official standard.</p></li>
+      <li class="done"><span class="when">Oct 2026</span><span class="pill safe">Done</span><p>NIST finalises its transition plan, IR 8547.</p></li>
+      <li class="done"><span class="when">Dec 2026</span><span class="pill safe">Done</span><p>73% of human connections to Cloudflare are quantum-safe. Our test: 36 of 50 sites.</p></li>
+      <li class="next"><span class="when">1 Jan 2027</span><span class="pill warn">Next</span><p>CNSA 2.0: new US national-security systems bought from now on must support the quantum-safe suite.</p></li>
+      <li class="next"><span class="when">2027</span><span class="pill warn">Next</span><p>First Merkle Tree Certificates on the web (Cloudflare and Chrome); Chrome plans a quantum-resistant root store.</p></li>
+      <li class="due"><span class="when">2 Jan 2030</span><span class="pill risk">Deadline</span><p>US federal systems must support TLS 1.3 (EO 14306).</p></li>
+      <li class="due"><span class="when">31 Dec 2030</span><span class="pill risk">Deadline</span><p>Most sensitive US federal systems: quantum-safe key exchange (EO 14412). EU: high-risk systems protected.</p></li>
+      <li class="due"><span class="when">After 2030</span><span class="pill risk">Deadline</span><p>NIST deprecates RSA, ECDSA, EdDSA, DH and ECDH.</p></li>
+      <li class="due"><span class="when">31 Dec 2031</span><span class="pill risk">Deadline</span><p>Most sensitive US federal systems: quantum-safe signatures too.</p></li>
+      <li class="due"><span class="when">2035</span><span class="pill risk">Deadline</span><p>NIST disallows the old public-key locks. US, UK and EU aim to finish the move.</p></li>
+    </ol>
   </div>
 </section>
 
@@ -795,7 +921,21 @@ footer{padding-block:40px 60px;color:var(--sub);font-size:14px;border-top:1px so
 </section>
 
 <footer>
-  Based on "Post-Quantum Cryptography: The Complete Practical Guide, Plain-Language Edition" (state of things in mid-2026). Standards and software support change quickly, so check versions and draft status before making production decisions. Algorithm codes follow IANA's TLS registries; ML-DSA TLS codes come from an IETF draft.
+  <p>Based on "Post-Quantum Cryptography: The Complete Practical Guide, Plain-Language Edition". Facts and dates checked against the sources below on 5 December 2026. Standards and software support change quickly, so check versions and draft status before making production decisions. Algorithm codes follow IANA's TLS registries; ML-DSA TLS codes come from an IETF draft that is waiting to be published.</p>
+  <details class="sources"><summary>Sources</summary>
+    <ul>
+      <li><a href="https://csrc.nist.gov/pubs/fips/203/final" target="_blank" rel="noopener">NIST FIPS 203</a>, <a href="https://csrc.nist.gov/pubs/fips/204/final" target="_blank" rel="noopener">FIPS 204</a>, <a href="https://csrc.nist.gov/pubs/fips/205/final" target="_blank" rel="noopener">FIPS 205</a> (ML-KEM, ML-DSA, SLH-DSA, August 2024)</li>
+      <li><a href="https://csrc.nist.gov/pubs/ir/8547/final" target="_blank" rel="noopener">NIST IR 8547, final (October 2026)</a>: deprecate after 2030, disallow after 2035; federal deadlines 2030 / 2031</li>
+      <li><a href="https://csrc.nist.gov/pubs/ir/8545/final" target="_blank" rel="noopener">NIST IR 8545</a>: HQC selected as the backup KEM (March 2025)</li>
+      <li><a href="https://www.rfc-editor.org/rfc/rfc10024" target="_blank" rel="noopener">RFC 10024</a>: hybrid ML-KEM groups for TLS 1.3, including X25519MLKEM768 (0x11EC)</li>
+      <li><a href="https://www.openssh.com/releasenotes.html" target="_blank" rel="noopener">OpenSSH release notes</a>: mlkem768x25519-sha256 default since 10.0</li>
+      <li><a href="https://openjdk.org/jeps/527" target="_blank" rel="noopener">JEP 527</a>: hybrid ML-KEM key exchange in Java's TLS (JDK 27)</li>
+      <li><a href="https://arxiv.org/abs/2505.15917" target="_blank" rel="noopener">Gidney 2025</a>: RSA-2048 with under a million noisy qubits · <a href="https://arxiv.org/abs/2603.28846" target="_blank" rel="noopener">Google 2026</a>: 256-bit elliptic curves with under 500,000 qubits</li>
+      <li><a href="https://blog.cloudflare.com/radar-2025-year-in-review/" target="_blank" rel="noopener">Cloudflare Radar 2025</a> · <a href="https://blog.cloudflare.com/project-quantum-leap/" target="_blank" rel="noopener">Cloudflare, Dec 2026</a> · <a href="https://radar.cloudflare.com/post-quantum" target="_blank" rel="noopener">Cloudflare Radar live</a></li>
+      <li><a href="https://blog.cloudflare.com/pq-is-still-safe/" target="_blank" rel="noopener">Cloudflare</a> and <a href="https://pqshield.com/publications/did-anthropic-break-pqc-no-far-from-it-and-here-is-why/" target="_blank" rel="noopener">PQShield</a> on the November 2026 lattice papers</li>
+      <li>Our own measurements: OpenSSL 3.6.1 and OpenSSH 10.3, 5 December 2026, one location</li>
+    </ul>
+  </details>
 </footer>
 </div>
 
@@ -806,9 +946,9 @@ const $ = s => document.querySelector(s);
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const fmt = n => n.toLocaleString('en-US');
 const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
-const REAL_AT="2026-11-20 21:20 UTC";
-const REAL=[["google.com","tech","TLS 1.3","X25519MLKEM768","TLS_AES_256_GCM_SHA384","ecdsa_secp256r1_sha256","ECDSA P-256",3,3538,1621,4942],["youtube.com","social","TLS 1.3","X25519MLKEM768","TLS_AES_256_GCM_SHA384","ecdsa_secp256r1_sha256","ECDSA P-256",3,3538,1622,4941],["cloudflare.com","tech","TLS 1.3","X25519MLKEM768","TLS_AES_256_GCM_SHA384","ecdsa_secp256r1_sha256","ECDSA P-256",3,2558,1625,3964],["github.com","tech","TLS 1.3","x25519","TLS_AES_128_GCM_SHA256","ecdsa_secp256r1_sha256","ECDSA P-256",3,2725,1605,3094],["amazon.com","shop","TLS 1.3","x25519","TLS_AES_256_GCM_SHA384","rsa_pss_rsae_sha256","RSA-2048",3,5133,1621,5703],["aws.amazon.com","tech","TLS 1.3","X25519MLKEM768","TLS_AES_128_GCM_SHA256","rsa_pss_rsae_sha256","RSA-2048",3,3918,1609,5560],["microsoft.com","tech","TLS 1.3","X25519MLKEM768","TLS_AES_256_GCM_SHA384","rsa_pss_rsae_sha256","RSA-2048",4,10471,1624,12150],["apple.com","tech","TLS 1.3","X25519MLKEM768","TLS_AES_256_GCM_SHA384","ecdsa_secp256r1_sha256","ECDSA P-256",3,3015,1620,4418],["wikipedia.org","tech","TLS 1.3","x25519","TLS_AES_128_GCM_SHA256","ecdsa_secp256r1_sha256","ECDSA P-256",4,4115,1608,4488],["facebook.com","social","TLS 1.3","X25519MLKEM768","TLS_CHACHA20_POLY1305_SHA256","ecdsa_secp256r1_sha256","ECDSA P-256",2,2933,1607,4359],["whatsapp.com","social","TLS 1.3","X25519MLKEM768","TLS_CHACHA20_POLY1305_SHA256","ecdsa_secp256r1_sha256","ECDSA P-256",2,2869,1607,4294],["instagram.com","social","TLS 1.3","X25519MLKEM768","TLS_CHACHA20_POLY1305_SHA256","ecdsa_secp256r1_sha256","ECDSA P-256",2,2860,1608,4286],["netflix.com","social","TLS 1.3","x25519","TLS_AES_256_GCM_SHA384","ecdsa_secp256r1_sha256","ECDSA P-256",2,2563,1622,2877],["openai.com","tech","TLS 1.3","X25519MLKEM768","TLS_AES_256_GCM_SHA384","ecdsa_secp256r1_sha256","ECDSA P-256",3,2479,1621,3885],["x.com","social","TLS 1.3","X25519MLKEM768","TLS_AES_128_GCM_SHA256","rsa_pss_rsae_sha256","RSA-2048",3,4114,1600,5756],["linkedin.com","social","TLS 1.3","X25519MLKEM768","TLS_AES_256_GCM_SHA384","rsa_pss_rsae_sha256","RSA-2048",3,3888,1623,5480],["reddit.com","social","TLS 1.3","X25519MLKEM768","TLS_AES_128_GCM_SHA256","rsa_pss_rsae_sha256","RSA-2048",2,2981,1605,4618],["yahoo.com","tech","TLS 1.3","x25519","TLS_AES_128_GCM_SHA256","ecdsa_secp256r1_sha256","ECDSA P-256",2,3069,1604,3433],["bing.com","tech","TLS 1.3","secp521r1","TLS_AES_256_GCM_SHA384","rsa_pss_rsae_sha256","RSA-2048",3,6187,2039,6885],["zoom.us","tech","TLS 1.3","X25519MLKEM768","TLS_AES_256_GCM_SHA384","rsa_pss_rsae_sha256","RSA-2048",3,4177,1618,5769],["salesforce.com","tech","TLS 1.3","X25519MLKEM768","TLS_AES_256_GCM_SHA384","ecdsa_secp256r1_sha256","ECDSA P-256",2,3839,1625,5307],["ebay.com","shop","TLS 1.3","X25519MLKEM768","TLS_AES_128_GCM_SHA256","rsa_pss_rsae_sha256","RSA-2048",4,6953,1603,8600],["paypal.com","bank","TLS 1.3","X25519MLKEM768","TLS_AES_128_GCM_SHA256","rsa_pss_rsae_sha256","RSA-2048",2,4575,1605,6212],["stripe.com","bank","TLS 1.3","x25519","TLS_AES_256_GCM_SHA384","ecdsa_secp256r1_sha256","ECDSA P-256",3,3194,1621,3578],["visa.com","bank","TLS 1.3","X25519MLKEM768","TLS_AES_256_GCM_SHA384","ecdsa_secp256r1_sha256","ECDSA P-256",4,3759,1619,5171],["mastercard.com","bank","TLS 1.2","secp256r1","TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384","rsa_pkcs1_sha256","RSA-2048",3,3957,1671,4472],["chase.com","bank","TLS 1.3","x25519","TLS_AES_128_GCM_SHA256","rsa_pss_rsae_sha256","RSA-2048",2,3155,1604,3700],["bankofamerica.com","bank","TLS 1.3","X25519MLKEM768","TLS_AES_128_GCM_SHA256","rsa_pss_rsae_sha256","RSA-2048",3,4060,1612,5702],["wellsfargo.com","bank","TLS 1.3","X25519MLKEM768","TLS_AES_256_GCM_SHA384","rsa_pss_rsae_sha256","RSA-2048",2,3048,1625,4701],["hsbc.com","bank","TLS 1.2","secp256r1","TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256","rsa_pkcs1_sha256","RSA-2048",3,4002,1665,4517],["barclays.co.uk","bank","TLS 1.3","X25519MLKEM768","TLS_AES_256_GCM_SHA384","rsa_pss_rsae_sha256","RSA-2048",2,4574,1625,6227],["hdfcbank.com","bank","TLS 1.3","X25519MLKEM768","TLS_AES_256_GCM_SHA384","rsa_pss_rsae_sha256","RSA-2048",3,4021,1623,5613],["icicibank.com","bank","TLS 1.3","x25519","TLS_AES_256_GCM_SHA384","rsa_pss_rsae_sha256","RSA-2048",4,6644,1624,7219],["onlinesbi.sbi","bank","TLS 1.3","x25519","TLS_AES_128_GCM_SHA256","rsa_pss_rsae_sha256","RSA-2048",3,4047,1608,4601],["irs.gov","gov","TLS 1.2","secp384r1","TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256","rsa_pkcs1_sha256","RSA-4096",4,6780,1696,7586],["nist.gov","gov","TLS 1.3","X25519MLKEM768","TLS_AES_256_GCM_SHA384","ecdsa_secp256r1_sha256","ECDSA P-256",4,3388,1619,4800],["gov.uk","gov","TLS 1.3","X25519MLKEM768","TLS_AES_128_GCM_SHA256","rsa_pss_rsae_sha256","RSA-2048",2,3024,1601,4661],["signal.org","tech","TLS 1.3","X25519MLKEM768","TLS_AES_256_GCM_SHA384","ecdsa_secp256r1_sha256","ECDSA P-256",3,2456,1621,3863],["fastly.com","tech","TLS 1.3","X25519MLKEM768","TLS_AES_128_GCM_SHA256","rsa_pss_rsae_sha256","RSA-2048",2,2538,1605,4175],["akamai.com","tech","TLS 1.3","X25519MLKEM768","TLS_AES_256_GCM_SHA384","ecdsa_secp256r1_sha256","ECDSA P-256",2,2367,1621,3836],["bbc.co.uk","social","TLS 1.3","X25519MLKEM768","TLS_AES_128_GCM_SHA256","rsa_pss_rsae_sha256","RSA-2048",3,4757,1604,6399],["nytimes.com","social","TLS 1.3","X25519MLKEM768","TLS_AES_128_GCM_SHA256","rsa_pss_rsae_sha256","RSA-2048",2,3259,1606,4896],["booking.com","shop","TLS 1.3","X25519MLKEM768","TLS_AES_128_GCM_SHA256","rsa_pss_rsae_sha256","RSA-2048",2,2973,1606,4610],["spotify.com","social","TLS 1.3","X25519MLKEM768","TLS_AES_256_GCM_SHA384","rsa_pss_rsae_sha256","RSA-2048",2,2960,1622,4547],["adobe.com","tech","TLS 1.3","X25519MLKEM768","TLS_AES_256_GCM_SHA384","ecdsa_secp256r1_sha256","ECDSA P-256",2,2280,1620,3747],["oracle.com","tech","TLS 1.3","x25519","TLS_AES_128_GCM_SHA256","rsa_pss_rsae_sha256","RSA-2048",2,4384,1605,4933],["ibm.com","tech","TLS 1.3","X25519MLKEM768","TLS_AES_256_GCM_SHA384","ecdsa_secp256r1_sha256","ECDSA P-256",2,2295,1618,3763],["dropbox.com","tech","TLS 1.3","x25519","TLS_AES_256_GCM_SHA384","ecdsa_secp256r1_sha256","ECDSA P-256",3,3115,1622,3430],["slack.com","tech","TLS 1.3","x25519","TLS_AES_256_GCM_SHA384","rsa_pss_rsae_sha256","RSA-2048",3,4050,1620,4550],["shopify.com","shop","TLS 1.3","X25519MLKEM768","TLS_AES_256_GCM_SHA384","ecdsa_secp256r1_sha256","ECDSA P-256",3,2464,1622,3870]];
-const REAL_SSH=[["github.com","ecdh-sha2-nistp256","ssh-ed25519","aes128-gcm@openssh.com"],["gitlab.com","ecdh-sha2-nistp256","ssh-ed25519","aes128-gcm@openssh.com"],["bitbucket.org","ecdh-sha2-nistp256","ssh-ed25519","aes128-gcm@openssh.com"]];
+const REAL_AT="2026-12-05 08:14 UTC";
+const REAL=[["google.com","tech","TLS 1.3","X25519MLKEM768","TLS_AES_256_GCM_SHA384","ecdsa_secp256r1_sha256","ECDSA P-256",3,3538,1621,4941],["youtube.com","social","TLS 1.3","X25519MLKEM768","TLS_AES_256_GCM_SHA384","ecdsa_secp256r1_sha256","ECDSA P-256",3,3538,1622,4941],["cloudflare.com","tech","TLS 1.3","X25519MLKEM768","TLS_AES_256_GCM_SHA384","ecdsa_secp256r1_sha256","ECDSA P-256",3,2558,1625,3964],["github.com","tech","TLS 1.3","x25519","TLS_AES_128_GCM_SHA256","ecdsa_secp256r1_sha256","ECDSA P-256",3,2725,1605,3095],["amazon.com","shop","TLS 1.3","x25519","TLS_AES_256_GCM_SHA384","rsa_pss_rsae_sha256","RSA-2048",3,5133,1621,5703],["aws.amazon.com","tech","TLS 1.3","X25519MLKEM768","TLS_AES_128_GCM_SHA256","rsa_pss_rsae_sha256","RSA-2048",3,3918,1609,5560],["microsoft.com","tech","TLS 1.3","X25519MLKEM768","TLS_AES_256_GCM_SHA384","rsa_pss_rsae_sha256","RSA-2048",4,10471,1624,12150],["apple.com","tech","TLS 1.3","X25519MLKEM768","TLS_AES_256_GCM_SHA384","ecdsa_secp256r1_sha256","ECDSA P-256",3,3015,1620,4417],["wikipedia.org","tech","TLS 1.3","x25519","TLS_AES_128_GCM_SHA256","ecdsa_secp256r1_sha256","ECDSA P-256",4,4115,1608,4489],["facebook.com","social","TLS 1.3","X25519MLKEM768","TLS_CHACHA20_POLY1305_SHA256","ecdsa_secp256r1_sha256","ECDSA P-256",2,2933,1607,4359],["whatsapp.com","social","TLS 1.3","X25519MLKEM768","TLS_CHACHA20_POLY1305_SHA256","ecdsa_secp256r1_sha256","ECDSA P-256",2,2870,1607,4297],["instagram.com","social","TLS 1.3","X25519MLKEM768","TLS_CHACHA20_POLY1305_SHA256","ecdsa_secp256r1_sha256","ECDSA P-256",2,2860,1608,4287],["netflix.com","social","TLS 1.3","x25519","TLS_AES_256_GCM_SHA384","ecdsa_secp256r1_sha256","ECDSA P-256",2,2563,1622,2877],["openai.com","tech","TLS 1.3","X25519MLKEM768","TLS_AES_256_GCM_SHA384","ecdsa_secp256r1_sha256","ECDSA P-256",3,2479,1621,3887],["x.com","social","TLS 1.3","X25519MLKEM768","TLS_AES_256_GCM_SHA384","rsa_pss_rsae_sha256","RSA-2048",3,4112,1616,5704],["linkedin.com","social","TLS 1.3","X25519MLKEM768","TLS_AES_256_GCM_SHA384","rsa_pss_rsae_sha256","RSA-2048",3,3888,1623,5480],["reddit.com","social","TLS 1.3","X25519MLKEM768","TLS_AES_128_GCM_SHA256","rsa_pss_rsae_sha256","RSA-2048",2,2981,1605,4618],["yahoo.com","tech","TLS 1.3","x25519","TLS_AES_128_GCM_SHA256","ecdsa_secp256r1_sha256","ECDSA P-256",2,3069,1604,3432],["bing.com","tech","TLS 1.3","secp521r1","TLS_AES_256_GCM_SHA384","rsa_pss_rsae_sha256","RSA-2048",3,6189,2039,6887],["zoom.us","tech","TLS 1.3","X25519MLKEM768","TLS_AES_256_GCM_SHA384","rsa_pss_rsae_sha256","RSA-2048",3,4180,1618,5772],["salesforce.com","tech","TLS 1.3","X25519MLKEM768","TLS_AES_256_GCM_SHA384","ecdsa_secp256r1_sha256","ECDSA P-256",2,3839,1625,5307],["ebay.com","shop","TLS 1.3","X25519MLKEM768","TLS_AES_128_GCM_SHA256","rsa_pss_rsae_sha256","RSA-2048",4,6953,1603,8600],["paypal.com","bank","TLS 1.3","X25519MLKEM768","TLS_AES_128_GCM_SHA256","rsa_pss_rsae_sha256","RSA-2048",2,4575,1605,6212],["stripe.com","bank","TLS 1.3","x25519","TLS_AES_256_GCM_SHA384","ecdsa_secp256r1_sha256","ECDSA P-256",3,3194,1621,3578],["visa.com","bank","TLS 1.3","X25519MLKEM768","TLS_AES_256_GCM_SHA384","ecdsa_secp256r1_sha256","ECDSA P-256",4,3759,1619,5171],["mastercard.com","bank","TLS 1.2","secp256r1","TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384","rsa_pkcs1_sha256","RSA-2048",3,3957,1671,4472],["chase.com","bank","TLS 1.3","x25519","TLS_AES_256_GCM_SHA384","rsa_pss_rsae_sha256","RSA-2048",2,3152,1620,3713],["bankofamerica.com","bank","TLS 1.3","X25519MLKEM768","TLS_AES_128_GCM_SHA256","rsa_pss_rsae_sha256","RSA-2048",3,4060,1612,5702],["wellsfargo.com","bank","TLS 1.3","X25519MLKEM768","TLS_AES_256_GCM_SHA384","rsa_pss_rsae_sha256","RSA-2048",2,3048,1625,4701],["hsbc.com","bank","TLS 1.2","secp256r1","TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256","rsa_pkcs1_sha256","RSA-2048",3,4002,1665,4517],["barclays.co.uk","bank","TLS 1.3","X25519MLKEM768","TLS_AES_256_GCM_SHA384","rsa_pss_rsae_sha256","RSA-2048",2,4574,1625,6227],["hdfcbank.com","bank","TLS 1.3","X25519MLKEM768","TLS_AES_256_GCM_SHA384","rsa_pss_rsae_sha256","RSA-2048",3,4021,1623,5613],["icicibank.com","bank","TLS 1.3","x25519","TLS_AES_256_GCM_SHA384","rsa_pss_rsae_sha256","RSA-2048",3,5137,1624,5707],["onlinesbi.sbi","bank","TLS 1.3","x25519","TLS_AES_128_GCM_SHA256","rsa_pss_rsae_sha256","RSA-2048",3,4047,1608,4601],["irs.gov","gov","TLS 1.2","secp384r1","TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256","rsa_pkcs1_sha256","RSA-4096",4,6780,1696,7586],["nist.gov","gov","TLS 1.3","X25519MLKEM768","TLS_AES_256_GCM_SHA384","ecdsa_secp256r1_sha256","ECDSA P-256",4,3389,1619,4802],["gov.uk","gov","TLS 1.3","X25519MLKEM768","TLS_AES_128_GCM_SHA256","rsa_pss_rsae_sha256","RSA-2048",2,3024,1601,4661],["signal.org","tech","TLS 1.3","X25519MLKEM768","TLS_AES_256_GCM_SHA384","ecdsa_secp256r1_sha256","ECDSA P-256",3,2456,1621,3863],["fastly.com","tech","TLS 1.3","X25519MLKEM768","TLS_AES_128_GCM_SHA256","rsa_pss_rsae_sha256","RSA-2048",2,2539,1605,4176],["akamai.com","tech","TLS 1.3","X25519MLKEM768","TLS_AES_256_GCM_SHA384","ecdsa_secp256r1_sha256","ECDSA P-256",2,2367,1621,3835],["bbc.co.uk","social","TLS 1.3","X25519MLKEM768","TLS_AES_128_GCM_SHA256","rsa_pss_rsae_sha256","RSA-2048",3,4757,1604,6399],["nytimes.com","social","TLS 1.3","X25519MLKEM768","TLS_AES_128_GCM_SHA256","rsa_pss_rsae_sha256","RSA-2048",2,3259,1606,4896],["booking.com","shop","TLS 1.3","X25519MLKEM768","TLS_AES_128_GCM_SHA256","rsa_pss_rsae_sha256","RSA-2048",2,2973,1606,4610],["spotify.com","social","TLS 1.3","X25519MLKEM768","TLS_AES_256_GCM_SHA384","rsa_pss_rsae_sha256","RSA-2048",2,2960,1622,4547],["adobe.com","tech","TLS 1.3","X25519MLKEM768","TLS_AES_256_GCM_SHA384","ecdsa_secp256r1_sha256","ECDSA P-256",2,2280,1620,3747],["oracle.com","tech","TLS 1.3","X25519MLKEM768","TLS_AES_128_GCM_SHA256","rsa_pss_rsae_sha256","RSA-2048",3,5298,1605,6976],["ibm.com","tech","TLS 1.3","X25519MLKEM768","TLS_AES_256_GCM_SHA384","ecdsa_secp256r1_sha256","ECDSA P-256",2,2295,1618,3763],["dropbox.com","tech","TLS 1.3","X25519MLKEM768","TLS_AES_256_GCM_SHA384","ecdsa_secp256r1_sha256","ECDSA P-256",3,3115,1622,4517],["slack.com","tech","TLS 1.3","x25519","TLS_AES_256_GCM_SHA384","rsa_pss_rsae_sha256","RSA-2048",3,4050,1620,4550],["shopify.com","shop","TLS 1.3","X25519MLKEM768","TLS_AES_256_GCM_SHA384","ecdsa_secp256r1_sha256","ECDSA P-256",3,2464,1622,3871]];
+const REAL_SSH=[["github.com","mlkem768x25519-sha256","ssh-ed25519","chacha20-poly1305@openssh.com"],["gitlab.com","mlkem768x25519-sha256","ssh-ed25519","chacha20-poly1305@openssh.com"],["bitbucket.org","mlkem768x25519-sha256","ssh-ed25519","chacha20-poly1305@openssh.com"]];
 const RH=h=>REAL.find(r=>r[0]===h);
 function rmap(id,tag,sub,rows){const el=document.getElementById(id);if(!el)return;el.innerHTML=`<div class="rmap-h"><span class="tag">${tag}</span><span class="sub">${sub}</span></div><div class="rhead"><span>In the story</span><span></span><span>The real thing</span><span>Actual value</span></div>`+rows.map(r=>`<div class="rrow"><span class="sty">${r[0]}</span><span class="arr">→</span><span class="rl">${r[1]}</span><span class="val">${r[2]}</span></div>`).join('');}
 const isPQ=r=>/MLKEM/.test(r[3]);
@@ -875,7 +1015,7 @@ $('#playSteps').addEventListener('click',()=>{
 sel.addEventListener('change',drawSteps);
 
 /* ---------- paint ---------- */
-const COLORS=[[242,85,63],[47,124,246],[122,79,232],[20,169,124],[230,80,170]];
+const COLORS=[[255,45,85],[30,123,255],[139,61,255],[0,196,140],[255,46,154]];
 const YELLOW=[247,200,40];
 let aC=0,bC=1,robotPaint=false;
 const mix=(...cs)=>cs[0].map((_,k)=>Math.round(cs.reduce((s,c)=>s+c[k],0)/cs.length));
@@ -903,7 +1043,7 @@ paint();
 /* ---------- Chapter 3 robot ---------- */
 const ROBOT=[
   ['RSA-2048','Signatures, sending keys','112','≈ 0','broken'],
-  ['RSA-4096 (bigger!)','Signatures, sending keys','≈ 140','≈ 0','broken'],
+  ['RSA-4096 (bigger!)','Signatures, sending keys','≈ 152','≈ 0','broken'],
   ['Diffie-Hellman (ffdhe)','Key exchange','112','≈ 0','broken'],
   ['X25519 / ECDH P-256','Key exchange (TLS, SSH, Signal)','128','≈ 0','broken'],
   ['ECDSA / Ed25519','Certificates, code signing, Bitcoin','128','≈ 0','broken'],
@@ -911,7 +1051,7 @@ const ROBOT=[
   ['AES-256 / ChaCha20','Scrambling data','256','≈ 128','safe'],
   ['SHA-256 / SHA-384','Fingerprints (hashes)','256 / 384','≈ 128 / 192','safe'],
   ['HMAC / HKDF','Tamper checks, key cutting','256','≈ 128','safe'],
-  ['ML-KEM-768 (new)','Key exchange','≈ 192 (cat. 3)','no known speed-up','safe']
+  ['ML-KEM-768 (new)','Key exchange','≈ 192 (cat. 3)','no practical attack known','safe']
 ];
 let robotOn=false;
 function drawRobot(){
@@ -934,7 +1074,7 @@ function mosca(){
    <div class="tl-bar" style="top:52px;left:${p(Y)};width:${p(X)};background:${X+Y>Z?'var(--coral)':'var(--mint)'}">Data must stay secret ${X}y</div>
    <div class="tl-q" style="left:${p(Z)}"><span>Robot · year ${Z}</span></div>`;
   const late=X+Y-Z;
-  $('#moscaV').innerHTML=late>0?`<span style="color:var(--coral)">${X} + ${Y} = ${X+Y} is more than ${Z}. You're late: ${late} years of secrets would be exposed. Start now.</span>`:`<span style="color:var(--mint)">${X} + ${Y} = ${X+Y} is not more than ${Z}. You have ${-late} spare years, but estimates keep shrinking.</span>`;
+  $('#moscaV').innerHTML=late>0?`<span style="color:var(--coral-ink)">${X} + ${Y} = ${X+Y} is more than ${Z}. You're late: ${late} years of secrets would be exposed. Start now.</span>`:`<span style="color:var(--mint-ink)">${X} + ${Y} = ${X+Y} is not more than ${Z}. You have ${-late} spare years, but estimates keep shrinking.</span>`;
 }
 ['#mX','#mY','#mZ'].forEach(s=>$(s).addEventListener('input',mosca));mosca();
 
@@ -982,7 +1122,7 @@ lc.addEventListener('click',e=>{
   const r=lc.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
   let best=null,bd=1e9;lattice.forEach(p=>{const d=(p[0]-x)**2+(p[1]-y)**2;if(d<bd){bd=d;best=p;}});guess=best;drawLwe();
   const n=+$('#noise').value;
-  $('#lweMsg').innerHTML=guess===secret?`<b style="color:var(--mint)">Found it!</b> ${n<30?'With little wobble and only two directions, it is easy.':'Lucky! With this much wobble several dots look equally likely.'} Now imagine 768 directions.`:`<b style="color:var(--coral)">Not that one.</b> The green ring was the treasure. The wobble hid it among its neighbours. Real ML-KEM has 768 directions, so there are astronomically more neighbours.`;
+  $('#lweMsg').innerHTML=guess===secret?`<b style="color:var(--mint-ink)">Found it!</b> ${n<30?'With little wobble and only two directions, it is easy.':'Lucky! With this much wobble several dots look equally likely.'} Now imagine 768 directions.`:`<b style="color:var(--coral-ink)">Not that one.</b> The green ring was the treasure. The wobble hid it among its neighbours. Real ML-KEM has 768 directions, so there are astronomically more neighbours.`;
 });
 $('#noise').addEventListener('input',newTreasure);$('#newMap').addEventListener('click',newTreasure);
 addEventListener('resize',()=>{newTreasure();});
@@ -993,9 +1133,9 @@ const ALGOS=[
   ['The new secret-box maker','ML-KEM · FIPS 203 · was Kyber','Replaces X25519 and ECDH for agreeing a secret. Already the default handshake in Chrome, Firefox, Safari, OpenSSL 3.5 and OpenSSH 10.',[['Public key','1,184 B (768)'],['Box','1,088 B'],['Secret','32 B']],'safe','In use'],
   ['The new everyday stamp','ML-DSA · FIPS 204 · was Dilithium','Replaces RSA and ECDSA signatures. Fast to check, but each stamp is 40 to 70 times bigger than ECDSA.',[['Public key','1,952 B (65)'],['Signature','3,309 B'],['ECDSA was','64 B']],'warn','Rolling out'],
   ['The super-careful stamp','SLH-DSA · FIPS 205 · was SPHINCS+','Built only from hash functions, which we trust a lot. Big and slow, so used for things signed rarely and trusted for decades, like root keys.',[['Public key','32 B'],['Signature','7,856 B (128s)'],['Up to','49,856 B']],'warn','Niche'],
-  ['The tiny stamp (handle with care)','FN-DSA · FIPS 206 draft · was Falcon','Smallest lattice signatures, great for certificate chains. Tricky floating-point maths, so leave it to specialists.',[['Public key','897 B'],['Signature','≈ 666 B'],['Status','Draft']],'info','Coming'],
+  ['The tiny stamp (handle with care)','FN-DSA · FIPS 206 (being written) · was Falcon','Smallest lattice signatures, great for certificate chains. Tricky floating-point maths, so leave it to specialists.',[['Public key','897 B'],['Signature','≈ 666 B'],['Status','Not final yet']],'info','Coming'],
   ['The one-page cheque book','LMS / XMSS · RFC 8554 / 8391','Small, fast hash signatures required for firmware today. Each page may be used once: reuse a page and forgery becomes possible.',[['Rule','Never reuse a page'],['Lives in','An HSM'],['Used for','Firmware']],'safe','Required now'],
-  ['The backup box maker','HQC · chosen March 2025','Uses different maths (error-correcting codes), so it is insurance if lattices are ever weakened.',[['Public key','≈ 2.2 KB'],['Box','≈ 4.5 KB'],['Status','Draft standard']],'info','Backup']
+  ['The backup box maker','HQC · chosen March 2025','Uses different maths (error-correcting codes), so it is insurance if lattices are ever weakened.',[['Public key','≈ 2.2 KB'],['Box','≈ 4.4 KB'],['Status','Standard being written']],'info','Backup']
 ];
 $('#algos').innerHTML=ALGOS.map(a=>`<div class="algo"><div class="row" style="justify-content:space-between"><span class="pill ${a[4]}">${a[5]}</span></div><div class="nick">${a[0]}</div><div class="formal">${a[1]}</div><p>${a[2]}</p><dl>${a[3].map(d=>`<dt>${d[0]}</dt><dd>${d[1]}</dd>`).join('')}</dl></div>`).join('');
 
@@ -1135,13 +1275,13 @@ $('#mGroup').value=3;menus();
 const GHs=REAL_SSH.map(x=>x[0]).join(', ');
 const STATUS=[
  ['safe','Web browsing (HTTPS)','Hybrid key exchange on by default in Chrome, Edge, Firefox and Safari, and at big CDNs and clouds.',`TLS 1.3 · X25519MLKEM768 (0x11EC). Measured: ${REAL.filter(isPQ).length} of ${REAL.length} sites chose it.`],
- ['risk','Website certificates','Still RSA or ECDSA. PQ versions (Merkle Tree Certificates, composite) are being designed.',`Measured: 0 of ${REAL.length} PQ. ${REAL.filter(r=>/^RSA/.test(r[6])).length} RSA, ${REAL.filter(r=>/^ECDSA/.test(r[6])).length} ECDSA. Future: mldsa65 (0x0905, draft).`],
- ['warn','SSH','OpenSSH 10 offers ML-KEM by default, but the server must support it too. Host and user keys are still classical.',`Client offers mlkem768x25519-sha256. Measured: ${GHs} still chose ecdh-sha2-nistp256.`],
- ['safe','Signal and iMessage','Signal: PQXDH (2023) and SPQR ratchet (2025). iMessage: PQ3 (2024).','Signal PQXDH = X25519 + ML-KEM (Kyber-1024), then Double Ratchet with AES-256'],
+ ['risk','Website certificates','Still RSA or ECDSA. Chrome and Cloudflare tested Merkle Tree Certificates in 2026; the first real ones are planned for 2027.',`Measured: 0 of ${REAL.length} PQ. ${REAL.filter(r=>/^RSA/.test(r[6])).length} RSA, ${REAL.filter(r=>/^ECDSA/.test(r[6])).length} ECDSA. Future: mldsa65 (0x0905, draft).`],
+ [REAL_SSH.every(x=>/mlkem|sntrup/.test(x[1]))?'safe':'warn','SSH','OpenSSH 10 uses ML-KEM by default and the big code hosts support it. Host and user keys are still classical.',`Client offers mlkem768x25519-sha256. Measured: ${REAL_SSH.filter(x=>/mlkem|sntrup/.test(x[1])).length} of ${REAL_SSH.length} (${GHs}) chose it.`],
+ ['safe','Signal and iMessage','Signal: PQXDH (2023) and SPQR ratchet (2025). iMessage: PQ3 (2024).','Signal: PQXDH (X25519 + Kyber-1024) to start, then SPQR adds ML-KEM-768 to the ratchet · messages with AES-256'],
  ['warn','VPNs (IPsec, WireGuard)','IKEv2 with ML-KEM in strongSwan and big firewall vendors. WireGuard: pre-shared key or Rosenpass.','strongSwan: ike = aes256-sha384-x25519-ke1_mlkem768 (RFC 9370)'],
  ['warn','Login tokens (JWT, OAuth)','HMAC tokens are safe. RS256 and ES256 are still classical; ML-DSA for JOSE is a draft.','{"alg":"ES256"} → 64 B signature. ML-DSA-65 → 3,309 B (≈ 4.4 KB base64url)'],
  ['warn','Code and firmware signing','Firmware: LMS/XMSS required now. Containers and packages: roadmaps in progress.','cosign: ECDSA P-256 today · firmware: LMS with SHA-256 (RFC 8554, CNSA 2.0)'],
- ['warn','Email (S/MIME, PGP)','ML-KEM and ML-DSA drafts for CMS and OpenPGP. Not common yet.','S/MIME today: RSA key transport + AES-256 · PGP: RSA-3072 or Curve25519'],
+ ['warn','Email (S/MIME, PGP)','The IETF approved quantum-safe OpenPGP in 2026 and S/MIME rules are arriving. Email apps have barely started.','S/MIME today: RSA key transport + AES-256 · PGP: RSA-3072 or Curve25519'],
  ['risk','Wi-Fi (WPA3)','The password handshake is classical. Not yet PQ.','WPA3-SAE "Dragonfly" on P-256 (group 19), data with AES-CCMP/GCMP'],
  ['risk','Bluetooth LE','Pairing uses classical elliptic curves. Not yet PQ.','LE Secure Connections: ECDH P-256, data with AES-CCM'],
  ['risk','5G phones','SUCI identity hiding uses X25519 or P-256. 3GPP is studying PQ.','SUCI ECIES Profile A (X25519) / Profile B (P-256); calls use AES, SNOW, ZUC'],
@@ -1150,11 +1290,11 @@ const STATUS=[
 $('#status').innerHTML=STATUS.map(s=>`<div class="st ${s[0]}"><span class="pill ${s[0]}">${s[0]==='safe'?'Upgraded':s[0]==='warn'?'Rolling out':'Not yet'}</span><b>${s[1]}</b><p>${s[2]}</p><code class="actual">${s[3]}</code></div>`).join('');
 
 /* ---------- phases ---------- */
-const PH=[['Govern','Pick a leader','Name an owner, set a budget, map deadlines (NIST IR 8547, CNSA 2.0, EU roadmap).','RSA, ECDSA, ECDH at 112-bit: deprecated 2030, disallowed 2035'],
+const PH=[['Govern','Pick a leader','Name an owner, set a budget, map deadlines (NIST IR 8547, CNSA 2.0, EU roadmap).','NIST IR 8547 (final): RSA, ECDSA, EdDSA, DH, ECDH\n→ deprecated after 2030, disallowed after 2035'],
  ['Discover','Find every lock','Build a CBOM: every algorithm, key size, library, certificate and key store.','openssl s_client -connect host:443 -tls1_3\n→ "Negotiated TLS1.3 group: x25519"'],
  ['Prioritise','Biggest danger first','Score by how long data stays secret, how easy it is to record, and how hard it is to replace.','Mosca: X + Y > Z → start now'],
  ['Quick wins','Fix the front door','Turn on the hybrid group at the edge, upgrade OpenSSH, require TLS 1.3.','# nginx (OpenSSL 3.5+)\nssl_ecdh_curve X25519MLKEM768:X25519:secp256r1;\n# sshd_config\nKexAlgorithms mlkem768x25519-sha256,curve25519-sha256'],
- ['Internal links','Fix the inside doors','Service mesh, gRPC, database clients, proxies and sidecars.','Go 1.24+: on by default (leave CurvePreferences unset)\nJava: -Djdk.tls.namedGroups=X25519MLKEM768,x25519\nEnvoy: ecdh_curves: [X25519MLKEM768, X25519, P-256]'],
+ ['Internal links','Fix the inside doors','Service mesh, gRPC, database clients, proxies and sidecars.','Go 1.24+: on by default (leave CurvePreferences unset)\nJava 27+: X25519MLKEM768 on by default (JEP 527)\nEnvoy: ecdh_curves: [X25519MLKEM768, X25519, P-256]'],
  ['Certificates','New ID cards','A private CA with ML-DSA, composite certificates, token and code signing.','openssl req -x509 -newkey ML-DSA-65 \\\n  -keyout ca.key -out ca.crt -subj "/CN=Internal PQ CA"'],
  ['Long tail','The old toys','IoT, factory equipment, HSMs, smart cards, vendor contracts.','WireGuard stop-gap: wg genpsk → PresharedKey = …\nFirmware: LMS/XMSS in an HSM'],
  ['Verify','Keep checking','Packet checks, scans, dashboards of which groups are really used.','Wireshark filter:\ntls.handshake.extensions_key_share_group == 0x11ec']];
@@ -1166,7 +1306,9 @@ const MY=[['Quantum computers will break all encryption.','They break public-key
  ['Bigger RSA or ECC keys fix it.','They don\'t. Shor\'s algorithm copes easily with bigger keys.'],
  ['PQC is too slow.','ML-KEM is about as fast as X25519. The cost is extra bytes, not CPU.'],
  ['Quantum key distribution (QKD) is the answer.','QKD needs special hardware and links and doesn\'t prove identity. NSA, NCSC, ANSSI and BSI recommend PQC.'],
- ['TLS forward secrecy protects us.','It protects against a stolen server key later, not against a robot breaking the temporary exchange.']];
+ ['TLS forward secrecy protects us.','It protects against a stolen server key later, not against a robot breaking the temporary exchange.'],
+ ['New research in late 2026 broke ML-KEM.','No. November 2026 papers found a new quantum method for lattice puzzles, but against real ML-KEM and ML-DSA settings it is hopelessly slow. Cloudflare, PQShield and the NSA all say: keep migrating.'],
+ ['Quantum-safe certificates are everywhere now.','Not yet. All 50 sites we tested still use RSA or ECDSA certificates. Only the key exchange has moved.']];
 $('#mythList').innerHTML=MY.map((m,i)=>`<button type="button" class="myth" data-i="${i}" aria-pressed="false"><span class="lab">Myth · tap to flip</span><span class="t">${m[0]}</span></button>`).join('');
 $('#mythList').addEventListener('click',e=>{const b=e.target.closest('.myth');if(!b)return;const m=MY[+b.dataset.i];const f=!b.classList.contains('flip');b.classList.toggle('flip',f);b.setAttribute('aria-pressed',f);
   b.innerHTML=f?`<span class="lab">Fact</span><span class="t">${m[1]}</span>`:`<span class="lab">Myth · tap to flip</span><span class="t">${m[0]}</span>`;});
@@ -1196,23 +1338,23 @@ $('#realAt').textContent=REAL_AT.replace(/(\d{4})-(\d\d)-(\d\d).*/,(m,y,mo,d)=>n
     ['safe',`${pq} of ${n}`,'websites chose the hybrid quantum-safe handshake X25519MLKEM768'],
     ['risk',`0 of ${n}`,`use a quantum-safe certificate. ${rsa} use RSA, ${n-rsa} use ECDSA`],
     ['warn',`${t12.length} of ${n}`,'still use TLS 1.2: '+t12.map(r=>r[0]).join(', ')],
-    ['risk',`${sshpq} of ${REAL_SSH.length}`,'code-hosting SSH servers accepted a quantum-safe key exchange'],
+    [sshpq===REAL_SSH.length?'safe':'risk',`${sshpq} of ${REAL_SSH.length}`,'code-hosting SSH servers chose a quantum-safe key exchange'],
     ['info',fmt(avgPQ)+' B','what our client sent per handshake to quantum-safe sites'],
     ['info',fmt(Math.round(REAL.reduce((a,r)=>a+r[8],0)/n))+' B','average certificate chain size today (classical)'],
     ['info',fmt(Math.max(...REAL.map(r=>r[8])))+' B','largest chain we saw ('+REAL.reduce((a,r)=>r[8]>a[8]?r:a)[0]+')'],
-    ['safe',Math.round(pq/n*100)+'%','of our sample is harvest-proof, close to Cloudflare\'s 67%']
+    ['safe',Math.round(pq/n*100)+'%','of our sample is harvest-proof, in line with Cloudflare\'s 73% (Dec 2026)']
   ].map(t=>`<div class="tile ${t[0]}"><b>${t[1]}</b><span>${t[2]}</span></div>`).join('');
   $('#catBars').innerHTML=Object.keys(CAT).map(k=>{const rs=REAL.filter(r=>r[1]===k),q=rs.filter(isPQ).length,pc=Math.round(q/rs.length*100);
     return `<div class="bar"><span class="nm">${CAT[k]}</span><span class="track"><span class="fill" style="width:${pc}%;background:var(--mint)"></span></span><span class="v">${q}/${rs.length} · ${pc}%</span></div>`;}).join('');
-  // trend chart: x = months since Jan 2025 (0..23), y = %
-  const X=m=>40+m/23*360,Y=v=>200-v/100*175;
+  // trend chart: x = months since Jan 2025 (0..24), y = %
+  const X=m=>40+m/24*350,Y=v=>200-v/100*175;
   let g='';[0,25,50,75,100].forEach(v=>{g+=`<line x1="40" x2="400" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="32" y="${Y(v)+4}" text-anchor="end">${v}%</text>`;});
-  [['Jan 2025',0],['Jan 2026',12],['Nov 2026',22]].forEach(t=>{g+=`<text x="${X(t[1])}" y="220" text-anchor="middle">${t[0]}</text>`;});
-  const pts=[[0,29,'29%'],[11,52,'52%'],[15,67,'≈67%']];
+  [['Jan 2025',0],['Jan 2026',12],['Dec 2026',23]].forEach(t=>{g+=`<text x="${X(t[1])}" y="220" text-anchor="middle">${t[0]}</text>`;});
+  const pts=[[0,29,'29%'],[11,52,'52%'],[15,67,'≈67%'],[23,73,'73%']];
   g+=`<polyline fill="none" stroke="var(--mint)" stroke-width="3" points="${pts.map(p=>X(p[0])+','+Y(p[1])).join(' ')}"/>`;
-  pts.forEach(p=>{g+=`<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="5" fill="var(--mint)"/><text class="lab" x="${X(p[0])}" y="${Y(p[1])-11}" text-anchor="middle">${p[2]}</text>`;});
+  pts.forEach(p=>{const left=p[0]===11;g+=`<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="5" fill="var(--mint)"/><text class="lab" x="${X(p[0])+(left?-8:0)}" y="${Y(p[1])-(left?8:13)}" text-anchor="${left?'end':'middle'}">${p[2]}</text>`;});
   const ours=Math.round(pq/n*100);
-  g+=`<circle cx="${X(22)}" cy="${Y(ours)}" r="6" fill="var(--grape)"/><text class="lab" x="${X(22)-8}" y="${Y(ours)+22}" text-anchor="end" style="fill:var(--grape)">our 50 sites: ${ours}%</text>`;
+  g+=`<circle cx="${X(23)}" cy="${Y(ours)}" r="10" fill="none" stroke="var(--grape)" stroke-width="3"/><line x1="${X(23)}" x2="${X(23)}" y1="${Y(ours)+11}" y2="${Y(ours)+46}" stroke="var(--grape)" stroke-width="2" stroke-dasharray="3 3"/><text class="lab" x="${X(23)+6}" y="${Y(ours)+62}" text-anchor="end" style="fill:var(--grape-ink)">our 50 sites (${DAY}): ${ours}%</text>`;
   $('#trend').innerHTML=g;
   let f='all';
   function table(){
@@ -1307,7 +1449,7 @@ function dotTexture(){const c=document.createElement('canvas');c.width=c.height=
   const R=new THREE.WebGLRenderer({antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio,2));host.prepend(R.domElement);
   const S=new THREE.Scene(),C=new THREE.PerspectiveCamera(38,1,.1,100);C.position.set(0,0,13);
   const N=2600,base=new Float32Array(N*3),pos=new Float32Array(N*3),col=new Float32Array(N*3),ph=new Float32Array(N),dir=new Float32Array(N*3);
-  const pal=[0xF2553F,0xF7B500,0x14A97C,0x2F7CF6,0x7A4FE8].map(h=>new THREE.Color(h));
+  const pal=[0xFF2D55,0xFFB800,0x00C48C,0x1E7BFF,0x8B3DFF,0xFF2E9A,0x00C2E0].map(h=>new THREE.Color(h));
   for(let i=0;i<N;i++){
     let x,y,z;
     if(i<N*.66){const w=4.4,h=3.3,d=1.5,f=Math.floor(Math.random()*6);const u=Math.random()-.5,v=Math.random()-.5;
@@ -1345,22 +1487,22 @@ function net(){
   const R=new THREE.WebGLRenderer({antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio,2));host.prepend(R.domElement);
   const S=new THREE.Scene(),C=new THREE.PerspectiveCamera(40,1,.1,200);
   S.add(new THREE.AmbientLight(0xffffff,.75));const dl=new THREE.DirectionalLight(0xffffff,.7);dl.position.set(4,10,8);S.add(dl);
-  const HEX={safe:0x14A97C,risk:0xF2553F,data:0x2F7CF6,grape:0x7A4FE8,sun:0xF7B500,node:0x56608A,locked:0x8A94BE};
+  const HEX={safe:0x00C48C,risk:0xFF2D55,data:0x1E7BFF,grape:0x8B3DFF,sun:0xFFB800,node:0x4E4878,locked:0x9A8FD0};
   function label(text,sub){
     const c=document.createElement('canvas'),g=c.getContext('2d');c.width=512;c.height=sub?132:84;
     g.font='800 34px Nunito, system-ui, sans-serif';const w=Math.max(g.measureText(text).width,sub?(g.font='600 24px Nunito, system-ui',g.measureText(sub).width):0)+44;
     const x=(512-w)/2;g.fillStyle='rgba(255,255,255,.94)';g.beginPath();g.roundRect?g.roundRect(x,4,w,c.height-8,22):g.rect(x,4,w,c.height-8);g.fill();
-    g.fillStyle='#1A2142';g.textAlign='center';g.textBaseline='middle';g.font='800 34px Nunito, system-ui, sans-serif';g.fillText(text,256,sub?44:42);
-    if(sub){g.font='600 24px Nunito, system-ui, sans-serif';g.fillStyle='#56608A';g.fillText(sub,256,94);}
+    g.fillStyle='#1A1240';g.textAlign='center';g.textBaseline='middle';g.font='800 34px Nunito, system-ui, sans-serif';g.fillText(text,256,sub?44:42);
+    if(sub){g.font='600 24px Nunito, system-ui, sans-serif';g.fillStyle='#4E4878';g.fillText(sub,256,94);}
     const tx=new THREE.CanvasTexture(c);tx.anisotropy=4;const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:tx,transparent:true,depthWrite:false}));
     sp.scale.set(5,5*c.height/512,1);return sp;}
   const CLIENTS=[['Chrome on a laptop','browser'],['Safari on an iPhone','phone'],['Old Android app','app'],['Smart camera','iot'],['Admin over SSH','ssh'],['Payments batch job','java']];
   const SERVERS=[['mybank.com','bank'],['videos.example','cdn'],['mail.example','mail'],['partner-bank API','legacy'],['camera-cloud','iot'],['ops server (SSH)','ssh']];
   const hub=new THREE.Vector3(0,.4,0);
   const nodes={c:[],s:[]};
-  const mClient=new THREE.MeshStandardMaterial({color:0x2F7CF6,roughness:.45}),mServer=new THREE.MeshStandardMaterial({color:0x7A4FE8,roughness:.45});
+  const mClient=new THREE.MeshStandardMaterial({color:0x1E7BFF,roughness:.45}),mServer=new THREE.MeshStandardMaterial({color:0x8B3DFF,roughness:.45});
   const gClient=new THREE.BoxGeometry(1.3,.85,.22),gServer=new THREE.BoxGeometry(.8,1.3,.8);
-  const lineMat=new THREE.LineBasicMaterial({color:0x8A94BE,transparent:true,opacity:.35});
+  const lineMat=new THREE.LineBasicMaterial({color:0x9A8FD0,transparent:true,opacity:.35});
   function addSide(list,arr,x,geo,mat,sideLabel){
     list.forEach((n,i)=>{const y=4.2-i*1.75,p=new THREE.Vector3(x,y,0);const m=new THREE.Mesh(geo,mat);m.position.copy(p);S.add(m);
       const l=label(n[0]);l.position.set(x+(x<0?-3:3),y,0);S.add(l);arr.push({p,mesh:m,name:n[0],kind:n[1],lab:l});
@@ -1372,9 +1514,9 @@ function net(){
   const hl=label('The internet');hl.position.set(0,2.2,0);S.add(hl);
   // collector jar
   const jarPos=new THREE.Vector3(0,-5.4,0);
-  const jar=new THREE.Mesh(new THREE.CylinderGeometry(1.5,1.5,2.4,40,1,true),new THREE.MeshStandardMaterial({color:0xBFD4FF,transparent:true,opacity:.28,side:THREE.DoubleSide,roughness:.1}));jar.position.copy(jarPos);S.add(jar);
-  const lid=new THREE.Mesh(new THREE.CylinderGeometry(1.6,1.6,.25,40),new THREE.MeshStandardMaterial({color:0xF7B500}));lid.position.set(0,jarPos.y+1.3,0);S.add(lid);
-  const baseD=new THREE.Mesh(new THREE.CylinderGeometry(1.5,1.5,.12,40),new THREE.MeshStandardMaterial({color:0x8A94BE}));baseD.position.set(0,jarPos.y-1.2,0);S.add(baseD);
+  const jar=new THREE.Mesh(new THREE.CylinderGeometry(1.5,1.5,2.4,40,1,true),new THREE.MeshStandardMaterial({color:0xD4C6FF,transparent:true,opacity:.28,side:THREE.DoubleSide,roughness:.1}));jar.position.copy(jarPos);S.add(jar);
+  const lid=new THREE.Mesh(new THREE.CylinderGeometry(1.6,1.6,.25,40),new THREE.MeshStandardMaterial({color:0xFFB800}));lid.position.set(0,jarPos.y+1.3,0);S.add(lid);
+  const baseD=new THREE.Mesh(new THREE.CylinderGeometry(1.5,1.5,.12,40),new THREE.MeshStandardMaterial({color:0x9A8FD0}));baseD.position.set(0,jarPos.y-1.2,0);S.add(baseD);
   const jl=label('Sneaky collector','copies every message');jl.position.set(3.6,jarPos.y,0);S.add(jl);
   S.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([hub,new THREE.Vector3(0,jarPos.y+1.4,0)]),new THREE.LineDashedMaterial({color:HEX.risk,dashSize:.25,gapSize:.18,transparent:true,opacity:.6})).computeLineDistances());
 

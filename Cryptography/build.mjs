@@ -203,7 +203,7 @@ function drawer() {
 <div class="search-pop" id="searchPop" hidden><div class="search-box"><input id="searchInput" type="search" placeholder="Search: nonce, Argon2, TLS handshake…" autocomplete="off"><button class="icon-btn" id="closeSearch" aria-label="Close search">✕</button></div><ol id="searchResults"></ol></div>`;
 }
 function footer() {
-  return `<footer class="site-foot"><p>✏️ <b>CryptoSketch</b> · every word comes from <i>Cryptography, Explained</i> · built with doodles, real crypto (Web Crypto API) and too much coffee ☕</p><p><a href="index.html">Home</a> · <a href="start.html">Start</a> · <a href="shorts.html">Shorts</a> · <a href="chapter-20.html">Cheat sheet</a> · <a href="chapter-21.html">Glossary</a></p></footer>`;
+  return `<footer class="site-foot"><p>✏️ <b>CryptoSketch</b> · every word comes from <i>Cryptography, Explained</i> · built with doodles, real crypto (Web Crypto API) and too much coffee ☕</p><p><a href="index.html">Home</a> · <a href="start.html">Start</a> · <a href="shorts.html">Shorts</a> · <a href="chapter-21.html">Cheat sheet</a> · <a href="chapter-22.html">Glossary</a></p></footer>`;
 }
 const SVG_DEFS = `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="wobble"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.2"/></filter></defs></svg>`;
 
@@ -217,7 +217,8 @@ function page({ title, desc, body, bodyClass = '', scripts = [], inline = '' }) 
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
-<meta name="theme-color" content="#fdf8ee">
+<meta name="theme-color" content="#fff8ef" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#120c2e" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🔐</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -395,7 +396,7 @@ ${nextCard}
     <p class="hero-sub">${esc(subtitle)}</p>
     <p class="decrypt-line" aria-live="polite"><span id="decrypt">Every secret on the internet is guarded by math. Let’s learn how.</span></p>
     <div class="hero-actions"><a class="btn big" id="ctaStart" href="start.html">▶ Start the journey</a><a class="btn ghost" href="shorts.html">⚡ 60-second Shorts</a><a class="btn ghost" href="animation.html">🎬 2-minute animation</a></div>
-    <p class="hero-meta">${MAXCH} chapters · 80 interactive demos (many running real crypto) · 150+ pros &amp; cons cards · 1 locked vault</p>
+    <p class="hero-meta">${MAXCH} chapters · 82 interactive demos (many running real crypto) · 150+ pros &amp; cons cards · 1 locked vault</p>
   </div>
   <div class="hero-doodle" data-doodle="hero" aria-hidden="true"></div>
 </section>

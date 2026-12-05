@@ -36,6 +36,7 @@ window.CATEGORIES = [
   { id: "security",   name: "Security & Cryptography", icon: "lock",    blurb: "Locks, keys, signatures and the threats they defend against." },
   { id: "networking", name: "Networking & Protocols",  icon: "network", blurb: "How bytes find their way across the internet." },
   { id: "systems",    name: "Operating Systems",       icon: "chip",    blurb: "Processes, memory, files and what the kernel does for you." },
+  { id: "iot",        name: "IoT & Electronics",       icon: "iot",     blurb: "Sensors, boards and circuits that feel, talk and act, and how they reach the internet." },
   { id: "web",        name: "Web & Browsers",          icon: "globe",   blurb: "HTML, rendering, caching and what happens when you hit Enter." },
   { id: "data",       name: "Databases & Storage",     icon: "db",      blurb: "Indexes, transactions and keeping data safe on disk." },
   { id: "ai",         name: "AI & Machine Learning",   icon: "spark",   blurb: "Models, training and inference, minus the hype." },
@@ -144,10 +145,10 @@ window.SITES = [
     format: "Interactive guide · 22 chapters",
     description:
       "The whole of applied cryptography as a game: ciphers, hashes, MACs, RSA, Diffie-Hellman, TLS, PKI, passwords and more, " +
-      "with 80 live demos running real crypto in your browser, boss quizzes and a vault to unlock.",
-    tags: ["cryptography", "aes", "rsa", "sha-256", "hmac", "diffie-hellman", "tls", "pki", "signatures", "jwt", "totp", "encryption"],
+      "with 82 live demos running real crypto in your browser, boss quizzes and a vault to unlock.",
+    tags: ["cryptography", "aes", "rsa", "sha-256", "hmac", "diffie-hellman", "tls", "pki", "signatures", "jwt", "totp", "encryption", "post-quantum", "digital identity"],
     added: "2026-11-21",
-    minutes: 240,
+    minutes: 256,
     featured: true,
   },
 
@@ -357,6 +358,22 @@ window.SITES = [
       "the OSI layers, TCP vs UDP, DHCP and DNS, NAT, routing and BGP, security, games, streaming, P2P, cloud networks, monitoring and the future.",
     tags: ["networking", "network", "beginners", "internet", "packets", "hardware", "switch", "router", "modem", "wi-fi", "wireless", "bluetooth", "5g", "satellite", "topology", "mac address", "ip address", "ipv6", "ports", "osi model", "tcp", "udp", "handshake", "dhcp", "dns", "nat", "routing", "bgp", "quic", "webrtc", "vpn", "firewall", "cdn", "p2p", "cloud", "monitoring", "3d"],
     added: "2026-12-04",
+    minutes: 300,
+  },
+
+  {
+    id: "iot-sketchbook",
+    title: "IoT Sketchbook",
+    path: "IOT/index.html",
+    category: "iot",
+    topic: "IoT",
+    format: "Interactive guide · 34 chapters",
+    description:
+      "The Internet of Things from electricity basics to real projects, with doodles, real circuits and a 3D model in every chapter: " +
+      "components and the multimeter, Arduino, ESP32 and Raspberry Pi, sensors and motors, UART/I²C/SPI, Wi-Fi to LoRa, MQTT, " +
+      "dashboards, security, smart homes, tiny AI and industrial buses. With quizzes and playgrounds.",
+    tags: ["iot", "internet of things", "electronics", "beginners", "electricity", "circuits", "components", "multimeter", "oscilloscope", "arduino", "esp32", "raspberry pi", "microcontroller", "gpio", "pins", "sensors", "motors", "actuators", "uart", "i2c", "spi", "wi-fi", "bluetooth", "ble", "zigbee", "lora", "cellular", "mqtt", "http", "websockets", "cloud", "dashboards", "security", "deep sleep", "batteries", "solar", "interrupts", "pcb", "soldering", "home assistant", "esphome", "matter", "tinyml", "modbus", "rs-485", "can bus", "industrial", "smart home", "3d"],
+    added: "2026-12-05",
     minutes: 300,
   },
 

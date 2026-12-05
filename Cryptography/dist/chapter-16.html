@@ -5,12 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ch 16: Everyday Security: Email, Messaging, Disks, Logins and Money · CryptoSketch</title>
 <meta name="description" content="Your 6-digit authenticator code is an HMAC of the clock. Your passkey is a private key inside a chip. And a bitcoin is, at heart, just a signature.">
-<meta name="theme-color" content="#fdf8ee">
+<meta name="theme-color" content="#fff8ef" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#120c2e" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🔐</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Patrick+Hand&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=86fb719f26">
+<link rel="stylesheet" href="assets/css/style.css?v=f350f38ed5">
 <script>try{var t=localStorage.getItem('cs-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body class="page-chapter world-mint">
@@ -283,6 +284,7 @@ END-TO-END ENCRYPTED (Signal, WhatsApp, iMessage, Messenger)
 <li>For individual files: <code>age</code>, GnuPG, VeraCrypt containers, or 7-Zip with AES-256. ⚠️ Avoid the old &quot;ZipCrypto&quot; encryption in ZIP files; it&#39;s weak.</li>
 <li><strong>Cloud storage</strong> is usually encrypted at rest by the provider with <strong>the provider&#39;s keys</strong>. That protects against stolen hard drives in a data center, but not against the provider itself or someone with access to its systems. <strong>Client-side</strong> or end-to-end encrypted storage (Apple&#39;s Advanced Data Protection, Proton Drive, tools like Cryptomator) means only you hold the keys.</li>
 <li><strong>Crypto-shredding:</strong> to delete encrypted data permanently, delete its key. Without the key, the ciphertext is just noise. Cloud providers use this to erase data reliably.</li>
+<li><strong>Hidden volumes:</strong> VeraCrypt can hide a second encrypted volume inside the free space of another one, opened with a different password. Encrypted data and random free space look identical, so under pressure you can hand over the outer password without proving the inner volume exists. This &quot;plausible deniability&quot; is weaker than it sounds: recent-file lists, logs and backups can give the hidden volume away.</li>
 </ul>
 </div><div class="pc-block"><div class="pc-head"><span class="pc-badge">⚖️ Pros &amp; Cons</span><h4>Data-at-rest encryption</h4></div><div class="pc-grid">
 <article class="pc-card v-use"><header><span class="pc-verdict">✅ Use it</span><h5>Full-disk encryption</h5><p class="pc-tag">BitLocker, FileVault, LUKS</p></header>
@@ -606,12 +608,12 @@ git commit -m <span class="hljs-string">&quot;Signed commit&quot;</span>        
 </article>
 </div>
 </main>
-<footer class="site-foot"><p>✏️ <b>CryptoSketch</b> · every word comes from <i>Cryptography, Explained</i> · built with doodles, real crypto (Web Crypto API) and too much coffee ☕</p><p><a href="index.html">Home</a> · <a href="start.html">Start</a> · <a href="shorts.html">Shorts</a> · <a href="chapter-20.html">Cheat sheet</a> · <a href="chapter-21.html">Glossary</a></p></footer>
+<footer class="site-foot"><p>✏️ <b>CryptoSketch</b> · every word comes from <i>Cryptography, Explained</i> · built with doodles, real crypto (Web Crypto API) and too much coffee ☕</p><p><a href="index.html">Home</a> · <a href="start.html">Start</a> · <a href="shorts.html">Shorts</a> · <a href="chapter-21.html">Cheat sheet</a> · <a href="chapter-22.html">Glossary</a></p></footer>
 <script>window.PAGE={"ch":16,"title":"Everyday Security: Email, Messaging, Disks, Logins and Money","quiz":[{"q":"A TOTP code is an HMAC of…","o":["your password","a shared secret and the current 30-second time step","your phone number","your IP address"],"a":1,"why":"HMAC-SHA1(secret, time ÷ 30), shortened to 6 digits."},{"q":"JWT payloads are…","o":["encrypted","signed but readable by anyone","hashed passwords","random noise"],"a":1,"why":"Signed is not encrypted. Never put secrets in a JWT payload (use JWE if you must hide it)."},{"q":"Why are passkeys phishing-resistant?","o":["They are longer passwords","They are bound to the real site’s domain and the private key never leaves your device","They use SMS","They use CAPTCHAs"],"a":1,"why":"A fake site gets nothing it can use: the signature is tied to the genuine origin."},{"q":"A DMARC policy of <code>p=reject</code> tells receivers to…","o":["encrypt the mail","reject mail that fails SPF/DKIM alignment","sign every email","mark everything as spam"],"a":1,"why":"SPF, DKIM and DMARC work together to stop forged senders."}],"fragment":"passkey","secs":["s-16-1","s-16-2","s-16-3","s-16-4","s-16-5","s-16-6","s-16-7"]};</script>
-<script src="assets/vendor/rough.js?v=86fb719f26"></script>
-<script src="assets/js/site-data.js?v=86fb719f26"></script>
-<script src="assets/js/core.js?v=86fb719f26"></script>
-<script src="assets/js/doodles.js?v=86fb719f26"></script>
-<script src="assets/js/widgets-d.js?v=86fb719f26"></script>
+<script src="assets/vendor/rough.js?v=f350f38ed5"></script>
+<script src="assets/js/site-data.js?v=f350f38ed5"></script>
+<script src="assets/js/core.js?v=f350f38ed5"></script>
+<script src="assets/js/doodles.js?v=f350f38ed5"></script>
+<script src="assets/js/widgets-d.js?v=f350f38ed5"></script>
 </body>
 </html>

@@ -82,7 +82,7 @@
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const c = h('canvas', { id: 'confetti' }); document.body.append(c);
     const ctx = c.getContext('2d'); const W = (c.width = innerWidth), H = (c.height = innerHeight);
-    const cols = ['#ffd166', '#ef476f', '#06d6a0', '#118ab2', '#8338ec', '#fb8500'];
+    const cols = ['#ffcc00', '#ff2e74', '#00d68f', '#0096ff', '#8b2cff', '#ff7a00'];
     const ps = Array.from({ length: n }, () => ({ x: W / 2 + (Math.random() - .5) * W * .4, y: H * .35, vx: (Math.random() - .5) * 14, vy: -Math.random() * 14 - 4, s: 6 + Math.random() * 8, r: Math.random() * 6, c: cols[(Math.random() * cols.length) | 0] }));
     let f = 0;
     (function tick() {

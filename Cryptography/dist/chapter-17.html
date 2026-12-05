@@ -5,12 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ch 17: Advanced and Emerging Cryptography · CryptoSketch</title>
 <meta name="description" content="A machine that doesn’t fully exist yet already threatens secrets you send today. Plus: how to prove you know a secret without revealing a single bit of it.">
-<meta name="theme-color" content="#fdf8ee">
+<meta name="theme-color" content="#fff8ef" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#120c2e" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🔐</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Patrick+Hand&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=86fb719f26">
+<link rel="stylesheet" href="assets/css/style.css?v=f350f38ed5">
 <script>try{var t=localStorage.getItem('cs-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body class="page-chapter world-mint">
@@ -49,7 +50,7 @@
     <p class="ch-num">Chapter 17</p>
     <h1 class="ch-title">Advanced and Emerging Cryptography</h1>
     <p class="ch-hook"><span>🤔</span> A machine that doesn’t fully exist yet already threatens secrets you send today. Plus: how to prove you know a secret without revealing a single bit of it.</p>
-    <ul class="ch-stats"><li>⏱️ ~10 min</li><li>📚 7 sections</li><li>🎮 5 interactive</li><li>⭐ 240 XP</li><li>🔑 1 fragment</li></ul>
+    <ul class="ch-stats"><li>⏱️ ~14 min</li><li>📚 7 sections</li><li>🎮 6 interactive</li><li>⭐ 255 XP</li><li>🔑 1 fragment</li></ul>
   </div>
   <div class="ch-doodle" data-doodle="17" aria-hidden="true"></div>
 </header>
@@ -232,9 +233,19 @@
 </tbody></table></div>
 <aside class="callout key"><p>💡 <strong>Key idea: crypto agility.</strong> The PQ migration shows why systems should be designed so algorithms can be swapped without rebuilding everything. The next migration will come too.</p>
 </aside>
+<h4 id="signing-firmware-today-lms-and-xmss" class="h4">Signing firmware today: LMS and XMSS</h4>
+<p>One more post-quantum family is older than all the others and already approved: <strong>stateful hash-based signatures</strong>. <strong>LMS</strong> (RFC 8554) and <strong>XMSS</strong> (RFC 8391) were approved by NIST in 2020 (SP 800-208), and the NSA&#39;s CNSA 2.0 suite names them, alongside ML-DSA, for signing software and firmware. That&#39;s one of the first jobs it wants moved: makers of national-security systems should prefer quantum-safe signatures there from 2025 and use nothing else by 2030.</p>
+<p>They are built from two old ideas:</p>
+<ol>
+<li><strong>One-time signatures</strong> (Leslie Lamport, 1979). Make two random secrets for every bit of a message&#39;s hash, one for &quot;0&quot; and one for &quot;1&quot;, and publish the hash of each secret as your public key. To sign, reveal the secret that matches each bit. Anyone can hash what you revealed and compare. Forging would mean undoing SHA-256.</li>
+<li><strong>Merkle trees</strong> (Chapter <a class="xref" href="chapter-06.html">6</a>). One one-time key isn&#39;t much use, so generate a million of them and build a hash tree over their public keys. The tree&#39;s root becomes your single, tiny public key. Each signature carries the one-time signature plus the short path that proves its key belongs to the tree.</li>
+</ol>
+<p>Their security rests only on the hash function, the most conservative bet in cryptography. The catch is in the name: they&#39;re <strong>stateful</strong>. A one-time key must <strong>never</strong> sign twice. Each signature reveals half of that key&#39;s secrets, and a second signature reveals more, enough for an attacker to forge. So the signer keeps a counter and must never lose track of it. Restoring a signing server from last week&#39;s backup, or cloning a virtual machine, can reuse keys without anyone noticing. That&#39;s why SP 800-208 requires these keys to be generated and used inside hardware security modules that won&#39;t export them.</p>
+<div class="callout warn"><p>⚠️ <strong>Watch out:</strong> never use LMS or XMSS where the signing state could be copied or rolled back (backups, VM snapshots, two servers sharing one key). If you can&#39;t guarantee that, use the stateless <strong>SLH-DSA</strong> instead: it removes the state problem at the cost of bigger, slower signatures.</p></div>
+<p>That makes them a good fit for a few carefully run signers that sign rarely, while millions of devices only verify: a chip maker signing firmware updates, for example. The demo below shows why the &quot;one-time&quot; rule matters.</p>
 <h4 id="quantum-key-distribution-qkd-a-different-idea" class="h4">Quantum key distribution (QKD): a different idea</h4>
 <p>Don&#39;t confuse post-quantum cryptography (new math that runs on normal computers) with <strong>quantum key distribution</strong>, which uses physics. QKD sends single particles of light (photons) over special fiber links. Measuring a photon disturbs it, so an eavesdropper creates detectable errors (the BB84 protocol, 1984). It needs dedicated hardware, works only over limited distances, and still needs classical authentication. Most security agencies recommend post-quantum cryptography rather than QKD for general use.</p>
-</div><div class="widget" data-w="pqsizes"><div class="widget-loading">✏️ sketching an interactive demo…</div><noscript>Turn on JavaScript to play with this demo.</noscript></div><div class="pc-block"><div class="pc-head"><span class="pc-badge">⚖️ Pros &amp; Cons</span><h4>Post-quantum algorithms</h4></div><div class="pc-grid">
+</div><div class="widget" data-w="pqsizes"><div class="widget-loading">✏️ sketching an interactive demo…</div><noscript>Turn on JavaScript to play with this demo.</noscript></div><div class="widget" data-w="lamport"><div class="widget-loading">✏️ sketching an interactive demo…</div><noscript>Turn on JavaScript to play with this demo.</noscript></div><div class="pc-block"><div class="pc-head"><span class="pc-badge">⚖️ Pros &amp; Cons</span><h4>Post-quantum algorithms</h4></div><div class="pc-grid">
 <article class="pc-card v-use"><header><span class="pc-verdict">✅ Use it</span><h5>ML-KEM (Kyber)</h5><p class="pc-tag">FIPS 203, lattices</p></header>
 <ul class="pros"><li>Fast (often faster than X25519)</li><li>Already deployed in hybrids</li></ul>
 <ul class="cons"><li>~1 KB keys and ciphertexts</li></ul>
@@ -247,6 +258,10 @@
 <ul class="pros"><li>Most conservative assumptions</li></ul>
 <ul class="cons"><li>Big, slow signatures</li></ul>
 <footer><b>Best for:</b> Firmware, roots of trust</footer></article>
+<article class="pc-card v-ok"><header><span class="pc-verdict">👍 Situational</span><h5>LMS / XMSS</h5><p class="pc-tag">Stateful hash-based signatures</p></header>
+<ul class="pros"><li>Security rests only on the hash function</li><li>Tiny public keys, fast verification</li><li>Approved since 2020; CNSA 2.0 pick for firmware</li></ul>
+<ul class="cons"><li>A one-time key must never sign twice</li><li>Backups and VM clones can break the state</li><li>Limited number of signatures per key</li></ul>
+<footer><b>Best for:</b> Firmware and software-update signing in an HSM</footer></article>
 <article class="pc-card v-ok"><header><span class="pc-verdict">👍 Situational</span><h5>FN-DSA (Falcon)</h5><p class="pc-tag">Compact lattice signatures</p></header>
 <ul class="pros"><li>Small signatures</li></ul>
 <ul class="cons"><li>Tricky floating-point implementation</li></ul>
@@ -418,6 +433,19 @@ total = <span class="hljs-built_in">sum</span>(announced) % M
 <li><strong>Private set intersection:</strong> two parties find what they have in common (for example, which of your contacts use an app) without revealing the rest of their lists.</li>
 <li><strong>Privacy-preserving statistics and advertising measurement.</strong></li>
 </ul>
+<h4 id="under-the-hood-oblivious-transfer-and-garbled-circuits" class="h4">Under the hood: oblivious transfer and garbled circuits</h4>
+<p>The salary example works for sums. To compute <em>any</em> function securely, MPC protocols lean on two clever tools.</p>
+<p><strong>Oblivious transfer (OT)</strong> is a strange kind of exchange. Alice has two messages. Bob wants exactly one of them. Afterwards Bob has the one he chose and learns nothing about the other, and Alice has no idea which one he took. Picture a vending machine that hands you one of two sealed envelopes, can&#39;t see which button you pressed, and won&#39;t let you open the other. In 1988 Joe Kilian proved that OT is <strong>complete</strong>: with enough OTs, two parties can compute any function securely. A few public-key operations can be stretched into millions of cheap OTs (a trick called <strong>OT extension</strong>), which is what makes this practical.</p>
+<p><strong>Garbled circuits</strong> (Andrew Yao, 1986) turn a function into a locked puzzle:</p>
+<ol>
+<li>Alice writes the function as a circuit of logic gates (AND, XOR, …), the way a chip would compute it.</li>
+<li>For every wire she picks two random keys: one stands for 0, the other for 1. Only she knows which is which.</li>
+<li>For every gate she encrypts each row of its truth table so that the two input keys unlock the matching output key, then shuffles the rows. This is the &quot;garbling.&quot;</li>
+<li>Alice sends the garbled circuit and the keys for <em>her</em> input bits. Bob gets the keys for <em>his</em> input bits through oblivious transfer, so Alice never learns his input.</li>
+<li>Bob works through the circuit gate by gate. At each gate exactly one row opens. He sees only meaningless random keys until the end, where the output keys are translated into the answer.</li>
+</ol>
+<p>Yao&#39;s classic example is the <strong>millionaires&#39; problem</strong>: two millionaires find out who is richer without either revealing how much they have.</p>
+<div class="callout story"><p>📜 <strong>True story: the sugar beet auction.</strong> In 2008 about 1,200 Danish farmers traded their contracts to grow sugar beets for the sugar company Danisco in an auction run with multi-party computation. Three servers, run by different organizations, jointly worked out the market price without any of them seeing an individual farmer&#39;s bids. It was the first large-scale, real-world use of MPC.</p></div>
 </div><div class="widget" data-w="mpc"><div class="widget-loading">✏️ sketching an interactive demo…</div><noscript>Turn on JavaScript to play with this demo.</noscript></div><div class="pc-block"><div class="pc-head"><span class="pc-badge">⚖️ Pros &amp; Cons</span><h4>Distributed key use</h4></div><div class="pc-grid">
 <article class="pc-card v-idea"><header><span class="pc-verdict">💡 Concept</span><h5>MPC</h5><p class="pc-tag">Compute jointly, reveal only the result</p></header>
 <ul class="pros"><li>No party sees others’ inputs</li></ul>
@@ -508,12 +536,12 @@ total = <span class="hljs-built_in">sum</span>(announced) % M
 </article>
 </div>
 </main>
-<footer class="site-foot"><p>✏️ <b>CryptoSketch</b> · every word comes from <i>Cryptography, Explained</i> · built with doodles, real crypto (Web Crypto API) and too much coffee ☕</p><p><a href="index.html">Home</a> · <a href="start.html">Start</a> · <a href="shorts.html">Shorts</a> · <a href="chapter-20.html">Cheat sheet</a> · <a href="chapter-21.html">Glossary</a></p></footer>
+<footer class="site-foot"><p>✏️ <b>CryptoSketch</b> · every word comes from <i>Cryptography, Explained</i> · built with doodles, real crypto (Web Crypto API) and too much coffee ☕</p><p><a href="index.html">Home</a> · <a href="start.html">Start</a> · <a href="shorts.html">Shorts</a> · <a href="chapter-21.html">Cheat sheet</a> · <a href="chapter-22.html">Glossary</a></p></footer>
 <script>window.PAGE={"ch":17,"title":"Advanced and Emerging Cryptography","quiz":[{"q":"Shor’s algorithm on a big quantum computer would break…","o":["AES-256","SHA-256","RSA and elliptic-curve crypto","one-time pads"],"a":2,"why":"Factoring and discrete logs fall. Symmetric crypto only needs bigger keys (Grover)."},{"q":"ML-KEM (Kyber) is based on…","o":["factoring","lattice problems","hash functions only","elliptic curves"],"a":1,"why":"Finding a hidden point in a huge, noisy multi-dimensional grid. FIPS 203, August 2024."},{"q":"In a 3-of-5 Shamir scheme, what do 2 shares reveal about the secret?","o":["Two-thirds of it","Its first digits","Nothing at all","Everything"],"a":2,"why":"Infinitely many curves pass through 2 points. Fewer than k shares reveal nothing."},{"q":"“Harvest now, decrypt later” means…","o":["recording encrypted traffic today to decrypt with a future quantum computer","collecting passwords","mining bitcoin","caching TLS sessions"],"a":0,"why":"That is why long-lived secrets need post-quantum key exchange now."}],"fragment":"lattice","secs":["s-17-1","s-17-2","s-17-3","s-17-4","s-17-5","s-17-6","s-17-7"]};</script>
-<script src="assets/vendor/rough.js?v=86fb719f26"></script>
-<script src="assets/js/site-data.js?v=86fb719f26"></script>
-<script src="assets/js/core.js?v=86fb719f26"></script>
-<script src="assets/js/doodles.js?v=86fb719f26"></script>
-<script src="assets/js/widgets-d.js?v=86fb719f26"></script>
+<script src="assets/vendor/rough.js?v=f350f38ed5"></script>
+<script src="assets/js/site-data.js?v=f350f38ed5"></script>
+<script src="assets/js/core.js?v=f350f38ed5"></script>
+<script src="assets/js/doodles.js?v=f350f38ed5"></script>
+<script src="assets/js/widgets-d.js?v=f350f38ed5"></script>
 </body>
 </html>

@@ -5,12 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ch 20: Going Deeper: Proofs, Cipher Design and Crypto in Hidden Places · CryptoSketch</title>
 <meta name="description" content="You know which tools to use. Now meet the games that define “secure”, the tricks that break ciphers, and the hidden crypto inside Tor, “Sign in with Google”, your bank card and your laptop’s boot screen.">
-<meta name="theme-color" content="#fdf8ee">
+<meta name="theme-color" content="#fff8ef" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#120c2e" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🔐</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Patrick+Hand&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=86fb719f26">
+<link rel="stylesheet" href="assets/css/style.css?v=f350f38ed5">
 <script>try{var t=localStorage.getItem('cs-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body class="page-chapter world-orange">
@@ -41,7 +42,7 @@
 <div class="search-pop" id="searchPop" hidden><div class="search-box"><input id="searchInput" type="search" placeholder="Search: nonce, Argon2, TLS handshake…" autocomplete="off"><button class="icon-btn" id="closeSearch" aria-label="Close search">✕</button></div><ol id="searchResults"></ol></div>
 <main id="main">
 <div class="chapter-layout">
-<aside class="side-toc" id="sideToc" aria-label="Sections in this chapter"><div class="side-inner"><p class="side-title">🔭 In this chapter</p><ol><li><a href="#s-20-1" data-sec="s-20-1"><span class="st-num">20.1</span><span class="st-t">What "secure" means: security games</span></a></li><li><a href="#s-20-2" data-sec="s-20-2"><span class="st-num">20.2</span><span class="st-t">Security proofs, reductions and the random oracle model</span></a></li><li><a href="#s-20-3" data-sec="s-20-3"><span class="st-num">20.3</span><span class="st-t">How block ciphers are built: Feistel networks, SPNs and ARX</span></a></li><li><a href="#s-20-4" data-sec="s-20-4"><span class="st-num">20.4</span><span class="st-t">How ciphers get broken: the cryptanalyst's toolbox</span></a></li><li><a href="#s-20-5" data-sec="s-20-5"><span class="st-num">20.5</span><span class="st-t">Tor and onion routing: hiding who talks to whom</span></a></li><li><a href="#s-20-6" data-sec="s-20-6"><span class="st-num">20.6</span><span class="st-t">Logging in everywhere: Kerberos, SAML, OAuth 2.0 and OpenID Connect</span></a></li><li><a href="#s-20-7" data-sec="s-20-7"><span class="st-num">20.7</span><span class="st-t">Paying with a card: EMV chips, contactless and tokens</span></a></li><li><a href="#s-20-8" data-sec="s-20-8"><span class="st-num">20.8</span><span class="st-t">Trusting the device: secure boot, measured boot and attestation</span></a></li><li><a href="#s-20-9" data-sec="s-20-9"><span class="st-num">20.9</span><span class="st-t">Hiding that a message exists: steganography</span></a></li><li><a href="#s-20-10" data-sec="s-20-10"><span class="st-num">20.10</span><span class="st-t">The crypto wars: export rules, key escrow and backdoors</span></a></li><li><a href="#boss" data-sec="boss"><span class="st-num">👾</span><span class="st-t">Boss battle</span></a></li></ol></div></aside>
+<aside class="side-toc" id="sideToc" aria-label="Sections in this chapter"><div class="side-inner"><p class="side-title">🔭 In this chapter</p><ol><li><a href="#s-20-1" data-sec="s-20-1"><span class="st-num">20.1</span><span class="st-t">What "secure" means: security games</span></a></li><li><a href="#s-20-2" data-sec="s-20-2"><span class="st-num">20.2</span><span class="st-t">Security proofs, reductions and the random oracle model</span></a></li><li><a href="#s-20-3" data-sec="s-20-3"><span class="st-num">20.3</span><span class="st-t">How block ciphers are built: Feistel networks, SPNs and ARX</span></a></li><li><a href="#s-20-4" data-sec="s-20-4"><span class="st-num">20.4</span><span class="st-t">How ciphers get broken: the cryptanalyst's toolbox</span></a></li><li><a href="#s-20-5" data-sec="s-20-5"><span class="st-num">20.5</span><span class="st-t">Tor and onion routing: hiding who talks to whom</span></a></li><li><a href="#s-20-6" data-sec="s-20-6"><span class="st-num">20.6</span><span class="st-t">Logging in everywhere: Kerberos, SAML, OAuth 2.0 and OpenID Connect</span></a></li><li><a href="#s-20-7" data-sec="s-20-7"><span class="st-num">20.7</span><span class="st-t">Paying with a card: EMV chips, contactless and tokens</span></a></li><li><a href="#s-20-8" data-sec="s-20-8"><span class="st-num">20.8</span><span class="st-t">Trusting the device: secure boot, measured boot and attestation</span></a></li><li><a href="#s-20-9" data-sec="s-20-9"><span class="st-num">20.9</span><span class="st-t">Hiding that a message exists: steganography</span></a></li><li><a href="#s-20-10" data-sec="s-20-10"><span class="st-num">20.10</span><span class="st-t">The crypto wars: export rules, key escrow and backdoors</span></a></li><li><a href="#s-20-11" data-sec="s-20-11"><span class="st-num">20.11</span><span class="st-t">Pairing-based cryptography: signatures that add up</span></a></li><li><a href="#s-20-12" data-sec="s-20-12"><span class="st-num">20.12</span><span class="st-t">Digital ID wallets: showing only what&#39;s needed</span></a></li><li><a href="#s-20-13" data-sec="s-20-13"><span class="st-num">20.13</span><span class="st-t">Content Credentials: signed labels for photos and video</span></a></li><li><a href="#boss" data-sec="boss"><span class="st-num">👾</span><span class="st-t">Boss battle</span></a></li></ol></div></aside>
 <article class="chapter" data-ch="20">
 <header class="ch-hero world-orange">
   <div class="ch-hero-text">
@@ -49,12 +50,12 @@
     <p class="ch-num">Chapter 20</p>
     <h1 class="ch-title">Going Deeper: Proofs, Cipher Design and Crypto in Hidden Places</h1>
     <p class="ch-hook"><span>🤔</span> You know which tools to use. Now meet the games that define “secure”, the tricks that break ciphers, and the hidden crypto inside Tor, “Sign in with Google”, your bank card and your laptop’s boot screen.</p>
-    <ul class="ch-stats"><li>⏱️ ~22 min</li><li>📚 10 sections</li><li>🎮 8 interactive</li><li>⭐ 320 XP</li><li>🔑 1 fragment</li></ul>
+    <ul class="ch-stats"><li>⏱️ ~31 min</li><li>📚 13 sections</li><li>🎮 9 interactive</li><li>⭐ 350 XP</li><li>🔑 1 fragment</li></ul>
   </div>
   <div class="ch-doodle" data-doodle="20" aria-hidden="true"></div>
 </header>
 
-<div class="prose ch-intro"><p>The first nineteen chapters explained what each tool does and which one to pick. This chapter lifts the lid on three things most guides skip: how cryptographers define and prove &quot;secure,&quot; how ciphers are built and broken, and the cryptography hiding inside Tor, &quot;Sign in with Google,&quot; your bank card and your laptop&#39;s startup screen. It ends with the long political fight over who gets to use strong encryption.</p>
+<div class="prose ch-intro"><p>The first nineteen chapters explained what each tool does and which one to pick. This chapter lifts the lid on three things most guides skip: how cryptographers define and prove &quot;secure,&quot; how ciphers are built and broken, and the cryptography hiding inside Tor, &quot;Sign in with Google,&quot; your bank card and your laptop&#39;s startup screen. Then comes the long political fight over who gets to use strong encryption, and three newer arrivals: signatures that add up, digital ID wallets that reveal only what&#39;s needed, and signed labels for photos and video.</p>
 <p>You still don&#39;t need any math. Every idea comes with a picture, an analogy or a game.</p>
 </div>
 <section class="sec sec-20-1" id="s-20-1" data-sec="s-20-1">
@@ -366,7 +367,17 @@ in e: best out 2 happens 2/16 times</pre></div></figure><p>4/16 sounds bad, but 
 </ul>
 <p class="lab-label">🧪 <strong>Try it yourself:</strong> with Tor running locally (<code>brew install tor</code> on macOS, or install Tor Browser), check that your traffic really goes through it:</p>
 <div class="code-card lang-bash"><div class="code-head"><span class="dots"><i></i><i></i><i></i></span><span class="lang">Terminal</span><button class="copy" type="button" aria-label="Copy code">Copy</button></div><pre><code class="hljs">torsocks curl https://check.torproject.org/api/ip
-<span class="hljs-comment"># {&quot;IsTor&quot;:true,&quot;IP&quot;:&quot;185.220.101.4&quot;}      ← the exit relay&#x27;s address, not yours</span></code></pre></div></div><div class="widget" data-w="onion"><div class="widget-loading">✏️ sketching an interactive demo…</div><noscript>Turn on JavaScript to play with this demo.</noscript></div><div class="pc-block"><div class="pc-head"><span class="pc-badge">⚖️ Pros &amp; Cons</span><h4>Hiding who you talk to</h4></div><div class="pc-grid">
+<span class="hljs-comment"># {&quot;IsTor&quot;:true,&quot;IP&quot;:&quot;185.220.101.4&quot;}      ← the exit relay&#x27;s address, not yours</span></code></pre></div><h4 id="lighter-cousins-of-tor-two-hops-and-private-lookups" class="h4">Lighter cousins of Tor: two hops and private lookups</h4>
+<p>Tor protects against a lot, but it&#39;s slow, and many privacy needs are smaller: &quot;I don&#39;t want one company to know both my IP address <em>and</em> what I asked.&quot; The trick is onion routing cut down to two parties who must not work together.</p>
+<p><strong>Oblivious HTTP</strong> (OHTTP, RFC 9458, 2024) splits one request between a <em>relay</em> and a <em>gateway</em>:</p>
+<figure class="sketch diagram"><div class="sketch-scroll"><pre>
+ You ──(request encrypted to the GATEWAY's public key, HPKE)──► Relay ─────────► Gateway ──► Service
+                                                                sees: your IP        sees: the request
+                                                                not:  the request    not:  your IP
+</pre></div><figcaption>✏️ napkin sketch · scroll sideways on small screens</figcaption></figure><p>The app encrypts its request with HPKE (Chapter <a class="xref" href="chapter-09.html">9</a>) to the gateway&#39;s public key and sends it through a relay run by a different company. The relay knows who you are but sees only ciphertext. The gateway reads the request but sees only the relay&#39;s address. Chrome sends some real-time Safe Browsing checks this way, through a relay run by Fastly, and Cloudflare and others offer relays too.</p>
+<p><strong>iCloud Private Relay</strong> (2021) does something similar for Safari browsing. Apple&#39;s first hop sees your IP address but not the site. A second hop, run by a partner such as Cloudflare, Akamai or Fastly, sees the site but only a rough region for you. It&#39;s fast and effortless, but unlike Tor you are trusting two specific companies not to compare notes.</p>
+<p><strong>Private information retrieval</strong> (PIR) goes further: fetch one record from a server&#39;s database <em>without the server learning which record</em>. The obvious way is to download the whole database. Real PIR sends an encrypted query, and the server uses homomorphic encryption (Chapter <a class="xref" href="chapter-17.html">17</a>) to compute the answer on data it can&#39;t read. Apple&#39;s Live Caller ID Lookup (iOS 18) uses it so a caller-ID service can identify an incoming number without learning which number it was.</p>
+</div><div class="widget" data-w="onion"><div class="widget-loading">✏️ sketching an interactive demo…</div><noscript>Turn on JavaScript to play with this demo.</noscript></div><div class="pc-block"><div class="pc-head"><span class="pc-badge">⚖️ Pros &amp; Cons</span><h4>Hiding who you talk to</h4></div><div class="pc-grid">
 <article class="pc-card v-ok"><header><span class="pc-verdict">👍 Situational</span><h5>HTTPS alone</h5><p class="pc-tag">Encrypts content</p></header>
 <ul class="pros"><li>Everywhere, automatic</li><li>Hides pages, forms, cookies</li></ul>
 <ul class="cons"><li>IP addresses and the site’s name still visible</li></ul>
@@ -379,6 +390,14 @@ in e: best out 2 happens 2/16 times</pre></div></figure><p>4/16 sounds bad, but 
 <ul class="pros"><li>No single relay knows both ends</li><li>Onion services need no CA</li></ul>
 <ul class="cons"><li>Slower</li><li>Exit relay sees non-HTTPS traffic</li><li>Global traffic correlation is possible</li></ul>
 <footer><b>Best for:</b> Anonymity and censorship circumvention</footer></article>
+<article class="pc-card v-use"><header><span class="pc-verdict">✅ Use it</span><h5>Oblivious HTTP</h5><p class="pc-tag">Relay + gateway, HPKE inside</p></header>
+<ul class="pros"><li>Splits who asked from what was asked</li><li>Fast: just one extra hop</li><li>Standard (RFC 9458)</li></ul>
+<ul class="cons"><li>Relay and gateway must not collude</li><li>Each app has to build it in</li></ul>
+<footer><b>Best for:</b> Private lookups and telemetry</footer></article>
+<article class="pc-card v-ok"><header><span class="pc-verdict">👍 Situational</span><h5>iCloud Private Relay</h5><p class="pc-tag">Two-hop proxy for Safari</p></header>
+<ul class="pros"><li>No single company sees your IP and the site</li><li>Nearly as fast as normal browsing</li></ul>
+<ul class="cons"><li>Two known companies to trust</li><li>Safari and some app traffic only</li></ul>
+<footer><b>Best for:</b> Everyday privacy on Apple devices</footer></article>
 <article class="pc-card v-avoid"><header><span class="pc-verdict">❌ Avoid</span><h5>Plain web proxy</h5><p class="pc-tag">Forwards requests for you</p></header>
 <ul class="pros"><li>Changes your apparent IP</li></ul>
 <ul class="cons"><li>Often unencrypted</li><li>The proxy sees and can change everything</li></ul>
@@ -628,6 +647,131 @@ stego = hide(image, <span class="hljs-string">b&quot;meet at 5&quot;</span>)
 <footer><b>Best for:</b> The default in modern phones and messengers</footer></article></div></div>
 <div class="sec-done" aria-hidden="true"><span>✔ section read</span></div>
 </section>
+<section class="sec sec-20-11" id="s-20-11" data-sec="s-20-11">
+<h2 class="sec-title"><span class="sec-num">20.11</span><span class="sec-text">Pairing-based cryptography: signatures that add up</span><a class="sec-anchor" href="#s-20-11" aria-label="Link to this section">#</a></h2>
+<div class="prose"><p>Elliptic curves (Chapter <a class="xref" href="chapter-03.html">3</a>) let you multiply a point by a secret number, and nobody can work backwards. On some special curves there is an extra tool called a <strong>pairing</strong>: a function <em>e</em> that takes two points and outputs a number, with one magic property.</p>
+<div class="callout math"><p>🧮 <strong>Math corner: the pairing rule.</strong> e(a·P, b·Q) = e(P, Q)<sup>a·b</sup>. You can move secret multipliers from one side to the other without ever learning them. That lets anyone check a relationship between hidden numbers (&quot;the same secret was used here and there&quot;), which ordinary curves can&#39;t do.</p></div>
+<h4 id="bls-signatures-one-signature-for-thousands" class="h4">BLS signatures: one signature for thousands</h4>
+<p><strong>BLS signatures</strong> (Boneh, Lynn and Shacham, 2001) are the star application:</p>
+<ul>
+<li><strong>Sign:</strong> hash the message to a point on the curve, H(m), and multiply it by your private key: σ = sk·H(m). It&#39;s deterministic, so there&#39;s no per-signature random number to get wrong (remember the PlayStation 3 story in Chapter <a class="xref" href="chapter-04.html">4</a>).</li>
+<li><strong>Verify:</strong> with your public key pk = sk·G, check that e(σ, G) = e(H(m), pk). Both sides equal e(H(m), G)<sup>sk</sup>.</li>
+<li><strong>Aggregate:</strong> just add signatures together. A thousand signatures from a thousand signers become <strong>one</strong> signature of the same small size, checked in one go.</li>
+</ul>
+<p>Aggregation is why <strong>Ethereum</strong>&#39;s proof-of-stake network uses BLS (on a curve called BLS12-381). Hundreds of thousands of validators each vote once every 6.4 minutes, so every 12-second block carries tens of thousands of votes, squeezed into at most eight 96-byte aggregate signatures. The <strong>drand</strong> randomness beacon, run by a group of universities and companies called the League of Entropy, uses <em>threshold</em> BLS: enough members must cooperate to produce each public random number, so no single member can predict or bias it.</p>
+<div class="callout warn"><p>⚠️ <strong>Watch out for rogue keys:</strong> when signatures are aggregated, Mallory can register a fake public key built to &quot;cancel out&quot; Alice&#39;s, then claim Alice co-signed something she never saw. Real systems make every signer prove they know the private key behind their public key (a <strong>proof of possession</strong>) before accepting it.</p></div>
+<h4 id="identity-based-encryption-your-email-address-is-your-public-key" class="h4">Identity-based encryption: your email address is your public key</h4>
+<p>Pairings also solved a puzzle Adi Shamir posed in 1984: could someone encrypt to you using only your email address, with no certificate to look up? <strong>Identity-based encryption</strong> (IBE; Boneh and Franklin, 2001) does it. A central <strong>key generator</strong> holds a master secret. After checking that you really own &quot;alice@example.com&quot;, it gives you the matching private key. Anyone can encrypt to that address straight away, even before you&#39;ve signed up.</p>
+<p>The catch is built in: the key generator can compute <strong>everyone&#39;s</strong> private key. That&#39;s acceptable inside a company that already controls its own email, and some corporate secure-email products work this way. For the public, it is a form of the key escrow debated in <a class="xref" href="chapter-20.html#s-20-10">section 20.10</a>.</p>
+<p>Pairings also power some zero-knowledge proofs (Groth16 zk-SNARKs, Chapter <a class="xref" href="chapter-17.html">17</a>) and the KZG commitments Ethereum has used since 2024 to check large blobs of data cheaply.</p>
+<div class="callout key"><p>💡 <strong>Key idea:</strong> A pairing lets anyone check relationships between secret numbers without learning them. That one trick gives you signatures that add up (BLS), encryption to a name (IBE) and tiny proofs. Like every elliptic-curve tool, though, pairings would fall to a large quantum computer.</p></div>
+</div><div class="pc-block"><div class="pc-head"><span class="pc-badge">⚖️ Pros &amp; Cons</span><h4>Pairing-based tools</h4></div><div class="pc-grid">
+<article class="pc-card v-ok"><header><span class="pc-verdict">👍 Situational</span><h5>BLS signatures</h5><p class="pc-tag">Aggregatable and deterministic</p></header>
+<ul class="pros"><li>Thousands of signatures become one</li><li>No per-signature randomness to get wrong</li><li>Natural fit for threshold signing</li></ul>
+<ul class="cons"><li>Verifying is slower than Ed25519</li><li>Needs proofs of possession against rogue keys</li><li>Not post-quantum</li></ul>
+<footer><b>Best for:</b> Blockchains, randomness beacons</footer></article>
+<article class="pc-card v-idea"><header><span class="pc-verdict">💡 Concept</span><h5>Identity-based encryption</h5><p class="pc-tag">Encrypt to an email address</p></header>
+<ul class="pros"><li>No certificate to look up</li><li>Encrypt before the recipient has signed up</li></ul>
+<ul class="cons"><li>The key generator can decrypt everything</li><li>Revoking a key is awkward</li></ul>
+<footer><b>Best for:</b> Closed corporate email systems</footer></article></div></div>
+<div class="sec-done" aria-hidden="true"><span>✔ section read</span></div>
+</section>
+<section class="sec sec-20-12" id="s-20-12" data-sec="s-20-12">
+<h2 class="sec-title"><span class="sec-num">20.12</span><span class="sec-text">Digital ID wallets: showing only what&#39;s needed</span><a class="sec-anchor" href="#s-20-12" aria-label="Link to this section">#</a></h2>
+<div class="prose"><p>To buy a drink you hand over a driver&#39;s license that shows your name, address, birth date and license number, when the bartender needs one fact: <em>are you old enough?</em> Digital IDs can do better.</p>
+<p>A <strong>verifiable credential</strong> is a signed set of facts about you that lives in a wallet app on your phone:</p>
+<ol>
+<li>An <strong>issuer</strong> (a government, a university, a bank) signs a set of claims about you and sends them to your wallet.</li>
+<li>When a <strong>verifier</strong> (a shop, an airport, a website) asks, you choose what to show, and your wallet sends just those claims.</li>
+<li>The verifier checks the issuer&#39;s signature with the issuer&#39;s public key, and checks that the credential really belongs to your phone.</li>
+</ol>
+<h4 id="selective-disclosure-with-salted-hashes" class="h4">Selective disclosure with salted hashes</h4>
+<p>How can you leave fields out without breaking the issuer&#39;s signature? The issuer doesn&#39;t sign the claims themselves. For each claim it picks a random <strong>salt</strong> and signs a list of hashes:</p>
+<figure class="sketch diagram"><div class="sketch-scroll"><pre>
+ Issuer signs a list of hashes:   H(salt1, "given_name", "Alex")
+                                  H(salt2, "birth_date", "2007-03-14")
+                                  H(salt3, "age_over_18", true)  ◄────────────┐
+                                  …                                           │ match ✅
+ You show the bartender:   salt3, "age_over_18", true  ──► verifier hashes it ┘
+</pre></div><figcaption>✏️ napkin sketch · scroll sideways on small screens</figcaption></figure><p>To show a claim, your wallet reveals its salt and value. The verifier hashes them and finds the result in the signed list. Hidden claims stay hidden: a hash can&#39;t be reversed, and the salts stop the verifier from hashing every possible birth date (there are only about 36,500 in a century) until one matches. It&#39;s the same reason passwords are salted (Chapter <a class="xref" href="chapter-08.html">8</a>).</p>
+<p>This is how the IETF&#39;s <strong>SD-JWT</strong> format (RFC 9901, 2025: an extension of the JWTs in Chapter <a class="xref" href="chapter-16.html">16</a>) and the ISO <strong>mobile driver&#39;s license</strong> format (mDL, ISO/IEC 18013-5) both work. Issuers also include ready-made yes/no claims such as <code>age_over_18</code>, so you never have to reveal a birth date at all.</p>
+<p class="lab-label">🧪 <strong>Try it yourself:</strong> build one SD-JWT disclosure and its digest with nothing but Python&#39;s standard library:</p>
+<div class="code-card lang-python"><div class="code-head"><span class="dots"><i></i><i></i><i></i></span><span class="lang">Python</span><button class="copy" type="button" aria-label="Copy code">Copy</button></div><pre><code class="hljs"><span class="hljs-keyword">import</span> base64, hashlib, json, secrets
+
+b64url = <span class="hljs-keyword">lambda</span> b: base64.urlsafe_b64encode(b).rstrip(<span class="hljs-string">b&quot;=&quot;</span>).decode()
+
+salt = b64url(secrets.token_bytes(<span class="hljs-number">16</span>))
+disclosure = b64url(json.dumps([salt, <span class="hljs-string">&quot;age_over_18&quot;</span>, <span class="hljs-literal">True</span>]).encode())
+digest = b64url(hashlib.sha256(disclosure.encode()).digest())
+
+<span class="hljs-built_in">print</span>(disclosure)   <span class="hljs-comment"># what your wallet reveals to the verifier</span>
+<span class="hljs-built_in">print</span>(digest)       <span class="hljs-comment"># what the issuer signed, inside the &quot;_sd&quot; list</span></code></pre></div><p>Two more protections matter:</p>
+<ul>
+<li><strong>Device binding:</strong> the credential names a public key whose private key sits in your phone&#39;s secure hardware (Chapter <a class="xref" href="chapter-19.html">19</a>). The verifier sends a fresh challenge and your phone signs it, so a copied credential is useless on another device.</li>
+<li><strong>Unlinkability:</strong> if you show the same signed list everywhere, the shop and the website could compare notes and recognize you. So wallets keep a batch of single-use credentials. Newer schemes go further: <strong>BBS signatures</strong> (pairing-based, <a class="xref" href="chapter-20.html#s-20-11">section 20.11</a>) and zero-knowledge proofs (Chapter <a class="xref" href="chapter-17.html">17</a>) let you prove &quot;over 18&quot; with a fresh, unlinkable proof every time.</li>
+</ul>
+<p>As of late 2026 this is arriving fast. Many US states issue mobile driver&#39;s licenses that work in Apple Wallet and Google Wallet, including at airport security checkpoints, and the EU&#39;s eIDAS 2.0 regulation requires every member state to offer its citizens a <strong>European Digital Identity Wallet</strong> by 24 December 2026, though many countries are running late.</p>
+<div class="callout key"><p>💡 <strong>Key idea:</strong> Sign hashes, not data. When an issuer signs salted hashes of each claim, the holder can later reveal any subset, and the signature still checks out for exactly what was shown.</p></div>
+</div><div class="widget" data-w="sdjwt"><div class="widget-loading">✏️ sketching an interactive demo…</div><noscript>Turn on JavaScript to play with this demo.</noscript></div><div class="pc-block"><div class="pc-head"><span class="pc-badge">⚖️ Pros &amp; Cons</span><h4>Ways to prove a fact about yourself</h4></div><div class="pc-grid">
+<article class="pc-card v-legacy"><header><span class="pc-verdict">⚠️ Legacy</span><h5>Plastic ID card</h5><p class="pc-tag">Shows everything, every time</p></header>
+<ul class="pros"><li>Works everywhere, needs no battery</li></ul>
+<ul class="cons"><li>Reveals far more than needed</li><li>Easy to fake for a quick glance</li></ul>
+<footer><b>Best for:</b> Fallback when nothing else works</footer></article>
+<article class="pc-card v-use"><header><span class="pc-verdict">✅ Use it</span><h5>SD-JWT / mDL</h5><p class="pc-tag">Selective disclosure with salted hashes</p></header>
+<ul class="pros"><li>Reveal only the claims you choose</li><li>Plain hashing plus ordinary signatures</li><li>Bound to your phone’s secure hardware</li></ul>
+<ul class="cons"><li>Linkable unless each credential is used once</li><li>Not post-quantum yet</li></ul>
+<footer><b>Best for:</b> Digital driver’s licenses, ID wallets</footer></article>
+<article class="pc-card v-idea"><header><span class="pc-verdict">💡 Concept</span><h5>BBS / zero-knowledge proofs</h5><p class="pc-tag">Unlinkable proofs</p></header>
+<ul class="pros"><li>A fresh proof every time: nothing to link</li><li>Prove “over 18” directly</li></ul>
+<ul class="cons"><li>Newer, still being standardized</li><li>Pairing-based: not post-quantum</li></ul>
+<footer><b>Best for:</b> Privacy-first age checks</footer></article></div></div>
+<div class="sec-done" aria-hidden="true"><span>✔ section read</span></div>
+</section>
+<section class="sec sec-20-13" id="s-20-13" data-sec="s-20-13">
+<h2 class="sec-title"><span class="sec-num">20.13</span><span class="sec-text">Content Credentials: signed labels for photos and video</span><a class="sec-anchor" href="#s-20-13" aria-label="Link to this section">#</a></h2>
+<div class="prose"><p>AI can now make photos and videos that look completely real. Cryptography can&#39;t prove a picture is <em>true</em>, but it can prove <strong>where it came from</strong> and <strong>what has happened to it since</strong>. That&#39;s the idea behind <strong>Content Credentials</strong>, an open standard from the <strong>C2PA</strong> (Coalition for Content Provenance and Authenticity), founded in 2021 by Adobe, Arm, the BBC, Intel, Microsoft and Truepic.</p>
+<p>It works like code signing (Chapter <a class="xref" href="chapter-16.html">16</a>), but for media:</p>
+<ol>
+<li>When a photo is taken or a file is exported, the camera or app writes a <strong>manifest</strong>: what made it (a camera model, an editing app, an AI generator), when, and which edits were made (cropped, color-adjusted, generated by AI).</li>
+<li>The manifest includes a <strong>hash</strong> of the image itself, which ties the label to these exact pixels.</li>
+<li>The manifest is <strong>signed</strong> with the maker&#39;s certificate (a camera maker, a news organization, an AI company), and the signature is embedded in the file.</li>
+<li>When someone edits the image in a supporting app, the app adds a new signed manifest that points to the previous one as an &quot;ingredient.&quot; The file carries its own history, like a chain of custody.</li>
+</ol>
+<p>Anyone can check it: verify the signatures, re-hash the image and compare. If a single pixel changed without a new manifest, the hash no longer matches.</p>
+<p>Some cameras now sign photos at the moment of capture (the Leica M11-P was first, in 2023), Google&#39;s Pixel 10 phones add Content Credentials to every photo taken with the built-in camera app, and image generators from OpenAI, Adobe and others label their output as AI-made.</p>
+<div class="callout warn"><p>⚠️ <strong>Watch out:</strong> a missing label proves nothing, because a screenshot or a site that strips metadata on upload removes it. A valid label proves who signed and that nothing changed since. It doesn&#39;t prove the scene was real: someone can photograph a screen. That&#39;s why Content Credentials are often paired with invisible watermarks that survive re-saving.</p></div>
+<div class="table-wrap"><table class="sk-table">
+<thead>
+<tr>
+<th>Approach</th>
+<th>What it is</th>
+<th>Survives a screenshot?</th>
+<th>Proves who made it?</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Content Credentials (C2PA)</strong></td>
+<td>Signed manifest plus a hash, stored in the file</td>
+<td class="st-bad">❌ No</td>
+<td class="st-ok">✅ Yes: a signature with a certificate</td>
+</tr>
+<tr>
+<td><strong>Invisible watermark</strong> (e.g. Google&#39;s SynthID)</td>
+<td>A pattern hidden in the pixels themselves</td>
+<td class="st-ok">✅ Usually</td>
+<td class="st-warn">⚠️ Only that a certain tool made it</td>
+</tr>
+<tr>
+<td><strong>Plain metadata (EXIF)</strong></td>
+<td>Unsigned text fields: camera, date, location</td>
+<td class="st-bad">❌ No</td>
+<td class="st-bad">❌ No: anyone can edit it</td>
+</tr>
+</tbody></table></div>
+<div class="callout key"><p>💡 <strong>Key idea:</strong> Cryptography can&#39;t tell you whether a picture is true, but it can tell you who vouches for it and whether it has changed since. Trust a valid Content Credential as much as you trust whoever signed it.</p></div>
+</div>
+<div class="sec-done" aria-hidden="true"><span>✔ section read</span></div>
+</section>
 <section class="boss" id="boss" aria-labelledby="boss-title">
 <div class="boss-head"><span class="boss-emoji">👾</span><div><p class="boss-kicker">Boss battle · Chapter 20</p><h2 id="boss-title">Beat the quiz, win a 🔑 key fragment</h2><p>Answer all 5 questions. Each correct answer is worth 20 XP. The fragment opens <a href="index.html#vault">the Vault</a>.</p></div></div>
 <div class="quiz" id="quiz"></div>
@@ -643,12 +787,12 @@ stego = hide(image, <span class="hljs-string">b&quot;meet at 5&quot;</span>)
 </article>
 </div>
 </main>
-<footer class="site-foot"><p>✏️ <b>CryptoSketch</b> · every word comes from <i>Cryptography, Explained</i> · built with doodles, real crypto (Web Crypto API) and too much coffee ☕</p><p><a href="index.html">Home</a> · <a href="start.html">Start</a> · <a href="shorts.html">Shorts</a> · <a href="chapter-20.html">Cheat sheet</a> · <a href="chapter-21.html">Glossary</a></p></footer>
-<script>window.PAGE={"ch":20,"title":"Going Deeper: Proofs, Cipher Design and Crypto in Hidden Places","quiz":[{"q":"In the IND-CPA game, why does every deterministic encryption scheme lose?","o":["Its keys are too short","The attacker asks for an encryption of M0 and compares it with the challenge","It leaks the message length","It has no MAC"],"a":1,"why":"Same message, same ciphertext: the attacker wins every time. That is why real encryption needs a random IV or a unique nonce (and why ECB fails)."},{"q":"In a Feistel network, the round function F…","o":["must be reversible","doesn’t need to be reversible: decryption runs the same rounds with the keys in reverse order","is only used when decrypting","must be a public-key operation"],"a":1,"why":"XOR-ing the same F output twice cancels out, so F can even be a one-way hash. DES is built this way."},{"q":"What does a Tor middle relay know?","o":["Who you are","Which website you’re visiting","Only the previous relay and the next relay","Your password"],"a":2,"why":"Each relay peels one layer of encryption and learns only the next hop. Only the guard sees you; only the exit sees the website."},{"q":"On its own, OAuth 2.0 is…","o":["a login protocol","a way to grant an app access to an account (authorization); OpenID Connect adds login","an encryption algorithm","a password hash"],"a":1,"why":"Use OpenID Connect (signed ID tokens) for “Sign in with…”, plus the authorization code flow with PKCE."},{"q":"Why can’t a skimmer clone a chip card the way it clones a magnetic stripe?","o":["Chips are waterproof","Every payment needs a fresh cryptogram made with a key that never leaves the chip","Chip cards have no card number","Terminals scan fingerprints"],"a":1,"why":"The ARQC is a MAC over the amount, a fresh unpredictable number and a counter. Copied data can’t produce a new one, and old ones can’t be replayed."}],"fragment":"onion","secs":["s-20-1","s-20-2","s-20-3","s-20-4","s-20-5","s-20-6","s-20-7","s-20-8","s-20-9","s-20-10"]};</script>
-<script src="assets/vendor/rough.js?v=86fb719f26"></script>
-<script src="assets/js/site-data.js?v=86fb719f26"></script>
-<script src="assets/js/core.js?v=86fb719f26"></script>
-<script src="assets/js/doodles.js?v=86fb719f26"></script>
-<script src="assets/js/widgets-e.js?v=86fb719f26"></script>
+<footer class="site-foot"><p>✏️ <b>CryptoSketch</b> · every word comes from <i>Cryptography, Explained</i> · built with doodles, real crypto (Web Crypto API) and too much coffee ☕</p><p><a href="index.html">Home</a> · <a href="start.html">Start</a> · <a href="shorts.html">Shorts</a> · <a href="chapter-21.html">Cheat sheet</a> · <a href="chapter-22.html">Glossary</a></p></footer>
+<script>window.PAGE={"ch":20,"title":"Going Deeper: Proofs, Cipher Design and Crypto in Hidden Places","quiz":[{"q":"In the IND-CPA game, why does every deterministic encryption scheme lose?","o":["Its keys are too short","The attacker asks for an encryption of M0 and compares it with the challenge","It leaks the message length","It has no MAC"],"a":1,"why":"Same message, same ciphertext: the attacker wins every time. That is why real encryption needs a random IV or a unique nonce (and why ECB fails)."},{"q":"In a Feistel network, the round function F…","o":["must be reversible","doesn’t need to be reversible: decryption runs the same rounds with the keys in reverse order","is only used when decrypting","must be a public-key operation"],"a":1,"why":"XOR-ing the same F output twice cancels out, so F can even be a one-way hash. DES is built this way."},{"q":"What does a Tor middle relay know?","o":["Who you are","Which website you’re visiting","Only the previous relay and the next relay","Your password"],"a":2,"why":"Each relay peels one layer of encryption and learns only the next hop. Only the guard sees you; only the exit sees the website."},{"q":"On its own, OAuth 2.0 is…","o":["a login protocol","a way to grant an app access to an account (authorization); OpenID Connect adds login","an encryption algorithm","a password hash"],"a":1,"why":"Use OpenID Connect (signed ID tokens) for “Sign in with…”, plus the authorization code flow with PKCE."},{"q":"Why can’t a skimmer clone a chip card the way it clones a magnetic stripe?","o":["Chips are waterproof","Every payment needs a fresh cryptogram made with a key that never leaves the chip","Chip cards have no card number","Terminals scan fingerprints"],"a":1,"why":"The ARQC is a MAC over the amount, a fresh unpredictable number and a counter. Copied data can’t produce a new one, and old ones can’t be replayed."}],"fragment":"onion","secs":["s-20-1","s-20-2","s-20-3","s-20-4","s-20-5","s-20-6","s-20-7","s-20-8","s-20-9","s-20-10","s-20-11","s-20-12","s-20-13"]};</script>
+<script src="assets/vendor/rough.js?v=f350f38ed5"></script>
+<script src="assets/js/site-data.js?v=f350f38ed5"></script>
+<script src="assets/js/core.js?v=f350f38ed5"></script>
+<script src="assets/js/doodles.js?v=f350f38ed5"></script>
+<script src="assets/js/widgets-e.js?v=f350f38ed5"></script>
 </body>
 </html>

@@ -57,7 +57,7 @@ export const PLACEMENTS = {
   '16.4': ['totp'],
   '16.5': ['jwt'],
   '16.6': ['blockchain'],
-  '17.1': ['pqsizes'],
+  '17.1': ['pqsizes', 'lamport'],
   '17.2': ['zkcave'],
   '17.3': ['homo'],
   '17.4': ['shamir'],
@@ -74,6 +74,7 @@ export const PLACEMENTS = {
   '20.7': ['emv'],
   '20.8': ['measuredboot'],
   '20.9': ['stego'],
+  '20.12': ['sdjwt'],
   '21.3': ['decide'],
   '22': ['flashcards'],
 };

@@ -5,12 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ch 5: Symmetric Encryption: One Shared Key · CryptoSketch</title>
 <meta name="description" content="An attacker who doesn’t know the key changes “$100” into “$900”, and the bank’s decryption raises no alarm at all. How is that even possible?">
-<meta name="theme-color" content="#fdf8ee">
+<meta name="theme-color" content="#fff8ef" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#120c2e" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🔐</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Patrick+Hand&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=86fb719f26">
+<link rel="stylesheet" href="assets/css/style.css?v=f350f38ed5">
 <script>try{var t=localStorage.getItem('cs-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body class="page-chapter world-coral">
@@ -49,7 +50,7 @@
     <p class="ch-num">Chapter 5</p>
     <h1 class="ch-title">Symmetric Encryption: One Shared Key</h1>
     <p class="ch-hook"><span>🤔</span> An attacker who doesn’t know the key changes “$100” into “$900”, and the bank’s decryption raises no alarm at all. How is that even possible?</p>
-    <ul class="ch-stats"><li>⏱️ ~9 min</li><li>📚 10 sections</li><li>🎮 6 interactive</li><li>⭐ 270 XP</li><li>🔑 1 fragment</li></ul>
+    <ul class="ch-stats"><li>⏱️ ~10 min</li><li>📚 10 sections</li><li>🎮 6 interactive</li><li>⭐ 270 XP</li><li>🔑 1 fragment</li></ul>
   </div>
   <div class="ch-doodle" data-doodle="5" aria-hidden="true"></div>
 </header>
@@ -468,7 +469,16 @@ key = ChaCha20Poly1305.generate_key()
 chacha = ChaCha20Poly1305(key)
 nonce = secrets.token_bytes(<span class="hljs-number">12</span>)
 ct = chacha.encrypt(nonce, <span class="hljs-string">b&quot;hello from my phone&quot;</span>, <span class="hljs-literal">None</span>)   <span class="hljs-comment"># None = no associated data</span>
-<span class="hljs-built_in">print</span>(chacha.decrypt(nonce, ct, <span class="hljs-literal">None</span>))                     <span class="hljs-comment"># b&#x27;hello from my phone&#x27;</span></code></pre></div></div><div class="widget" data-w="aead"><div class="widget-loading">✏️ sketching an interactive demo…</div><noscript>Turn on JavaScript to play with this demo.</noscript></div><div class="pc-block"><div class="pc-head"><span class="pc-badge">⚖️ Pros &amp; Cons</span><h4>AEADs: the modern way to encrypt</h4></div><div class="pc-grid">
+<span class="hljs-built_in">print</span>(chacha.decrypt(nonce, ct, <span class="hljs-literal">None</span>))                     <span class="hljs-comment"># b&#x27;hello from my phone&#x27;</span></code></pre></div><h4 id="ascon-aead-for-tiny-devices" class="h4">Ascon: AEAD for tiny devices</h4>
+<p>AES-GCM is fast on laptops and phones because their processors have AES built into the hardware. A battery-powered sensor, a smart-card chip or a medical implant usually has nothing like that. Running AES in software there costs code space, time and battery, and software AES is hard to protect against power-analysis attacks (Chapter <a class="xref" href="chapter-18.html">18</a>).</p>
+<p>For these devices NIST ran a <strong>lightweight cryptography</strong> competition and in 2023 picked <strong>Ascon</strong>, a design from a team at Graz University of Technology in Austria. It became a standard in August 2025 (NIST SP 800-232). Ascon is built around one small scrambling function (a 320-bit <em>permutation</em>) that does every job:</p>
+<ul>
+<li><strong>Ascon-AEAD128</strong>: authenticated encryption with a 128-bit key, a 128-bit nonce and a 128-bit tag. It plays the same role as AES-GCM.</li>
+<li><strong>Ascon-Hash256</strong> and <strong>Ascon-XOF128</strong>: a hash function and an &quot;extendable-output&quot; function (like a hash with any output length you ask for), built from the same block.</li>
+</ul>
+<p>Because one compact part does everything, a whole Ascon implementation fits in very little code and chip area, and its simple bit operations make side-channel protection cheaper. The rules don&#39;t change: never reuse a nonce with the same key, and check the tag before trusting anything.</p>
+<div class="callout key"><p>💡 <strong>Key idea:</strong> Pick the AEAD that fits the hardware: AES-GCM where there&#39;s AES hardware, ChaCha20-Poly1305 for fast software, and <strong>Ascon</strong> for tiny chips with little memory and power.</p></div>
+</div><div class="widget" data-w="aead"><div class="widget-loading">✏️ sketching an interactive demo…</div><noscript>Turn on JavaScript to play with this demo.</noscript></div><div class="pc-block"><div class="pc-head"><span class="pc-badge">⚖️ Pros &amp; Cons</span><h4>AEADs: the modern way to encrypt</h4></div><div class="pc-grid">
 <article class="pc-card v-use"><header><span class="pc-verdict">✅ Use it</span><h5>AES-GCM</h5><p class="pc-tag">AES + Galois MAC</p></header>
 <ul class="pros"><li>Blazing fast with AES-NI</li><li>Standard in TLS, IPsec, SSH, cloud</li></ul>
 <ul class="cons"><li>Catastrophic on nonce reuse</li><li>Slow and tricky in pure software</li></ul>
@@ -484,7 +494,11 @@ ct = chacha.encrypt(nonce, <span class="hljs-string">b&quot;hello from my phone&
 <article class="pc-card v-use"><header><span class="pc-verdict">✅ Use it</span><h5>AES-GCM-SIV</h5><p class="pc-tag">Nonce-misuse resistant</p></header>
 <ul class="pros"><li>Survives accidental nonce reuse (only reveals duplicates)</li><li>AES-NI speed</li></ul>
 <ul class="cons"><li>Two passes over the data</li><li>Less widely deployed</li></ul>
-<footer><b>Best for:</b> When nonce uniqueness can’t be guaranteed</footer></article></div></div>
+<footer><b>Best for:</b> When nonce uniqueness can’t be guaranteed</footer></article>
+<article class="pc-card v-ok"><header><span class="pc-verdict">👍 Situational</span><h5>Ascon-AEAD128</h5><p class="pc-tag">NIST lightweight standard (2025)</p></header>
+<ul class="pros"><li>Tiny code and chip area, low energy</li><li>One building block for AEAD, hashing and XOF</li><li>Easier to protect against power analysis</li></ul>
+<ul class="cons"><li>Slower than AES-GCM on CPUs with AES hardware</li><li>Newer: fewer libraries so far</li></ul>
+<footer><b>Best for:</b> Sensors, smart cards, microcontrollers</footer></article></div></div>
 <div class="sec-done" aria-hidden="true"><span>✔ section read</span></div>
 </section>
 <section class="sec sec-5-9" id="s-5-9" data-sec="s-5-9">
@@ -610,12 +624,12 @@ openssl enc -d -aes-256-cbc -pbkdf2 -iter 600000 \
 </article>
 </div>
 </main>
-<footer class="site-foot"><p>✏️ <b>CryptoSketch</b> · every word comes from <i>Cryptography, Explained</i> · built with doodles, real crypto (Web Crypto API) and too much coffee ☕</p><p><a href="index.html">Home</a> · <a href="start.html">Start</a> · <a href="shorts.html">Shorts</a> · <a href="chapter-20.html">Cheat sheet</a> · <a href="chapter-21.html">Glossary</a></p></footer>
+<footer class="site-foot"><p>✏️ <b>CryptoSketch</b> · every word comes from <i>Cryptography, Explained</i> · built with doodles, real crypto (Web Crypto API) and too much coffee ☕</p><p><a href="index.html">Home</a> · <a href="start.html">Start</a> · <a href="shorts.html">Shorts</a> · <a href="chapter-21.html">Cheat sheet</a> · <a href="chapter-22.html">Glossary</a></p></footer>
 <script>window.PAGE={"ch":5,"title":"Symmetric Encryption: One Shared Key","quiz":[{"q":"Which mode lets you still see the picture after encryption?","o":["GCM","CTR","ECB","CBC"],"a":2,"why":"ECB encrypts identical blocks identically, so patterns survive. Never use it."},{"q":"GCM = CTR mode plus…","o":["an authentication tag","padding","a bigger key","compression"],"a":0,"why":"GCM is an AEAD: CTR for secrecy plus a 16-byte tag that detects any tampering."},{"q":"Reusing a nonce with the same AES-GCM key…","o":["is harmless","only slows it down","reveals the XOR of the messages and allows forgeries","makes the key longer"],"a":2,"why":"Nonce reuse in GCM is catastrophic. Use counters, random 96-bit nonces with key rotation, XChaCha20 or AES-GCM-SIV."},{"q":"How many rounds does AES use with a 256-bit key?","o":["10","12","14","16"],"a":2,"why":"10 rounds for 128-bit keys, 12 for 192-bit, 14 for 256-bit."}],"fragment":"rijndael","secs":["s-5-1","s-5-2","s-5-3","s-5-4","s-5-5","s-5-6","s-5-7","s-5-8","s-5-9","s-5-10"]};</script>
-<script src="assets/vendor/rough.js?v=86fb719f26"></script>
-<script src="assets/js/site-data.js?v=86fb719f26"></script>
-<script src="assets/js/core.js?v=86fb719f26"></script>
-<script src="assets/js/doodles.js?v=86fb719f26"></script>
-<script src="assets/js/widgets-b.js?v=86fb719f26"></script>
+<script src="assets/vendor/rough.js?v=f350f38ed5"></script>
+<script src="assets/js/site-data.js?v=f350f38ed5"></script>
+<script src="assets/js/core.js?v=f350f38ed5"></script>
+<script src="assets/js/doodles.js?v=f350f38ed5"></script>
+<script src="assets/js/widgets-b.js?v=f350f38ed5"></script>
 </body>
 </html>

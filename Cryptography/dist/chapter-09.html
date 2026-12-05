@@ -5,12 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ch 9: Public-Key Cryptography: The Two-Key Revolution · CryptoSketch</title>
 <meta name="description" content="For 3,000 years, sharing a secret meant meeting first. Then someone invented a padlock anyone can snap shut, but only you can open.">
-<meta name="theme-color" content="#fdf8ee">
+<meta name="theme-color" content="#fff8ef" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#120c2e" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🔐</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Patrick+Hand&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=86fb719f26">
+<link rel="stylesheet" href="assets/css/style.css?v=f350f38ed5">
 <script>try{var t=localStorage.getItem('cs-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body class="page-chapter world-coral">
@@ -339,6 +340,7 @@ c = <span class="hljs-built_in">pow</span>(m, e, n)          <span class="hljs-c
                                                          5. Decrypt the file with 🔑</pre></div><figcaption>✏️ napkin sketch · scroll sideways on small screens</figcaption></figure><p>It&#39;s like sending a heavy safe by ordinary post (fast and cheap) and sending its small key inside a tiny envelope that only Bob can open.</p>
 <p>This pattern is used by PGP email, S/MIME, the <code>age</code> file-encryption tool, cloud key management services (&quot;envelope encryption,&quot; Chapter <a class="xref" href="chapter-19.html">19</a>) and a modern standard called <strong>HPKE</strong> (Hybrid Public Key Encryption, RFC 9180).</p>
 <p>The public-key step in step 3 is often called a <strong>KEM</strong> (Key Encapsulation Mechanism): instead of &quot;encrypting a message,&quot; it generates a fresh random key and wraps it for the recipient. You&#39;ll see KEMs again in Chapters <a class="xref" href="chapter-10.html">10</a> and <a class="xref" href="chapter-17.html">17</a>.</p>
+<div class="callout story"><p>📜 <strong>True story: hybrid encryption as a weapon.</strong> Ransomware uses exactly this pattern. WannaCry (May 2017) encrypted each file with its own random AES-128 key, then locked those keys with an RSA-2048 key pair made fresh on each infected machine, whose private key was itself locked with the attackers&#39; public key. It hit more than 200,000 computers in about 150 countries, including hospitals in the UK&#39;s National Health Service. The cryptography worked exactly as designed: without the attackers&#39; private key, the files were gone. The real defenses are patching (WannaCry spread through a Windows flaw fixed two months earlier) and <strong>offline backups</strong> (Chapter <a class="xref" href="chapter-19.html">19</a>).</p></div>
 </div><div class="widget" data-w="hybrid"><div class="widget-loading">✏️ sketching an interactive demo…</div><noscript>Turn on JavaScript to play with this demo.</noscript></div>
 <div class="sec-done" aria-hidden="true"><span>✔ section read</span></div>
 </section>
@@ -494,12 +496,12 @@ ciphertext = public_key.encrypt(<span class="hljs-string">b&quot;The cake is in 
 </article>
 </div>
 </main>
-<footer class="site-foot"><p>✏️ <b>CryptoSketch</b> · every word comes from <i>Cryptography, Explained</i> · built with doodles, real crypto (Web Crypto API) and too much coffee ☕</p><p><a href="index.html">Home</a> · <a href="start.html">Start</a> · <a href="shorts.html">Shorts</a> · <a href="chapter-20.html">Cheat sheet</a> · <a href="chapter-21.html">Glossary</a></p></footer>
+<footer class="site-foot"><p>✏️ <b>CryptoSketch</b> · every word comes from <i>Cryptography, Explained</i> · built with doodles, real crypto (Web Crypto API) and too much coffee ☕</p><p><a href="index.html">Home</a> · <a href="start.html">Start</a> · <a href="shorts.html">Shorts</a> · <a href="chapter-21.html">Cheat sheet</a> · <a href="chapter-22.html">Glossary</a></p></footer>
 <script>window.PAGE={"ch":9,"title":"Public-Key Cryptography: The Two-Key Revolution","quiz":[{"q":"Toy RSA with p = 61 and q = 53. What is n?","o":["3120","3233","114","2753"],"a":1,"why":"n = p × q = 3233 is public. φ = 60 × 52 = 3120 stays secret."},{"q":"Who can decrypt a message encrypted with Bob’s public key?","o":["Anyone","Only Bob, with his private key","Alice, who encrypted it","The certificate authority"],"a":1,"why":"Once the padlock snaps shut, even Alice can’t reopen the box."},{"q":"Why do real systems use hybrid encryption?","o":["RSA cannot decrypt","Public-key crypto is slow and handles tiny data, so it wraps an AES key","AES is insecure","For legal reasons"],"a":1,"why":"Send the heavy safe by ordinary post (AES) and its small key in an envelope only Bob can open (public key)."},{"q":"Which RSA encryption padding should you use?","o":["None (textbook RSA)","PKCS#1 v1.5","OAEP","ECB"],"a":2,"why":"RSA-OAEP. PKCS#1 v1.5 encryption is vulnerable to Bleichenbacher-style attacks (ROBOT)."}],"fragment":"trapdoor","secs":["s-9-1","s-9-2","s-9-3","s-9-4","s-9-5","s-9-6","s-9-7","s-9-8","s-9-9"]};</script>
-<script src="assets/vendor/rough.js?v=86fb719f26"></script>
-<script src="assets/js/site-data.js?v=86fb719f26"></script>
-<script src="assets/js/core.js?v=86fb719f26"></script>
-<script src="assets/js/doodles.js?v=86fb719f26"></script>
-<script src="assets/js/widgets-c.js?v=86fb719f26"></script>
+<script src="assets/vendor/rough.js?v=f350f38ed5"></script>
+<script src="assets/js/site-data.js?v=f350f38ed5"></script>
+<script src="assets/js/core.js?v=f350f38ed5"></script>
+<script src="assets/js/doodles.js?v=f350f38ed5"></script>
+<script src="assets/js/widgets-c.js?v=f350f38ed5"></script>
 </body>
 </html>

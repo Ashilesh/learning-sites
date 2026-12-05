@@ -272,11 +272,11 @@
       const mk = () => h('canvas', { width: Wd, height: Ht, style: 'width:100%;max-width:240px;border:2px solid var(--ink);border-radius:8px;image-rendering:pixelated;display:block;margin:auto' });
       const cOrig = mk(), cStego = mk(), cLsb = mk();
       const ctx = cOrig.getContext('2d');
-      const g = ctx.createLinearGradient(0, 0, 0, Ht); g.addColorStop(0, '#a2d2ff'); g.addColorStop(1, '#fdf8ee'); ctx.fillStyle = g; ctx.fillRect(0, 0, Wd, Ht);
-      ctx.fillStyle = '#ffd166'; ctx.beginPath(); ctx.arc(160, 30, 18, 0, 7); ctx.fill();
-      ctx.fillStyle = '#06d6a0'; ctx.beginPath(); ctx.moveTo(0, 120); ctx.quadraticCurveTo(60, 50, 120, 120); ctx.fill();
-      ctx.fillStyle = '#118ab2'; ctx.beginPath(); ctx.moveTo(70, 120); ctx.quadraticCurveTo(150, 60, 200, 120); ctx.fill();
-      ctx.fillStyle = '#ef476f'; ctx.fillRect(40, 84, 18, 14); ctx.fillStyle = '#2b2d42'; ctx.fillRect(46, 90, 5, 8);
+      const g = ctx.createLinearGradient(0, 0, 0, Ht); g.addColorStop(0, '#8fd0ff'); g.addColorStop(1, '#fff8ef'); ctx.fillStyle = g; ctx.fillRect(0, 0, Wd, Ht);
+      ctx.fillStyle = '#ffcc00'; ctx.beginPath(); ctx.arc(160, 30, 18, 0, 7); ctx.fill();
+      ctx.fillStyle = '#00d68f'; ctx.beginPath(); ctx.moveTo(0, 120); ctx.quadraticCurveTo(60, 50, 120, 120); ctx.fill();
+      ctx.fillStyle = '#0096ff'; ctx.beginPath(); ctx.moveTo(70, 120); ctx.quadraticCurveTo(150, 60, 200, 120); ctx.fill();
+      ctx.fillStyle = '#ff2e74'; ctx.fillRect(40, 84, 18, 14); ctx.fillStyle = '#1d1340'; ctx.fillRect(46, 90, 5, 8);
       const base = ctx.getImageData(0, 0, Wd, Ht);
       const msg = h('input', { type: 'text', value: 'meet at 5' }); const encrypt = h('input', { type: 'checkbox' });
       const out = h('div', { class: 'w-out' });
@@ -307,6 +307,57 @@
       el.append(h('div', { class: 'w-row' }, field('Secret message', msg), h('label', { style: 'display:flex;gap:6px;align-items:center' }, encrypt, 'Encrypt first (AES-GCM)')),
         h('div', { class: 'w-grid3' }, h('div', { class: 'w-box', style: 'text-align:center' }, h('h5', {}, 'Original'), cOrig), h('div', { class: 'w-box', style: 'text-align:center' }, h('h5', {}, 'With hidden message'), cStego), h('div', { class: 'w-box', style: 'text-align:center' }, h('h5', {}, 'Lowest-bit view'), cLsb)), out);
       run();
+    },
+  };
+
+  // ------------------------------------------------------------------ 20.12 selective disclosure (SD-JWT / mdoc style)
+  W.sdjwt = {
+    title: 'Show the bouncer only what they need', chip: '🪪 Real ECDSA', xp: 25,
+    sub: 'An issuer signs <b>salted SHA-256 hashes</b> of each claim with a real P-256 key, the trick behind SD-JWT and mobile driver’s licenses. Tick what to reveal: the verifier checks the signature and the hashes, and learns nothing else.',
+    async init(el, api) {
+      const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+      const claims = [['given_name', 'Alex'], ['family_name', 'Rivera'], ['birth_date', '2007-03-14'], ['address', '12 Harbour St, Springfield'], ['license_no', 'D1234-5678'], ['age_over_18', true], ['age_over_21', false]];
+      const disclose = (salt, k, v) => b64url(enc(JSON.stringify([salt, k, v])));
+      const digest = async (d) => b64url(await sha('SHA-256', d));
+      const issuer = await crypto.subtle.generateKey({ name: 'ECDSA', namedCurve: 'P-256' }, false, ['sign', 'verify']);
+      const items = await Promise.all(claims.map(async ([k, v]) => { const salt = b64url(rand(16)); const d = disclose(salt, k, v); return { k, v, salt, d, hash: await digest(d) }; }));
+      const payload = JSON.stringify({ iss: 'https://dmv.example', _sd: items.map((x) => x.hash).sort(), _sd_alg: 'sha-256' });
+      const sig = new Uint8Array(await crypto.subtle.sign({ name: 'ECDSA', hash: 'SHA-256' }, issuer.privateKey, enc(payload)));
+      const ver = h('div', { class: 'w-box' }); const out = h('div', { class: 'w-out', style: 'margin-top:10px' });
+      const present = async () => {
+        const shown = items.filter((x, i) => boxes[i].checked || (evil.checked && x.k === 'age_over_21')).map((x) => (evil.checked && x.k === 'age_over_21' ? { ...x, v: true, d: disclose(x.salt, x.k, true) } : x));
+        const signed = JSON.parse(payload)._sd;
+        const sigOk = await crypto.subtle.verify({ name: 'ECDSA', hash: 'SHA-256' }, issuer.publicKey, sig, enc(payload));
+        const checks = await Promise.all(shown.map(async (x) => { const [, k, v] = JSON.parse(dec(Uint8Array.from(atob(x.d.replace(/-/g, '+').replace(/_/g, '/')), (c) => c.charCodeAt(0)))); return { k, v, ok: signed.includes(await digest(x.d)) }; }));
+        const allOk = sigOk && checks.every((c) => c.ok); const hidden = items.length - shown.length;
+        ver.innerHTML = '';
+        ver.append(h('h5', {}, '🧑‍💼 Verifier sees'),
+          h('p', { style: 'margin:4px 0', html: `Issuer signature (P-256): ${sigOk ? '<span class="w-good">✅ valid</span>' : '<span class="w-bad">❌</span>'}` }),
+          ...checks.map((c) => h('p', { style: 'margin:4px 0', html: `<code>${esc(c.k)}</code> = <b>${esc(c.v)}</b> ${c.ok ? '<span class="w-good">✅ hash is in the signed list</span>' : '<span class="w-bad">❌ hash not in the signed list</span>'}` })),
+          h('p', { style: 'margin:4px 0;color:var(--ink-soft)', html: `🙈 ${hidden} hidden claim${hidden === 1 ? '' : 's'}: only hashes like <code>${esc(signed[0].slice(0, 12))}…</code>` }),
+          h('p', { class: 'w-note', html: !shown.length ? 'Nothing shown yet: tick a claim.' : allOk ? `✅ Accepted. The verifier learned exactly ${shown.length} fact${shown.length === 1 ? '' : 's'}.` : '<span class="w-bad">❌ Rejected: a claim was changed after the issuer signed it.</span>' }));
+        out.innerHTML = `Sent: the signed list of ${signed.length} hashes + signature (${sig.length} bytes) + ${shown.length} disclosure${shown.length === 1 ? '' : 's'}${shown.length ? `, e.g. <code>${esc(shown[0].d.slice(0, 28))}…</code> = base64url of <code>${esc(JSON.stringify([shown[0].salt.slice(0, 6) + '…', shown[0].k, shown[0].v]))}</code>` : ''}`;
+        if (allOk && shown.length && hidden) api.done('Proved a fact without showing the rest');
+      };
+      const boxes = claims.map(([k]) => h('input', { type: 'checkbox', checked: k === 'age_over_18', onchange: present }));
+      const evil = h('input', { type: 'checkbox', onchange: present });
+      const wallet = h('div', { class: 'w-box' }, h('h5', {}, '📱 Your wallet: tick what to show'),
+        ...claims.map(([k, v], i) => h('label', { style: 'display:flex;gap:8px;align-items:center;font:600 .92rem var(--body);margin:3px 0' }, boxes[i], h('code', {}, k), `= ${v}`)),
+        h('label', { style: 'display:flex;gap:8px;align-items:center;margin-top:8px;font:600 .9rem var(--body);color:var(--coral-ink)' }, evil, '😈 Change age_over_21 to true before sending'));
+      const guessOut = h('div', { class: 'w-out', style: 'margin-top:8px' }, 'Why the random salt? Try guessing a hidden birth date when the hashes are NOT salted.');
+      const guess = async () => {
+        const target = await digest(disclose('', 'birth_date', '2007-03-14'));
+        const days = []; for (let t = Date.UTC(1930, 0, 1); t <= Date.UTC(2012, 11, 31); t += 864e5) days.push(new Date(t).toISOString().slice(0, 10));
+        const t0 = performance.now();
+        for (let s = 0; s < days.length; s += 1000) {
+          const batch = days.slice(s, s + 1000); const hs = await Promise.all(batch.map((d) => digest(disclose('', 'birth_date', d))));
+          const k = hs.indexOf(target);
+          if (k >= 0) { guessOut.innerHTML = `🔓 Unsalted: found <b>${batch[k]}</b> after ${fmt(s + k + 1)} guesses in ${(performance.now() - t0).toFixed(0)} ms. A hidden birth date isn’t hidden at all.<br>🧂 With the real 128-bit salt, the same search needs about 2¹²⁸ × ${fmt(days.length)} guesses: impossible.`; return; }
+          await CS.sleep(0);
+        }
+      };
+      el.append(h('div', { class: 'w-grid2' }, wallet, ver), out, h('div', { class: 'w-row' }, h('button', { class: 'btn small ghost', type: 'button', onclick: guess }, '🔎 Guess a birth date without salt')), guessOut);
+      await present();
     },
   };
 })();

@@ -5,12 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ch 19: Key Management: Guarding the Keys · CryptoSketch</title>
 <meta name="description" content="Strong crypto turns a data-protection problem into a key-protection problem. So where do you hide the one key that protects everything?">
-<meta name="theme-color" content="#fdf8ee">
+<meta name="theme-color" content="#fff8ef" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#120c2e" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🔐</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Patrick+Hand&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=86fb719f26">
+<link rel="stylesheet" href="assets/css/style.css?v=f350f38ed5">
 <script>try{var t=localStorage.getItem('cs-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body class="page-chapter world-mint">
@@ -222,6 +223,7 @@
 <li>Store the wrapped DEK next to the encrypted file. Throw away the plain DEK.</li>
 </ol>
 <p>To decrypt, ask the KMS to unwrap the DEK (an access-controlled, logged request), then decrypt the file locally.</p>
+<p>&quot;Wrapping&quot; just means encrypting a key with another key, but keys get their own tool. <strong>AES Key Wrap</strong> (AES-KW, RFC 3394 and NIST SP 800-38F) is an authenticated mode built for exactly this job. It needs no nonce, because the thing being encrypted is already random, and it includes an integrity check, so a damaged or swapped key is rejected instead of silently decrypting to garbage. Many KMSs use AES-GCM for the same job. The demo below uses the browser&#39;s real AES-KW.</p>
 <p>Benefits: the master key never leaves secure hardware; each file has its own key; rotating the master key only requires re-wrapping small DEKs, not re-encrypting terabytes; and access to every file can be controlled and audited at the KMS. This is how cloud storage encryption, database encryption and the disk-encryption hierarchy in Chapter <a class="xref" href="chapter-16.html">16</a> work.</p>
 </div><div class="widget" data-w="envelope"><div class="widget-loading">✏️ sketching an interactive demo…</div><noscript>Turn on JavaScript to play with this demo.</noscript></div><div class="pc-block"><div class="pc-head"><span class="pc-badge">⚖️ Pros &amp; Cons</span><h4>Envelope encryption</h4></div><div class="pc-grid">
 <article class="pc-card v-use"><header><span class="pc-verdict">✅ Use it</span><h5>Envelope encryption</h5><p class="pc-tag">DEK per object, wrapped by a KEK</p></header>
@@ -338,12 +340,12 @@
 </article>
 </div>
 </main>
-<footer class="site-foot"><p>✏️ <b>CryptoSketch</b> · every word comes from <i>Cryptography, Explained</i> · built with doodles, real crypto (Web Crypto API) and too much coffee ☕</p><p><a href="index.html">Home</a> · <a href="start.html">Start</a> · <a href="shorts.html">Shorts</a> · <a href="chapter-20.html">Cheat sheet</a> · <a href="chapter-21.html">Glossary</a></p></footer>
+<footer class="site-foot"><p>✏️ <b>CryptoSketch</b> · every word comes from <i>Cryptography, Explained</i> · built with doodles, real crypto (Web Crypto API) and too much coffee ☕</p><p><a href="index.html">Home</a> · <a href="start.html">Start</a> · <a href="shorts.html">Shorts</a> · <a href="chapter-21.html">Cheat sheet</a> · <a href="chapter-22.html">Glossary</a></p></footer>
 <script>window.PAGE={"ch":19,"title":"Key Management: Guarding the Keys","quiz":[{"q":"In envelope encryption, the data key (DEK) is…","o":["stored in plaintext next to the data","encrypted by a key-encryption key (KEK), usually in a KMS","emailed to admins","derived from the file name"],"a":1,"why":"Keys protect keys. The master key never leaves the KMS or HSM."},{"q":"The strongest place for a private key is…","o":["the source code","a .env file","non-exportable secure hardware (HSM, TPM, Secure Enclave)","a shared spreadsheet"],"a":2,"why":"Attackers might use the key while they have access, but can never copy it."},{"q":"Key separation means…","o":["one key per purpose, derived with a KDF","splitting a key into halves","storing keys in two places","two people per key"],"a":0,"why":"If one use is compromised, the others stay safe."},{"q":"The backup trade-off: the better the protection…","o":["the faster it is","the easier it is to lose data forever","the cheaper it is","the less you need backups"],"a":1,"why":"Escrow recovery keys (organizations) or store them offline (individuals)."}],"fragment":"envelope","secs":["s-19-1","s-19-2","s-19-3","s-19-4","s-19-5","s-19-6","s-19-7","s-19-8"]};</script>
-<script src="assets/vendor/rough.js?v=86fb719f26"></script>
-<script src="assets/js/site-data.js?v=86fb719f26"></script>
-<script src="assets/js/core.js?v=86fb719f26"></script>
-<script src="assets/js/doodles.js?v=86fb719f26"></script>
-<script src="assets/js/widgets-d.js?v=86fb719f26"></script>
+<script src="assets/vendor/rough.js?v=f350f38ed5"></script>
+<script src="assets/js/site-data.js?v=f350f38ed5"></script>
+<script src="assets/js/core.js?v=f350f38ed5"></script>
+<script src="assets/js/doodles.js?v=f350f38ed5"></script>
+<script src="assets/js/widgets-d.js?v=f350f38ed5"></script>
 </body>
 </html>

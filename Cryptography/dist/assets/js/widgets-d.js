@@ -251,7 +251,7 @@
         const r = await totp(key, now);
         code.textContent = r.code.slice(0, 3) + ' ' + r.code.slice(3);
         const left = 30 - (now % 30); ring.firstChild.style.width = (left / 30) * 100 + '%'; ring.firstChild.style.background = left < 6 ? 'var(--coral)' : 'var(--mint)';
-        det.innerHTML = `time step T = floor(${Math.floor(now)} / 30) = <b>${r.ctr}</b> · ${left.toFixed(0)} s left<br>HMAC-SHA1(secret, T) = ${[...r.mac].map((b, i) => `<span class="hexb" style="${i >= r.off && i < r.off + 4 ? 'background:var(--sun);color:#2b2d42' : i === 19 ? 'background:var(--grape);color:#fff' : ''}">${b.toString(16).padStart(2, '0')}</span>`).join('')}<br>last nibble = ${r.off} → take 4 bytes at offset ${r.off} → mod 10⁶ → <b>${r.code}</b>`;
+        det.innerHTML = `time step T = floor(${Math.floor(now)} / 30) = <b>${r.ctr}</b> · ${left.toFixed(0)} s left<br>HMAC-SHA1(secret, T) = ${[...r.mac].map((b, i) => `<span class="hexb" style="${i >= r.off && i < r.off + 4 ? 'background:var(--sun);color:#1d1340' : i === 19 ? 'background:var(--grape);color:#fff' : ''}">${b.toString(16).padStart(2, '0')}</span>`).join('')}<br>last nibble = ${r.off} → take 4 bytes at offset ${r.off} → mod 10⁶ → <b>${r.code}</b>`;
         if (!shown) { shown = true; api.done('Generated a TOTP code'); api.achieve('totp'); }
       };
       const iv = setInterval(tick, 1000);
@@ -468,13 +468,13 @@
     init(el, api) {
       const map = {}; $$('.sec-19-2 table tbody tr').forEach((tr) => { map[tr.children[0].textContent.trim()] = tr.children[1].innerHTML; });
       const st = ['Generate', 'Distribute', 'Store', 'Use', 'Rotate', 'Revoke', 'Destroy', 'Back up'];
-      const cols = ['var(--sun)', 'var(--orange)', 'var(--coral)', 'var(--grape)', 'var(--ocean)', 'var(--mint)', 'var(--ink-faint)', 'var(--sky, #a2d2ff)'];
+      const cols = ['var(--sun)', 'var(--orange)', 'var(--coral)', 'var(--grape)', 'var(--ocean)', 'var(--mint)', 'var(--ink-faint)', 'var(--sky, #8fd0ff)'];
       const S = 320, c = 160, R = 118; const svg = h('svg', { viewBox: `0 0 ${S} ${S}`, width: S, height: S }); const info = h('div', { class: 'w-out big' }, 'Tap a stage.'); const seen = new Set();
       svg.append(h('circle', { cx: c, cy: c, r: R, fill: 'none', stroke: 'var(--ink-faint)', 'stroke-width': 3, 'stroke-dasharray': '8 6' }), h('text', { x: c, y: c + 8, 'text-anchor': 'middle', 'font-size': 34 }, '🔑'));
       st.forEach((s, i) => {
         const a = (i / st.length) * Math.PI * 2 - Math.PI / 2, x = c + Math.cos(a) * R, y = c + Math.sin(a) * R;
         const g = h('g', { style: 'cursor:pointer', tabindex: 0, role: 'button', 'aria-label': s });
-        g.append(h('circle', { cx: x, cy: y, r: 32, fill: cols[i], stroke: 'var(--ink)', 'stroke-width': 2.5 }), h('text', { x, y: y + 5, 'text-anchor': 'middle', 'font-family': 'Patrick Hand', 'font-size': 13, fill: '#2b2d42' }, s));
+        g.append(h('circle', { cx: x, cy: y, r: 32, fill: cols[i], stroke: 'var(--ink)', 'stroke-width': 2.5 }), h('text', { x, y: y + 5, 'text-anchor': 'middle', 'font-family': 'Patrick Hand', 'font-size': 13, fill: '#1d1340' }, s));
         const pickS = () => { info.innerHTML = `<b>${s}</b>: ${map[s] || ''}`; seen.add(s); if (seen.size >= 5) api.done('Toured the key lifecycle'); };
         g.addEventListener('click', pickS); g.addEventListener('keydown', (e) => e.key === 'Enter' && pickS()); svg.append(g);
       });
@@ -502,6 +502,79 @@
       };
       el.append(h('div', { class: 'w-row' }, field('File name', name), h('button', { class: 'btn small', type: 'button', onclick: add }, '➕ Encrypt a file'), h('button', { class: 'btn small grape', type: 'button', onclick: rotate }, '🔄 Rotate the KEK')), h('p', { class: 'w-note' }, '🏦 KMS: holds the KEK (non-exportable, it can only wrap/unwrap).'), list);
       await add();
+    },
+  };
+
+  // ------------------------------------------------------------------ 17.1 Lamport one-time signatures (why LMS / XMSS are stateful)
+  W.lamport = {
+    title: 'Sign twice with a one-time key', chip: '✍️ Real SHA-256', xp: 25,
+    sub: 'A <b>Lamport signature</b>, the building block inside LMS and XMSS, on a 16-bit hash so you can see every secret. One signature is safe. Sign a second message with the <i>same</i> key, then let Mallory try to forge a third.',
+    init(el, api) {
+      const N = 16;
+      const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+      const bitsOf = async (m) => { const d = await sha('SHA-256', m); return Array.from({ length: N }, (_, i) => (d[i >> 3] >> (7 - (i & 7))) & 1); };
+      const colors = ['var(--sun)', 'var(--coral)', 'var(--grape)'];
+      let sk, pk, used, revealed;
+      const grid = h('div', { style: `display:grid;grid-template-columns:auto repeat(${N},minmax(12px,1fr));gap:2px;align-items:center;font:600 .66rem var(--mono);min-width:250px` });
+      const note = h('p', { class: 'w-note' }); const out = h('div', { class: 'w-out' });
+      const m1 = h('input', { type: 'text', value: 'Pay Bob $10' }); const m2 = h('input', { type: 'text', value: 'Pay Carol $25' });
+      const draw = () => {
+        grid.innerHTML = '';
+        grid.append(h('span', { style: 'color:var(--ink-faint)' }, 'bit'), ...Array.from({ length: N }, (_, i) => h('span', { style: 'text-align:center;color:var(--ink-faint)' }, String(i + 1))));
+        for (const b of [0, 1]) {
+          grid.append(h('span', { style: 'padding-right:3px;text-align:right' }, `=${b}`));
+          for (let i = 0; i < N; i++) {
+            const who = revealed[i][b];
+            grid.append(h('span', { title: who == null ? 'still secret' : `revealed by signature ${who + 1}: ${hex(sk[i][b]).slice(0, 8)}…`, style: `display:grid;place-items:center;height:24px;border:2px solid var(--ink);border-radius:5px;font-size:.6rem;background:${who == null ? 'var(--paper)' : colors[Math.min(who, 2)]}` }, who == null ? '🔒' : '🔑'));
+          }
+        }
+        const free = revealed.filter((r) => r[0] != null && r[1] != null).length;
+        const known = revealed.reduce((n, r) => n + (r[0] != null) + (r[1] != null), 0);
+        note.innerHTML = `Signatures made with this key: <b>${used}</b> · secrets revealed: <b>${known} of ${2 * N}</b> · bit positions where Mallory knows <i>both</i> secrets: <b>${free}</b> → she can sign about <b>1 in ${fmt(2 ** (N - free))}</b> messages.`;
+      };
+      const reset = () => {
+        sk = Array.from({ length: N }, () => [rand(16), rand(16)]); pk = null;
+        used = 0; revealed = Array.from({ length: N }, () => [null, null]);
+        out.innerHTML = 'New key: 32 random secrets, two for each bit of the hash (one for “0”, one for “1”). The public key is the SHA-256 hash of each secret.'; draw();
+      };
+      const pubkey = async () => (pk = pk || await Promise.all(sk.map(async ([a, b]) => [hex(await sha('SHA-256', a)), hex(await sha('SHA-256', b))])));
+      const verify = async (msg, sig) => { const p = await pubkey(); const bits = await bitsOf(msg); for (let i = 0; i < N; i++) if (hex(await sha('SHA-256', sig[i])) !== p[i][bits[i]]) return false; return true; };
+      const sign = async (msg) => {
+        const bits = await bitsOf(msg); const sig = bits.map((b, i) => sk[i][b]);
+        bits.forEach((b, i) => { if (revealed[i][b] == null) revealed[i][b] = used; });
+        used++; draw();
+        const ok = await verify(msg, sig);
+        out.innerHTML = `Signed “${esc(msg)}” · hash bits <b>${bits.join('')}</b><br>Signature = the 16 secrets that match those bits (${sig.slice(0, 2).map((s) => hex(s).slice(0, 8)).join(', ')}, …). Verifies with the public key: ${ok ? '<span class="w-good">✅ valid</span>' : '<span class="w-bad">❌</span>'}`
+          + (used > 1 ? '<br><span class="w-bad">⚠️ This one-time key has now signed more than once.</span>' : '');
+      };
+      const forge = async () => {
+        if (!used) { out.innerHTML = '🛡️ You haven’t signed anything yet, so every secret is still locked. Mallory has nothing to work with.'; return; }
+        const tries = used >= 2 ? 40000 : 3000; const t0 = performance.now();
+        out.innerHTML = '😈 Mallory is trying “Pay Mallory $1”, “Pay Mallory $2”, …';
+        for (let start = 1; start <= tries; start += 500) {
+          const batch = Array.from({ length: 500 }, (_, k) => `Pay Mallory $${start + k}`);
+          const all = await Promise.all(batch.map(bitsOf));
+          const hit = all.findIndex((bits) => bits.every((b, i) => revealed[i][b] != null));
+          if (hit >= 0) {
+            const msg = batch[hit]; const sig = all[hit].map((b, i) => sk[i][b]); // every one of these secrets is already public
+            const ok = await verify(msg, sig);
+            out.innerHTML = `😈 After <b>${fmt(start + hit)}</b> tries (${(performance.now() - t0).toFixed(0)} ms) Mallory found <b>“${esc(msg)}”</b>: every bit of its hash matches a secret you already revealed. She glues those secrets together and it verifies with <i>your</i> public key: ${ok ? '<span class="w-bad">✅ valid forgery!</span>' : '❌'}`
+              + (used < 2 ? '<br>(A lucky hit: with this toy 16-bit hash about 1 message in 65,536 matches by chance. With a real 256-bit hash, never.)' : '');
+            if (ok) { api.done('Forged a signature from a reused one-time key'); CS.toast('😈 Forged! That’s why LMS and XMSS must never reuse a one-time key.', 'grape'); }
+            return;
+          }
+          await CS.sleep(0);
+        }
+        out.innerHTML = `🛡️ Mallory tried <b>${fmt(tries)}</b> messages in ${(performance.now() - t0).toFixed(0)} ms and found none she can sign. With one signature she has to match all 16 bits exactly (1 in 65,536 here, 1 in 2²⁵⁶ with a real hash). Now sign a second message with the same key and let her try again.`;
+      };
+      el.append(
+        h('div', { class: 'w-row' }, field('Message 1', m1), h('button', { class: 'btn small', type: 'button', onclick: () => sign(m1.value) }, '✍️ Sign')),
+        h('div', { class: 'w-row' }, field('Message 2 (same key!)', m2), h('button', { class: 'btn small coral', type: 'button', onclick: () => sign(m2.value) }, '✍️ Sign again')),
+        h('div', { class: 'svg-wrap' }, grid), note,
+        h('div', { class: 'w-row' }, h('button', { class: 'btn small grape', type: 'button', onclick: forge }, '😈 Let Mallory forge'), h('button', { class: 'btn small ghost', type: 'button', onclick: reset }, '🔄 New key')),
+        out,
+        h('p', { class: 'w-sub', style: 'margin-top:10px' }, 'LMS and XMSS keep a counter so that every one-time key signs exactly once, and join many one-time keys under one small public key with a Merkle tree (Chapter 6).'));
+      reset();
     },
   };
 

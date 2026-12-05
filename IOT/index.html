@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IoT Sketchbook</title>
+<meta name="description" content="A visual, hands-on sketchbook that explains the Internet of Things from electricity basics to MQTT, security and real projects — with a live 3D model in every chapter.">
+<script>try{var t=localStorage.getItem('iot-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=JetBrains+Mono:wght@400;600&family=Patrick+Hand&family=Permanent+Marker&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <filter id="rough" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="3" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <symbol id="bot" viewBox="0 0 86 96">
+      <line x1="43" y1="6" x2="43" y2="20" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="43" cy="6" r="5" fill="#ff3d7f" stroke="currentColor" stroke-width="2.5"/>
+      <path d="M30 2 Q43 -6 56 2" fill="none" stroke="#0fb5c9" stroke-width="2.5" stroke-linecap="round"/>
+      <rect x="12" y="20" width="62" height="44" rx="14" fill="#ffc928" stroke="currentColor" stroke-width="3"/>
+      <rect x="20" y="28" width="46" height="26" rx="9" fill="#1f2335"/>
+      <ellipse class="eye" cx="33" cy="41" rx="5" ry="6" fill="#35e094"/>
+      <ellipse class="eye" cx="53" cy="41" rx="5" ry="6" fill="#35e094"/>
+      <path d="M36 50 Q43 55 50 50" fill="none" stroke="#35e094" stroke-width="2.5" stroke-linecap="round"/>
+      <rect x="22" y="66" width="42" height="24" rx="8" fill="#2f6df6" stroke="currentColor" stroke-width="3"/>
+      <circle cx="35" cy="78" r="4" fill="#ff7a1a" stroke="currentColor" stroke-width="2"/>
+      <rect x="44" y="74" width="12" height="8" rx="2" fill="#fff" stroke="currentColor" stroke-width="2"/>
+      <path d="M12 46 L3 58 M74 46 L83 58" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+    </symbol>
+  </defs>
+</svg>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <a class="home-link" href="../index.html" title="All explainers">&larr; <span>All explainers</span></a>
+  <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open chapter list" aria-expanded="false">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M4 6.5h16M4 12h13M4 17.5h16"/></svg>
+  </button>
+  <a class="logo" href="#top" aria-label="IoT Sketchbook home">
+    <svg viewBox="0 0 86 96" style="color:var(--ink)"><use href="#bot"/></svg>
+    <span>IoT <b>Sketchbook</b></span>
+  </a>
+  <div class="grow"></div>
+  <a class="btn small mqtt-link" href="#c14" style="min-height:40px;padding:2px 12px">MQTT</a>
+  <button class="icon-btn" id="themeBtn" aria-label="Switch day / night theme" title="Day / night">
+    <span class="theme-ico">
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="4.5" fill="#ffc928"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+      <svg class="moon" viewBox="0 0 24 24" fill="#ffd84d" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+    </span>
+  </button>
+  <div class="progress" id="progress"></div>
+</header>
+<div class="scrim" id="scrim"></div>
+<div class="layout">
+  <nav class="rail" id="rail" aria-label="Chapters">
+    <h4>Chapters</h4>
+    <ol id="toc"></ol>
+  </nav>
+  <main id="main">
+    <section class="hero" id="top">
+      <div>
+        <p class="note" style="margin:0 0 6px">a sketchbook for curious people, age 8 to 80</p>
+        <h1>How the <span class="scribble">Internet of Things<svg viewBox="0 0 300 20" preserveAspectRatio="none"><path d="M4 14 C 60 4, 120 18, 180 9 S 270 6, 296 12" fill="none" stroke="#ffc928" stroke-width="6" stroke-linecap="round"/></svg></span> works</h1>
+        <p class="lead">Things that can <b>feel</b>, <b>talk</b> and <b>act</b> — explained with doodles, real circuits and a 3D model you can spin in every chapter.</p>
+        <div class="cta">
+          <a class="btn pri" href="#c01">Start chapter 1</a>
+          <a class="btn" href="#c08">Jump to the boards</a>
+        </div>
+        <div class="badges">
+          <span class="badge" style="--c:var(--pink)"><i></i><b id="nCh">20</b>&nbsp;chapters</span>
+          <span class="badge" style="--c:var(--green)"><i></i><b id="nModels">21</b>&nbsp;3D models</span>
+          <span class="badge" style="--c:var(--blue)"><i></i>quizzes &amp; playgrounds</span>
+        </div>
+      </div>
+      <div id="heroStage"></div>
+    </section>
+    <div id="chapters"></div>
+    <footer class="end">
+      <svg viewBox="0 0 86 96" width="70" height="78" style="color:var(--ink)" class="wobble"><use href="#bot"/></svg>
+      <p>You made it to the last page. Now go blink an LED, then make it talk to the internet!</p>
+    </footer>
+  </main>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="js/core.js"></script>
+<script src="js/engine3d.js"></script>
+<script src="js/kit3d.js"></script>
+<script src="js/ch-hero.js"></script>
+<script src="js/ch01-02.js"></script>
+<script src="js/ch03-04.js"></script>
+<script src="js/ch05-07.js"></script>
+<script src="js/ch08-09.js"></script>
+<script src="js/ch-code.js"></script>
+<script src="js/ch10-11.js"></script>
+<script src="js/ch-motion.js"></script>
+<script src="js/ch12-13.js"></script>
+<script src="js/ch-net.js"></script>
+<script src="js/ch14.js"></script>
+<script src="js/ch15-16.js"></script>
+<script src="js/ch17.js"></script>
+<script src="js/ch18.js"></script>
+<script src="js/ch19-20.js"></script>
+<script src="js/ch-sensors.js"></script>
+<script src="js/ch-power.js"></script>
+<script src="js/ch-multitask.js"></script>
+<script src="js/ch-pcb.js"></script>
+<script src="js/ch-web.js"></script>
+<script src="js/ch-projects.js"></script>
+<script src="js/ch-smarthome.js"></script>
+<script src="js/ch-tinyml.js"></script>
+<script src="js/ch-industrial.js"></script>
+<script src="js/ch-safety.js"></script>
+<script src="js/ch-scope.js"></script>
+<script src="js/boot.js"></script>
+</body>
+</html>

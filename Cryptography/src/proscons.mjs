@@ -46,6 +46,7 @@ export const PROSCONS = {
     { name: 'ChaCha20-Poly1305', v: 'use', tag: 'Stream cipher + one-time MAC', pros: ['Fast everywhere, even cheap phones', 'Simple to implement safely'], cons: ['Still needs unique nonces (96-bit)', 'Slightly slower than AES-NI on desktops'], best: 'Mobile, WireGuard, Signal' },
     { name: 'XChaCha20-Poly1305', v: 'use', tag: '192-bit nonce variant', pros: ['Random nonces are safe', 'Same speed as ChaCha20'], cons: ['Not in TLS', 'Fewer standard libraries'], best: 'Apps that pick random nonces' },
     { name: 'AES-GCM-SIV', v: 'use', tag: 'Nonce-misuse resistant', pros: ['Survives accidental nonce reuse (only reveals duplicates)', 'AES-NI speed'], cons: ['Two passes over the data', 'Less widely deployed'], best: 'When nonce uniqueness can’t be guaranteed' },
+    { name: 'Ascon-AEAD128', v: 'ok', tag: 'NIST lightweight standard (2025)', pros: ['Tiny code and chip area, low energy', 'One building block for AEAD, hashing and XOF', 'Easier to protect against power analysis'], cons: ['Slower than AES-GCM on CPUs with AES hardware', 'Newer: fewer libraries so far'], best: 'Sensors, smart cards, microcontrollers' },
   ]},
 
   '6.5': { title: 'Hash functions', items: [
@@ -282,6 +283,7 @@ export const PROSCONS = {
     { name: 'ML-KEM (Kyber)', v: 'use', tag: 'FIPS 203, lattices', pros: ['Fast (often faster than X25519)', 'Already deployed in hybrids'], cons: ['~1 KB keys and ciphertexts'], best: 'Key exchange' },
     { name: 'ML-DSA (Dilithium)', v: 'use', tag: 'FIPS 204, lattices', pros: ['Fast; general purpose'], cons: ['2.4–4.6 KB signatures strain certificates'], best: 'General signatures' },
     { name: 'SLH-DSA (SPHINCS+)', v: 'ok', tag: 'FIPS 205, hashes only', pros: ['Most conservative assumptions'], cons: ['Big, slow signatures'], best: 'Firmware, roots of trust' },
+    { name: 'LMS / XMSS', v: 'ok', tag: 'Stateful hash-based signatures', pros: ['Security rests only on the hash function', 'Tiny public keys, fast verification', 'Approved since 2020; CNSA 2.0 pick for firmware'], cons: ['A one-time key must never sign twice', 'Backups and VM clones can break the state', 'Limited number of signatures per key'], best: 'Firmware and software-update signing in an HSM' },
     { name: 'FN-DSA (Falcon)', v: 'ok', tag: 'Compact lattice signatures', pros: ['Small signatures'], cons: ['Tricky floating-point implementation'], best: 'Where size matters' },
     { name: 'HQC', v: 'ok', tag: 'Code-based KEM, selected 2025', pros: ['Different math: a backup if lattices fall'], cons: ['Larger keys; not yet standardized'], best: 'Diversity' },
     { name: 'QKD', v: 'legacy', tag: 'Quantum key distribution', pros: ['Security from physics'], cons: ['Special hardware and fiber; short range', 'Still needs authentication', 'Not recommended by most agencies'], best: 'Niche experiments' },
@@ -328,6 +330,8 @@ export const PROSCONS = {
     { name: 'HTTPS alone', v: 'ok', tag: 'Encrypts content', pros: ['Everywhere, automatic', 'Hides pages, forms, cookies'], cons: ['IP addresses and the site’s name still visible'], best: 'Everyday browsing' },
     { name: 'VPN', v: 'ok', tag: 'One encrypted tunnel to one provider', pros: ['Hides traffic from café Wi-Fi and your ISP', 'Fast'], cons: ['The VPN provider sees everything instead', 'One point of trust and of failure'], best: 'Untrusted networks, company access' },
     { name: 'Tor', v: 'use', tag: 'Three relays, three layers of encryption', pros: ['No single relay knows both ends', 'Onion services need no CA'], cons: ['Slower', 'Exit relay sees non-HTTPS traffic', 'Global traffic correlation is possible'], best: 'Anonymity and censorship circumvention' },
+    { name: 'Oblivious HTTP', v: 'use', tag: 'Relay + gateway, HPKE inside', pros: ['Splits who asked from what was asked', 'Fast: just one extra hop', 'Standard (RFC 9458)'], cons: ['Relay and gateway must not collude', 'Each app has to build it in'], best: 'Private lookups and telemetry' },
+    { name: 'iCloud Private Relay', v: 'ok', tag: 'Two-hop proxy for Safari', pros: ['No single company sees your IP and the site', 'Nearly as fast as normal browsing'], cons: ['Two known companies to trust', 'Safari and some app traffic only'], best: 'Everyday privacy on Apple devices' },
     { name: 'Plain web proxy', v: 'avoid', tag: 'Forwards requests for you', pros: ['Changes your apparent IP'], cons: ['Often unencrypted', 'The proxy sees and can change everything'], best: 'Not for privacy' },
   ]},
 
@@ -389,5 +393,16 @@ export const PROSCONS = {
     { name: 'Key escrow', v: 'ok', tag: 'Organization keeps recovery keys', pros: ['IT can recover a forgotten laptop'], cons: ['The escrow store becomes a juicy target'], best: 'Company devices' },
     { name: 'Offline backup', v: 'use', tag: 'Printed codes in a safe place', pros: ['Immune to online attacks'], cons: ['Fire, loss, and forgetting where it is'], best: 'Individuals' },
     { name: 'No recovery (true E2EE)', v: 'ok', tag: 'Lose the key, lose the data', pros: ['Nobody else can ever get in'], cons: ['Nobody can help you either'], best: 'When privacy matters most' },
+  ]},
+
+  '20.11': { title: 'Pairing-based tools', items: [
+    { name: 'BLS signatures', v: 'ok', tag: 'Aggregatable and deterministic', pros: ['Thousands of signatures become one', 'No per-signature randomness to get wrong', 'Natural fit for threshold signing'], cons: ['Verifying is slower than Ed25519', 'Needs proofs of possession against rogue keys', 'Not post-quantum'], best: 'Blockchains, randomness beacons' },
+    { name: 'Identity-based encryption', v: 'idea', tag: 'Encrypt to an email address', pros: ['No certificate to look up', 'Encrypt before the recipient has signed up'], cons: ['The key generator can decrypt everything', 'Revoking a key is awkward'], best: 'Closed corporate email systems' },
+  ]},
+
+  '20.12': { title: 'Ways to prove a fact about yourself', items: [
+    { name: 'Plastic ID card', v: 'legacy', tag: 'Shows everything, every time', pros: ['Works everywhere, needs no battery'], cons: ['Reveals far more than needed', 'Easy to fake for a quick glance'], best: 'Fallback when nothing else works' },
+    { name: 'SD-JWT / mDL', v: 'use', tag: 'Selective disclosure with salted hashes', pros: ['Reveal only the claims you choose', 'Plain hashing plus ordinary signatures', 'Bound to your phone’s secure hardware'], cons: ['Linkable unless each credential is used once', 'Not post-quantum yet'], best: 'Digital driver’s licenses, ID wallets' },
+    { name: 'BBS / zero-knowledge proofs', v: 'idea', tag: 'Unlinkable proofs', pros: ['A fresh proof every time: nothing to link', 'Prove “over 18” directly'], cons: ['Newer, still being standardized', 'Pairing-based: not post-quantum'], best: 'Privacy-first age checks' },
   ]},
 };

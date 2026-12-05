@@ -5,12 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ch 18: How Cryptography Breaks: Attacks and Pitfalls · CryptoSketch</title>
 <meta name="description" content="The math almost never breaks. A missing length check, one duplicated line of code, a signature made of zeros… those do.">
-<meta name="theme-color" content="#fdf8ee">
+<meta name="theme-color" content="#fff8ef" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#120c2e" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🔐</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Patrick+Hand&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=86fb719f26">
+<link rel="stylesheet" href="assets/css/style.css?v=f350f38ed5">
 <script>try{var t=localStorage.getItem('cs-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body class="page-chapter world-mint">
@@ -49,7 +50,7 @@
     <p class="ch-num">Chapter 18</p>
     <h1 class="ch-title">How Cryptography Breaks: Attacks and Pitfalls</h1>
     <p class="ch-hook"><span>🤔</span> The math almost never breaks. A missing length check, one duplicated line of code, a signature made of zeros… those do.</p>
-    <ul class="ch-stats"><li>⏱️ ~9 min</li><li>📚 9 sections</li><li>🎮 2 interactive</li><li>⭐ 205 XP</li><li>🔑 1 fragment</li></ul>
+    <ul class="ch-stats"><li>⏱️ ~11 min</li><li>📚 9 sections</li><li>🎮 2 interactive</li><li>⭐ 205 XP</li><li>🔑 1 fragment</li></ul>
   </div>
   <div class="ch-doodle" data-doodle="18" aria-hidden="true"></div>
 </header>
@@ -181,6 +182,15 @@ Guess &quot;se....&quot; → fails at character 3                          ← &
 <li><strong>Electromagnetic and acoustic:</strong> researchers have extracted RSA keys from the faint high-pitched noise a laptop&#39;s electronics make (2013).</li>
 <li><strong>CPU caches and speculative execution:</strong> <strong>Spectre</strong> and <strong>Meltdown</strong> (2018) showed that one program could read another&#39;s secrets through the way modern processors guess ahead.</li>
 </ul>
+<h4 id="attacks-on-the-hardware-itself" class="h4">Attacks on the hardware itself</h4>
+<p>Side channels <em>listen</em> to a device. Some attacks go further: they <em>poke</em> it, or read its memory after the fact.</p>
+<ul>
+<li><strong>Cold boot attacks</strong> (Princeton, 2008): computer memory doesn&#39;t go blank the instant the power is cut. It fades over seconds, or minutes if the chips are chilled with an upside-down can of compressed air. Researchers rebooted locked laptops into a tiny program that dumped memory, then found the disk-encryption keys of BitLocker, FileVault and TrueCrypt in it.</li>
+<li><strong>Rowhammer</strong> (2014): reading one row of memory over and over, very fast, can flip bits in the neighboring rows. Attackers have used it to break out of sandboxes, to corrupt another virtual machine&#39;s public key until it became easy to factor (&quot;Flip Feng Shui,&quot; 2016), and even to <em>read</em> a 2048-bit RSA key bit by bit (&quot;RAMBleed,&quot; 2019).</li>
+<li><strong>Fault injection:</strong> a brief glitch in the voltage or clock, a laser flash or an electromagnetic pulse can make a chip skip an instruction or miscalculate. Glitching has been used to unlock game consoles and to pull secret seeds out of hardware crypto wallets.</li>
+</ul>
+<div class="callout math"><p>🧮 <strong>Math corner: one wrong answer is enough.</strong> RSA signers often use a shortcut (the Chinese Remainder Theorem) that computes a signature in two halves, one modulo <em>p</em> and one modulo <em>q</em>. In 1996 Boneh, DeMillo and Lipton showed that if a fault spoils just one half, the faulty signature gives away the key. Take the toy key from Chapter <a class="xref" href="chapter-11.html">11</a> (n = 3233, e = 17): the correct signature for hash 65 is 588. Suppose a glitch corrupts the mod-<em>q</em> half and the device outputs <strong>1808</strong> instead. Anyone can compute 1808¹⁷ mod 3233 = 1407, then gcd(1407 − 65, 3233) = gcd(1342, 3233) = <strong>61</strong>. That&#39;s the secret prime <em>p</em>, and with it the whole private key.</p></div>
+<p>Defenses: encrypt memory in hardware (Intel TME, AMD SME), shut a laptop down instead of letting it sleep when it leaves your hands, use memory with Rowhammer protections (ECC and refresh-based mitigations), and have signers <strong>check every signature before releasing it</strong>, which stops the fault attack above.</p>
 </div>
 <div class="sec-done" aria-hidden="true"><span>✔ section read</span></div>
 </section>
@@ -369,12 +379,12 @@ token = f.encrypt(<span class="hljs-string">b&quot;my secret note&quot;</span>)
 </article>
 </div>
 </main>
-<footer class="site-foot"><p>✏️ <b>CryptoSketch</b> · every word comes from <i>Cryptography, Explained</i> · built with doodles, real crypto (Web Crypto API) and too much coffee ☕</p><p><a href="index.html">Home</a> · <a href="start.html">Start</a> · <a href="shorts.html">Shorts</a> · <a href="chapter-20.html">Cheat sheet</a> · <a href="chapter-21.html">Glossary</a></p></footer>
+<footer class="site-foot"><p>✏️ <b>CryptoSketch</b> · every word comes from <i>Cryptography, Explained</i> · built with doodles, real crypto (Web Crypto API) and too much coffee ☕</p><p><a href="index.html">Home</a> · <a href="start.html">Start</a> · <a href="shorts.html">Shorts</a> · <a href="chapter-21.html">Cheat sheet</a> · <a href="chapter-22.html">Glossary</a></p></footer>
 <script>window.PAGE={"ch":18,"title":"How Cryptography Breaks: Attacks and Pitfalls","quiz":[{"q":"Heartbleed (2014) was…","o":["a weak RSA key","a missing length check that leaked server memory","an MD5 collision","a quantum attack"],"a":1,"why":"Implementation bugs bypass all the math. Private keys leaked from memory."},{"q":"The defense against replay attacks is…","o":["bigger keys","nonces, timestamps or sequence numbers","Base64","a faster hash"],"a":1,"why":"Make every valid message usable only once."},{"q":"How do you defeat padding-oracle attacks?","o":["Use AEAD and never reveal why decryption failed","Use ECB","Use longer passwords","Compress first"],"a":0,"why":"Uniform errors plus authenticated encryption leave the attacker nothing to measure."},{"q":"Apple’s “goto fail” bug teaches…","o":["use RSA","test the failure paths","avoid Wi-Fi","use MD5"],"a":1,"why":"One duplicated line skipped the certificate signature check entirely."}],"fragment":"oracle","secs":["s-18-1","s-18-2","s-18-3","s-18-4","s-18-5","s-18-6","s-18-7","s-18-8","s-18-9"]};</script>
-<script src="assets/vendor/rough.js?v=86fb719f26"></script>
-<script src="assets/js/site-data.js?v=86fb719f26"></script>
-<script src="assets/js/core.js?v=86fb719f26"></script>
-<script src="assets/js/doodles.js?v=86fb719f26"></script>
-<script src="assets/js/widgets-d.js?v=86fb719f26"></script>
+<script src="assets/vendor/rough.js?v=f350f38ed5"></script>
+<script src="assets/js/site-data.js?v=f350f38ed5"></script>
+<script src="assets/js/core.js?v=f350f38ed5"></script>
+<script src="assets/js/doodles.js?v=f350f38ed5"></script>
+<script src="assets/js/widgets-d.js?v=f350f38ed5"></script>
 </body>
 </html>
