@@ -1,0 +1,2139 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DevOps Doodle Book</title>
+<meta name="description" content="A fun, visual, sketchbook-style guide to DevOps — from zero to production, with an interactive 3D model in every chapter.">
+<script>
+  (function () {
+    try {
+      var t = localStorage.getItem("dd-theme");
+      if (!t) t = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fira+Code:wght@400;500&family=Patrick+Hand&family=Permanent+Marker&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<!-- wobbly pencil filter for all sketches -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="rough"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="3.2"/></filter>
+  <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--ink)"/></marker>
+</svg>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="home-link" href="../index.html">← <span>All explainers</span></a>
+    <a class="logo" href="#top"><span class="inf">♾️</span><span>DevOps <span class="txt-long">Doodle Book</span></span></a>
+    <span class="spacer"></span>
+    <button class="icon-btn" id="themeBtn" type="button" aria-label="Toggle night mode"><span id="themeIco">🌙</span><span class="lbl" id="themeLbl">Night</span></button>
+    <button class="icon-btn" id="menuBtn" type="button" aria-label="Open chapters"><span>📚</span><span class="lbl">Chapters</span></button>
+  </div>
+  <div class="progress" id="progress"></div>
+</header>
+
+<div class="drawer-backdrop" id="backdrop"></div>
+<nav class="drawer" id="drawer" aria-label="Chapters">
+  <h3>📚 Chapters <button class="icon-btn" id="closeDrawer" type="button" aria-label="Close">✖</button></h3>
+  <p class="muted" id="doneCount">⭐ 0 / 20 chapters done</p>
+  <ul class="toc" id="toc"></ul>
+</nav>
+
+<main id="top">
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <p class="hand c-purple" style="margin:0">a sketchbook guide for absolutely everyone ✏️</p>
+        <h1><span class="w">DevOps</span> <span class="w">Doodle</span> <span class="w">Book</span></h1>
+        <p class="sub">The fun, visual, <span class="hl">zero-to-production</span> guide to DevOps. Doodles, stories and a <b>3D toy in every chapter</b> you can poke and break.</p>
+        <div class="badges">
+          <span class="badge b1">🧒 Kid-friendly</span>
+          <span class="badge b2">🎮 21 interactive 3D models</span>
+          <span class="badge b3">🏭 Real production stories</span>
+          <span class="badge b4">🚀 Basics → Expert</span>
+        </div>
+        <div class="cta-row">
+          <a class="btn pink" href="#ch1">Start Chapter 1 →</a>
+          <a class="btn ghost" href="#map">🗺️ See the map</a>
+        </div>
+      </div>
+      <div class="stage" data-scene="hero">
+        <div class="stage-view"><span class="stage-tag">3D · Code → Users</span><span class="stage-hint">↔ drag to spin</span><div class="loading">✏️ sketching in 3D…</div><div class="stage-caption"></div></div>
+        <div class="stage-ui"></div>
+      </div>
+    </div>
+
+    <div class="block grid g2" style="margin-top:44px">
+      <div class="sticky reveal">
+        <h4>💡 DevOps in one sentence</h4>
+        <p style="font-size:1.25em">DevOps is how a team builds software so new ideas reach people <b>quickly</b>, <b>safely</b> and <b>often</b> — by working <b>together</b> and letting <b>robots</b> 🤖 do the boring, repeatable parts.</p>
+      </div>
+      <div class="sticky pink reveal">
+        <h4>🧒 Explain it like I'm 5</h4>
+        <p style="font-size:1.2em">Imagine a lemonade stand 🍋. One kid makes lemonade, another kid sells it. If they never talk, customers get warm, sour lemonade. DevOps is when they become <b>one team</b>, taste-test every cup, and fix problems <b>right away</b>.</p>
+      </div>
+    </div>
+
+    <!-- Pizza shop comic -->
+    <div class="block reveal">
+      <h3 class="block-title">🍕 The Pizza Shop Story (DevOps in 4 panels)</h3>
+      <div class="grid g4">
+        <div class="card center"><div style="font-size:3.2rem">👨‍🍳📜</div><h4>1. New recipe!</h4><p>The chef (<b>Developer</b>) invents a new pizza and writes down the recipe (<b>code</b>).</p></div>
+        <div class="card alt center"><div style="font-size:3.2rem">🛵🔥</div><h4>2. Uh-oh…</h4><p>The delivery team (<b>Operations</b>) gets it with no instructions. Wrong oven, burnt pizza, angry customer.</p></div>
+        <div class="card center"><div style="font-size:3.2rem">🤝🤖</div><h4>3. One team</h4><p>They work <b>together</b>. A robot oven checks every pizza automatically before it leaves.</p></div>
+        <div class="card alt center"><div style="font-size:3.2rem">😋⏱️</div><h4>4. Happy eaters</h4><p>New pizzas reach customers <b>fast</b>, <b>hot</b> and <b>perfect</b>, every single day. That's DevOps!</p></div>
+      </div>
+    </div>
+
+    <!-- Learning map -->
+    <div class="block reveal" id="map">
+      <h3 class="block-title">🗺️ Your learning map</h3>
+      <div class="grid g4">
+        <div class="tool-box" style="background:var(--note-green)"><h4>🌱 Basics</h4>
+          <div class="pill-row"><a class="pill" href="#ch1">1 · Why DevOps</a><a class="pill" href="#ch2">2 · The ♾️ loop</a><a class="pill" href="#ch3">3 · Linux & network</a><a class="pill" href="#ch4">4 · Git</a><a class="pill" href="#ch5">5 · CI</a></div></div>
+        <div class="tool-box" style="background:var(--note-yellow)"><h4>🌿 Building</h4>
+          <div class="pill-row"><a class="pill" href="#ch6">6 · CD</a><a class="pill" href="#ch7">7 · Containers</a><a class="pill" href="#ch8">8 · Kubernetes</a><a class="pill" href="#ch9">9 · IaC</a><a class="pill" href="#ch10">10 · Cloud & micro</a><a class="pill" href="#ch11">11 · Data</a></div></div>
+        <div class="tool-box" style="background:var(--note-blue)"><h4>🌳 Running</h4>
+          <div class="pill-row"><a class="pill" href="#ch12">12 · Observability</a><a class="pill" href="#ch13">13 · DevSecOps</a><a class="pill" href="#ch14">14 · Deploy strategies</a><a class="pill" href="#ch15">15 · Scaling</a></div></div>
+        <div class="tool-box" style="background:var(--note-pink)"><h4>🏆 Mastery</h4>
+          <div class="pill-row"><a class="pill" href="#ch16">16 · SRE</a><a class="pill" href="#ch17">17 · GitOps & platforms</a><a class="pill" href="#ch18">18 · FinOps</a><a class="pill" href="#ch19">19 · Production</a><a class="pill" href="#ch20">20 · Best practices</a><a class="pill" href="#bonus">🎁 Toolbox & quiz</a></div></div>
+      </div>
+      <p class="hand center muted" style="margin-top:14px">Tip: every chapter has a 3D model — <b>press its buttons</b>, break things, and watch what DevOps does about it!</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CH 1 ================= -->
+<section class="chapter" id="ch1" data-num="1" data-short="Why DevOps?" data-color="var(--pink)" data-level="Beginner">
+  <div class="wrap">
+    <div class="ch-head reveal">
+      <div class="ch-num" style="background:var(--pink)">1</div>
+      <div><div class="kicker">Chapter one</div><h2>Why DevOps? The Wall of Confusion <span class="lvl-badge lvl-1">Beginner</span></h2><p class="tag">Before DevOps, building software and running software were two different worlds.</p></div>
+    </div>
+
+    <div class="grid g2 block">
+      <div class="sticky reveal"><h4>🧒 Like I'm 5</h4><p>One kid builds a LEGO castle 🏰, and another kid has to carry it to the shelf. If the builder just <b>throws it over the sofa</b>… 💥 pieces everywhere, and both kids blame each other. DevOps = they <b>carry it together</b>.</p></div>
+      <div class="card reveal"><h4>👩‍💻 Dev vs 🛠️ Ops</h4>
+        <p><b class="c-pink">Developers</b> are paid to <span class="hl">change</span> things (new features!).</p>
+        <p><b class="c-blue">Operations</b> are paid to keep things <span class="hl">stable</span> (no crashes!).</p>
+        <p class="mt0">Opposite goals + a wall between them = slow, scary releases and a lot of finger-pointing. 🫵</p></div>
+    </div>
+
+    <div class="stage reveal" data-scene="wall">
+      <div class="stage-view"><span class="stage-tag">3D · The wall</span><span class="stage-hint">↔ drag to spin</span><div class="loading">✏️ sketching in 3D…</div><div class="stage-caption"></div></div>
+      <div class="stage-ui"></div>
+    </div>
+
+    <div class="block grid g2">
+      <div class="card reveal"><h4>😫 Before DevOps</h4>
+        <ul class="checklist no">
+          <li>Big release every <b>6 months</b> — a scary “launch night”</li>
+          <li>Servers set up <b>by hand</b>, each one slightly different</li>
+          <li>Bugs found by <b>customers</b>, weeks later</li>
+          <li>“It works on my machine!” 🤷 / “Not my problem!”</li>
+          <li>Fixing an outage takes <b>days</b></li>
+        </ul></div>
+      <div class="card alt reveal"><h4>🚀 With DevOps</h4>
+        <ul class="checklist">
+          <li><b>Small</b> releases, many times a day — boring & safe</li>
+          <li>Servers created from <b>code</b>, identical every time</li>
+          <li>Bugs caught by <b>robots</b> in minutes</li>
+          <li>“<b>We</b> built it, <b>we</b> run it” 🤝</li>
+          <li>Undo a bad change in <b>minutes</b></li>
+        </ul></div>
+    </div>
+
+    <div class="block reveal">
+      <h3 class="block-title">🎯 What can DevOps achieve?</h3>
+      <div class="steps">
+        <div class="step"><span class="emo">🚀</span><h4>Speed</h4><p>Ideas reach users in hours, not months.</p></div>
+        <div class="step"><span class="emo">🛡️</span><h4>Safety</h4><p>Small changes = small risks, easy to undo.</p></div>
+        <div class="step"><span class="emo">✅</span><h4>Quality</h4><p>Every change is automatically tested.</p></div>
+        <div class="step"><span class="emo">📈</span><h4>Scale</h4><p>Handle 10 users or 10 million the same way.</p></div>
+        <div class="step"><span class="emo">😊</span><h4>Happy teams</h4><p>No more 3 AM launch nights and blame games.</p></div>
+        <div class="step"><span class="emo">💸</span><h4>Lower cost</h4><p>Automation does repeatable work; machines scale down when idle.</p></div>
+      </div>
+    </div>
+
+    <div class="prod-card reveal block">
+      <h4>In production: what “fast” really looks like</h4>
+      <p>Big streaming, shopping and banking apps ship code <b>many times per day</b>. Each change is tiny, tested by robots, rolled out to a few users first, and watched closely. If something looks off, it's rolled back automatically — most users never notice anything happened.</p>
+    </div>
+
+    <div class="done-row"><button class="btn mark-done" data-ch="ch1">⭐ Mark chapter as done</button></div>
+  </div>
+</section>
+
+<!-- ================= CH 2 ================= -->
+<section class="chapter" id="ch2" data-num="2" data-short="The DevOps ♾️ loop" data-color="var(--orange)" data-level="Beginner">
+  <div class="wrap">
+    <div class="ch-head reveal">
+      <div class="ch-num" style="background:var(--orange)">2</div>
+      <div><div class="kicker">Chapter two</div><h2>What is DevOps? The Infinity Loop ♾️ <span class="lvl-badge lvl-1">Beginner</span></h2><p class="tag">DevOps is a way of working — people + process + tools — that loops forever.</p></div>
+    </div>
+
+    <div class="grid g2 block">
+      <figure class="sketch-card reveal" style="margin:0">
+        <svg class="sketch" viewBox="0 0 500 390" role="img" aria-label="Venn diagram: People, Process and Tools overlap to make DevOps">
+          <g class="rough">
+            <circle cx="185" cy="150" r="118" class="f-pink" fill-opacity=".55"/><circle cx="185" cy="150" r="118" class="sk-ink"/>
+            <circle cx="315" cy="150" r="118" class="f-blue" fill-opacity=".5"/><circle cx="315" cy="150" r="118" class="sk-ink"/>
+            <circle cx="250" cy="262" r="118" class="f-yellow" fill-opacity=".6"/><circle cx="250" cy="262" r="118" class="sk-ink"/>
+          </g>
+          <text x="120" y="120" class="sk-t l" text-anchor="middle">🤝</text><text x="120" y="152" class="sk-t" text-anchor="middle">People</text>
+          <text x="380" y="120" class="sk-t l" text-anchor="middle">🔁</text><text x="380" y="152" class="sk-t" text-anchor="middle">Process</text>
+          <text x="250" y="325" class="sk-t l" text-anchor="middle">🛠️</text><text x="250" y="355" class="sk-t" text-anchor="middle">Tools</text>
+          <text x="250" y="200" class="sk-t l" text-anchor="middle">DevOps</text><text x="250" y="226" class="sk-t s" text-anchor="middle">♾️</text>
+        </svg>
+        <figcaption>DevOps = Culture 🤝 + Practices 🔁 + Tools 🛠️</figcaption>
+      </figure>
+      <div class="sticky blue reveal"><h4>🧒 Like I'm 5</h4><p>A restaurant where the cooks 👨‍🍳, waiters 🧑‍🍳 and dishwashers 🧽 are <b>one team</b> with <b>one goal</b>: happy diners. They talk all the time, use machines for boring jobs, and taste every dish before it leaves the kitchen.</p>
+      <p>The work never “ends” — it goes round and round like an ♾️ infinity sign: <b>plan → build → ship → watch → learn → plan again</b>.</p></div>
+    </div>
+
+    <div class="stage reveal" data-scene="loop">
+      <div class="stage-view"><span class="stage-tag">3D · The ♾️ loop</span><span class="stage-hint">↔ drag to spin</span><div class="loading">✏️ sketching in 3D…</div><div class="stage-caption"></div></div>
+      <div class="stage-ui"></div>
+    </div>
+
+    <div class="block reveal">
+      <h3 class="block-title">🧱 The 5 pillars — “CALMS”</h3>
+      <div class="steps">
+        <div class="step"><span class="emo">🤝</span><h4>Culture</h4><p>Shared goals, no blame, everyone owns quality and uptime.</p></div>
+        <div class="step"><span class="emo">🤖</span><h4>Automation</h4><p>If you do it twice, teach a robot to do it.</p></div>
+        <div class="step"><span class="emo">🍃</span><h4>Lean</h4><p>Small batches, less waiting, remove waste.</p></div>
+        <div class="step"><span class="emo">📏</span><h4>Measurement</h4><p>Use numbers (not feelings) to know if you're improving.</p></div>
+        <div class="step"><span class="emo">📣</span><h4>Sharing</h4><p>Share knowledge, tools, dashboards and lessons learned.</p></div>
+      </div>
+    </div>
+
+    <div class="block grid g2">
+      <div class="game reveal order-game" data-items="📝 Plan|💻 Code|🔨 Build|🧪 Test|📦 Release|🚀 Deploy|⚙️ Operate|👀 Monitor">
+        <h4>🎮 Mini-game: build the loop!</h4>
+        <p class="mt0">Tap the stages in the right order, starting with <b>Plan</b>.</p>
+        <div class="slots"></div><div class="chips"></div><div class="game-msg"></div>
+        <button class="btn ghost game-reset" type="button">🔁 Shuffle again</button>
+      </div>
+      <div class="card alt reveal"><h4>🙅 DevOps is NOT…</h4>
+        <ul class="checklist no">
+          <li>Just a job title (“the DevOps guy”)</li>
+          <li>Just buying tools (a tool can't fix a culture)</li>
+          <li>Developers doing ops with no help</li>
+          <li>A one-time project that “finishes”</li>
+          <li>Skipping testing to go faster</li>
+        </ul></div>
+    </div>
+
+    <details class="deeper reveal"><summary>Go deeper: “The Three Ways” & DevOps roles</summary>
+      <div class="grid g3" style="margin-top:8px">
+        <div class="card"><h4>1️⃣ Flow</h4><p>Make work move smoothly left → right (idea → user). Small batches, fewer hand-offs, no waiting in queues.</p></div>
+        <div class="card"><h4>2️⃣ Feedback</h4><p>Make problems visible right → left fast: tests, alerts, user metrics. Find issues at the source.</p></div>
+        <div class="card"><h4>3️⃣ Learning</h4><p>Experiment, fail safely, run blameless reviews, and keep improving every week.</p></div>
+      </div>
+      <p style="margin-top:14px"><b>Common roles:</b> <span class="hl">DevOps engineer</span> (builds pipelines & automation), <span class="hl-pink">SRE</span> (keeps production reliable using software), <span class="hl-blue">Platform engineer</span> (builds the internal “self-service” platform other developers use), plus every developer who owns their service in production.</p>
+    </details>
+
+    <div class="done-row"><button class="btn mark-done" data-ch="ch2">⭐ Mark chapter as done</button></div>
+  </div>
+</section>
+
+<!-- ================= CH 3 ================= -->
+<section class="chapter" id="ch3" data-num="3" data-short="Linux & networking" data-color="var(--sky)" data-level="Beginner">
+  <div class="wrap">
+    <div class="ch-head reveal">
+      <div class="ch-num" style="background:var(--sky)">3</div>
+      <div><div class="kicker">Chapter three</div><h2>Linux & Networking: the Ground Floor 🐧🌐 <span class="lvl-badge lvl-1">Beginner</span></h2><p class="tag">Where apps actually live, and how a click travels across the internet to reach them.</p></div>
+    </div>
+
+    <div class="grid g2 block">
+      <div class="sticky blue reveal"><h4>🧒 Like I'm 5</h4><p>The internet is a giant <b>post office</b> 📮. Every computer has a <b>house address</b> (IP address). The <b>phonebook</b> (DNS) turns “shop.com” into that address. Each house has many <b>doors</b> (ports): door 443 is for website visitors. A <b>guard</b> (firewall) only opens the doors you allow, and a <b>receptionist</b> (load balancer) sends each visitor to a free helper.</p></div>
+      <div class="card reveal"><h4>🐧 Why start here?</h4>
+        <p>Almost every server in the cloud runs <b>Linux</b>, and almost every outage involves the <b>network</b> somewhere (“it's always DNS” is a famous joke for a reason 😅).</p>
+        <p class="mt0">Containers, Kubernetes and the cloud are all built <b>on top</b> of these two things. Learn the ground floor and the rest of the building makes sense.</p></div>
+    </div>
+
+    <div class="stage reveal" data-scene="net">
+      <div class="stage-view"><span class="stage-tag">3D · A click's journey</span><span class="stage-hint">↔ drag to spin</span><div class="loading">✏️ sketching in 3D…</div><div class="stage-caption"></div></div>
+      <div class="stage-ui"></div>
+    </div>
+
+    <div class="block reveal">
+      <h3 class="block-title">📨 What happens when you type <code>shop.com</code>?</h3>
+      <div class="steps">
+        <div class="step"><span class="emo">📖</span><h4>1 · DNS lookup</h4><p>“Where is shop.com?” → “At <code>203.0.113.7</code>”.</p></div>
+        <div class="step"><span class="emo">🤝</span><h4>2 · Connect</h4><p>Your browser knocks on door <b>443</b> at that address (TCP).</p></div>
+        <div class="step"><span class="emo">🔒</span><h4>3 · TLS handshake</h4><p>They agree on a secret code so nobody can read the messages (that's the 🔒 in HTTPS).</p></div>
+        <div class="step"><span class="emo">📤</span><h4>4 · HTTP request</h4><p><code>GET /cart</code> — “please send me my cart page”.</p></div>
+        <div class="step"><span class="emo">📥</span><h4>5 · Response</h4><p><code>200 OK</code> + the page. Your browser draws it. All in ~100 ms!</p></div>
+      </div>
+    </div>
+
+    <div class="grid g2 block">
+      <figure class="sketch-card reveal" style="margin:0">
+        <svg class="sketch" viewBox="0 0 520 380" role="img" aria-label="Internet, firewall, public subnet with load balancer, private subnet with app servers and database">
+          <g class="rough">
+            <rect x="12" y="70" width="496" height="296" rx="26" class="f-sky" fill-opacity=".25"/><rect x="12" y="70" width="496" height="296" rx="26" class="sk-ink"/>
+            <rect x="34" y="112" width="452" height="72" rx="18" class="f-yellow" fill-opacity=".6"/><rect x="34" y="112" width="452" height="72" rx="18" class="sk-thin"/>
+            <rect x="34" y="204" width="452" height="146" rx="18" class="f-green" fill-opacity=".45"/><rect x="34" y="204" width="452" height="146" rx="18" class="sk-thin"/>
+            <rect x="200" y="128" width="120" height="42" rx="12" class="f-orange"/><rect x="200" y="128" width="120" height="42" rx="12" class="sk-thin"/>
+            <rect x="70" y="250" width="90" height="56" rx="10" class="f-blue"/><rect x="215" y="250" width="90" height="56" rx="10" class="f-blue"/><rect x="360" y="250" width="90" height="56" rx="10" class="f-purple"/>
+            <g class="sk-thin"><rect x="70" y="250" width="90" height="56" rx="10"/><rect x="215" y="250" width="90" height="56" rx="10"/><rect x="360" y="250" width="90" height="56" rx="10"/></g>
+            <path d="M260 30 V120" class="sk-ink anim-dash" marker-end="url(#arr)"/>
+            <path d="M240 172 L120 246 M260 172 V246 M280 172 L400 246" class="sk-dash" marker-end="url(#arr)"/>
+            <path d="M236 70 h48" stroke="#ef476f" stroke-width="9" stroke-linecap="round"/>
+          </g>
+          <g text-anchor="middle">
+            <text x="260" y="22" class="sk-t">🌍 the internet</text>
+            <text x="370" y="66" class="sk-t s">🧱 firewall: only 443 in</text>
+            <text x="110" y="100" class="sk-t s">🏠 VPC (your private network)</text>
+            <text x="260" y="155" class="sk-t s dark">⚖️ load balancer</text>
+            <text x="410" y="140" class="sk-t s dark">public subnet</text>
+            <text x="115" y="284" class="sk-t s white">🐧 app</text><text x="260" y="284" class="sk-t s white">🐧 app</text><text x="405" y="284" class="sk-t s white">🗄️ db</text>
+            <text x="260" y="336" class="sk-t s dark">private subnet — no door to the internet</text>
+          </g>
+        </svg>
+        <figcaption>A typical cloud network: only the front door faces the internet</figcaption>
+      </figure>
+      <div>
+        <div class="code reveal"><div class="bar"><i></i><i></i><i></i><span>terminal — the 12 commands you'll use daily</span></div>
+<pre><span class="k">ssh</span> ops@server-1           <span class="c"># 🔑 log in to a remote machine</span>
+<span class="k">ls</span> -la /var/log            <span class="c"># 📂 list files</span>
+<span class="k">tail</span> -f app.log            <span class="c"># 👀 watch a log live</span>
+<span class="k">grep</span> <span class="s">"ERROR"</span> app.log       <span class="c"># 🔎 find lines</span>
+<span class="k">ps</span> aux | <span class="k">grep</span> node         <span class="c"># 🏃 running processes</span>
+<span class="k">top</span>                        <span class="c"># 📊 CPU & memory right now</span>
+<span class="k">df</span> -h                      <span class="c"># 💽 is the disk full?</span>
+<span class="k">systemctl</span> status nginx     <span class="c"># 🩺 is the service healthy?</span>
+<span class="k">chmod</span> <span class="n">600</span> key.pem           <span class="c"># 🔐 who may read/write a file</span>
+<span class="k">curl</span> -I https://shop.com   <span class="c"># 📨 send an HTTP request</span>
+<span class="k">dig</span> shop.com               <span class="c"># 📖 ask DNS for the address</span>
+<span class="k">ss</span> -tlnp                   <span class="c"># 🚪 which ports are open?</span></pre></div>
+        <div class="grid ports reveal">
+          <div class="tool-box" style="background:var(--note-blue)"><h4>🚪 22</h4><p>SSH</p></div>
+          <div class="tool-box" style="background:var(--note-yellow)"><h4>🚪 80 / 443</h4><p>HTTP / HTTPS</p></div>
+          <div class="tool-box" style="background:var(--note-green)"><h4>🚪 53</h4><p>DNS</p></div>
+          <div class="tool-box" style="background:var(--note-pink)"><h4>🚪 5432</h4><p>PostgreSQL</p></div>
+          <div class="tool-box" style="background:var(--note-blue)"><h4>🚪 6379</h4><p>Redis</p></div>
+          <div class="tool-box" style="background:var(--note-yellow)"><h4>🚪 3306</h4><p>MySQL</p></div>
+        </div>
+        <p class="hand muted center">Famous door numbers (ports) worth remembering</p>
+      </div>
+    </div>
+
+    <div class="grid g2 block">
+      <div class="game reveal order-game" data-items="📖 DNS lookup|🤝 Connect to port 443|🔒 TLS handshake|📤 HTTP request|📥 Response">
+        <h4>🎮 Mini-game: send the click!</h4>
+        <p class="mt0">Tap the steps of a web request in order.</p>
+        <div class="slots"></div><div class="chips"></div><div class="game-msg"></div>
+        <button class="btn ghost game-reset" type="button">🔁 Shuffle again</button>
+      </div>
+      <div class="card alt reveal"><h4>✅ Best practices</h4>
+        <ul class="checklist">
+          <li><b>Private by default</b>: apps & databases in private subnets</li>
+          <li>Open only the ports you need (<b>least privilege</b>)</li>
+          <li>HTTPS everywhere — free certificates auto-renew (Let's Encrypt)</li>
+          <li>SSH with <b>keys</b>, never passwords — or no SSH at all</li>
+          <li>Short DNS TTLs before a migration, so changes spread fast</li>
+          <li>Learn to read logs: <code>journalctl</code>, <code>tail</code>, <code>grep</code></li>
+        </ul></div>
+    </div>
+
+    <div class="block reveal">
+      <h3 class="block-title">⚖️ Design decisions</h3>
+      <p class="decision-q">How do engineers get onto servers?</p>
+      <div class="decision">
+        <div class="simple"><h4>🔑 SSH via a bastion</h4><p>One locked-down “jump box” is the only way in; everyone uses personal SSH keys.</p><p class="when">OK for: small fleets, legacy servers</p></div>
+        <div class="or">or</div>
+        <div class="complex"><h4>🚫 No SSH at all</h4><p>Immutable servers + logs/metrics shipped out; emergency access through an audited session manager.</p><p class="when">Best for: cloud-native, regulated teams</p></div>
+      </div>
+      <p class="decision-q">What kind of load balancer?</p>
+      <div class="decision">
+        <div class="simple"><h4>📦 Layer 4 (network)</h4><p>Just forwards connections by IP & port. Very fast, doesn't look inside.</p><p class="when">Best for: databases, games, raw TCP/UDP</p></div>
+        <div class="or">or</div>
+        <div class="complex"><h4>📨 Layer 7 (application)</h4><p>Reads the HTTP request: route <code>/api</code> and <code>/shop</code> to different services, end TLS, add security rules.</p><p class="when">Best for: websites & APIs</p></div>
+      </div>
+    </div>
+
+    <details class="deeper reveal"><summary>Go deeper: IP ranges, private networks & the layers</summary>
+      <p><b>CIDR</b> describes a range of addresses: <code>10.0.0.0/16</code> means “the first 16 bits are fixed” → 65,536 addresses. Subnets slice it up, e.g. <code>10.0.1.0/24</code> (256 addresses) for the public side.</p>
+      <p><b>Private ranges</b> (<code>10.x</code>, <code>172.16–31.x</code>, <code>192.168.x</code>) never travel on the public internet. A <b>NAT gateway</b> lets private servers call out (to download updates) without letting anyone call in.</p>
+      <p>The simple <b>layer cake</b>: physical cables & Wi-Fi → IP (addresses & routing) → TCP/UDP (reliable connections & ports) → TLS (encryption) → HTTP (the actual request). When debugging, check from the bottom up: <i>Can I reach the IP? Is the port open? Is the certificate valid? What does the app answer?</i></p>
+    </details>
+
+    <div class="done-row"><button class="btn mark-done" data-ch="ch3">⭐ Mark chapter as done</button></div>
+  </div>
+</section>
+
+<!-- ================= CH 4 ================= -->
+<section class="chapter" id="ch4" data-num="4" data-short="Version control (Git)" data-color="var(--yellow)" data-level="Beginner">
+  <div class="wrap">
+    <div class="ch-head reveal">
+      <div class="ch-num" style="background:var(--yellow)">4</div>
+      <div><div class="kicker">Chapter four</div><h2>Version Control: Git, the Time Machine 🌳 <span class="lvl-badge lvl-1">Beginner</span></h2><p class="tag">Everything in DevOps starts here: every change is saved, named and reviewable.</p></div>
+    </div>
+
+    <div class="grid g2 block">
+      <div class="sticky green reveal"><h4>🧒 Like I'm 5</h4><p>Git is a <b>magic notebook</b> 📓 that remembers every page you ever wrote. You can flip back to any day. Friends can write in their <b>own copy</b> (a branch), and when their page is great, you <b>glue it</b> into the main notebook (a merge).</p></div>
+      <div class="card reveal"><h4>📖 4 words to know</h4>
+        <p>🌳 <b>Repository</b> — the project folder + its whole history<br>
+        💾 <b>Commit</b> — a save point with a message (“fix login button”)<br>
+        🌿 <b>Branch</b> — a safe parallel copy to experiment on<br>
+        🔀 <b>Pull Request</b> — “please review & merge my branch”</p></div>
+    </div>
+
+    <div class="stage reveal" data-scene="git">
+      <div class="stage-view"><span class="stage-tag">3D · Branches & merges</span><span class="stage-hint">↔ drag to spin</span><div class="loading">✏️ sketching in 3D…</div><div class="stage-caption"></div></div>
+      <div class="stage-ui"></div>
+    </div>
+
+    <figure class="sketch-card wide block reveal" style="margin-inline:0">
+      <svg class="sketch" viewBox="0 0 780 270" role="img" aria-label="Git flow: working folder, staging area, local repository, remote repository">
+        <g class="rough">
+          <rect x="15" y="50" width="160" height="100" rx="16" class="f-yellow"/><rect x="15" y="50" width="160" height="100" rx="16" class="sk-ink"/>
+          <rect x="215" y="50" width="160" height="100" rx="16" class="f-pink"/><rect x="215" y="50" width="160" height="100" rx="16" class="sk-ink"/>
+          <rect x="415" y="50" width="160" height="100" rx="16" class="f-green"/><rect x="415" y="50" width="160" height="100" rx="16" class="sk-ink"/>
+          <rect x="615" y="50" width="160" height="100" rx="16" class="f-sky"/><rect x="615" y="50" width="160" height="100" rx="16" class="sk-ink"/>
+          <path d="M178 100 H210" class="sk-ink" marker-end="url(#arr)"/>
+          <path d="M378 100 H410" class="sk-ink" marker-end="url(#arr)"/>
+          <path d="M578 100 H610" class="sk-ink" marker-end="url(#arr)"/>
+          <path d="M695 155 C 690 250, 100 250, 95 158" class="sk-dash" marker-end="url(#arr)"/>
+        </g>
+        <text x="95" y="92" class="sk-t dark" text-anchor="middle">📝 Working</text><text x="95" y="118" class="sk-t dark" text-anchor="middle">folder</text>
+        <text x="295" y="92" class="sk-t dark" text-anchor="middle">🧺 Staging</text><text x="295" y="118" class="sk-t dark" text-anchor="middle">area</text>
+        <text x="495" y="92" class="sk-t dark" text-anchor="middle">📚 Local</text><text x="495" y="118" class="sk-t dark" text-anchor="middle">repo</text>
+        <text x="695" y="92" class="sk-t dark" text-anchor="middle">☁️ Remote</text><text x="695" y="118" class="sk-t dark" text-anchor="middle">(GitHub)</text>
+        <text x="195" y="38" class="sk-t s" text-anchor="middle">git add</text>
+        <text x="395" y="38" class="sk-t s" text-anchor="middle">git commit</text>
+        <text x="595" y="38" class="sk-t s" text-anchor="middle">git push</text>
+        <text x="395" y="258" class="sk-t s" text-anchor="middle">git pull — get your teammates' changes</text>
+      </svg>
+      <figcaption>How a change travels from your computer to the team</figcaption>
+    </figure>
+
+    <div class="grid g2 block">
+      <div class="code reveal"><div class="bar"><i></i><i></i><i></i><span>terminal — a day with Git</span></div>
+<pre><span class="c"># 1. get the project</span>
+<span class="k">git</span> clone https://github.com/acme/shop.git
+<span class="c"># 2. make a safe branch</span>
+<span class="k">git</span> switch -c <span class="s">feature/dark-mode</span>
+<span class="c"># 3. ...edit files... then save a commit</span>
+<span class="k">git</span> add .
+<span class="k">git</span> commit -m <span class="s">"Add dark mode toggle"</span>
+<span class="c"># 4. share it & open a Pull Request</span>
+<span class="k">git</span> push -u origin feature/dark-mode</pre></div>
+      <div class="card alt reveal"><h4>✅ Best practices</h4>
+        <ul class="checklist">
+          <li><b>Small commits</b> with clear messages (“what & why”)</li>
+          <li>Protect <code>main</code>: changes only via reviewed PRs + green CI</li>
+          <li>Short-lived branches (hours or days, not months)</li>
+          <li><b>Never</b> commit passwords or keys 🔑 (use <code>.gitignore</code> + secret scanners)</li>
+          <li>Put <b>everything</b> in Git: app code, tests, infra, configs, docs</li>
+        </ul></div>
+    </div>
+
+    <div class="block reveal">
+      <h3 class="block-title">⚖️ Design decisions</h3>
+      <p class="decision-q">How should the team branch?</p>
+      <div class="decision">
+        <div class="simple"><h4>🌱 Trunk-based</h4><p>Everyone merges small changes into <code>main</code> at least daily. Unfinished features hide behind <b>feature flags</b>.</p><p class="when">Best for: fast teams doing CI/CD (most teams today)</p></div>
+        <div class="or">or</div>
+        <div class="complex"><h4>🌳 GitFlow</h4><p>Long-lived <code>develop</code>, <code>release/*</code>, <code>hotfix/*</code> branches with formal release cycles.</p><p class="when">Best for: boxed software / strict versioned releases</p></div>
+      </div>
+      <p class="decision-q">One big repo or many?</p>
+      <div class="decision">
+        <div class="simple"><h4>📦 Polyrepo</h4><p>One repo per service. Simple ownership & permissions, independent pipelines.</p><p class="when">Best for: small/independent teams</p></div>
+        <div class="or">or</div>
+        <div class="complex"><h4>🏢 Monorepo</h4><p>All code in one repo. Easy shared changes & consistent tooling, but needs smart build tools.</p><p class="when">Best for: many teams sharing lots of code</p></div>
+      </div>
+    </div>
+
+    <div class="prod-card reveal block">
+      <h4>In production</h4>
+      <p>At most companies <code>main</code> is <b>locked</b>: nobody (not even the CTO!) can push to it directly. Every change needs a Pull Request, at least one teammate's approval, and all automated checks green ✅. The Git history becomes the audit log: <i>who</i> changed <i>what</i>, <i>when</i> and <i>why</i>.</p>
+    </div>
+
+    <details class="deeper reveal"><summary>Go deeper: merge vs rebase, tags & versions</summary>
+      <p><b>Merge</b> keeps history exactly as it happened (with a merge commit). <b>Rebase</b> replays your commits on top of <code>main</code> for a straight, tidy line. Rule of thumb: rebase your own private branch, never rewrite shared history.</p>
+      <p><b>Tags</b> mark releases: <code>v2.4.1</code> using <b>Semantic Versioning</b> → MAJOR (breaking) . MINOR (new feature) . PATCH (bug fix).</p>
+      <p><b>CODEOWNERS</b> files auto-request reviews from the right team, and <b>signed commits</b> prove who really wrote a change.</p>
+    </details>
+
+    <div class="done-row"><button class="btn mark-done" data-ch="ch4">⭐ Mark chapter as done</button></div>
+  </div>
+</section>
+
+<!-- ================= CH 5 ================= -->
+<section class="chapter" id="ch5" data-num="5" data-short="Continuous Integration" data-color="var(--green)" data-level="Beginner">
+  <div class="wrap">
+    <div class="ch-head reveal">
+      <div class="ch-num" style="background:var(--green)">5</div>
+      <div><div class="kicker">Chapter five</div><h2>Continuous Integration: the Robot Factory 🏭 <span class="lvl-badge lvl-1">Beginner</span></h2><p class="tag">Every change is automatically built and tested — within minutes.</p></div>
+    </div>
+
+    <div class="grid g2 block">
+      <div class="sticky reveal"><h4>🧒 Like I'm 5</h4><p>Every time you add a LEGO brick, a little robot 🤖 checks the tower is still standing. If it wobbles, the robot <b>beeps right away</b> — so you fix <b>one</b> brick, not the whole tower.</p></div>
+      <div class="card reveal"><h4>🤔 Why “integration”?</h4><p>When 10 people change the same app, their changes must fit together (<b>integrate</b>). Doing it <b>continuously</b> (many times a day) means conflicts are tiny. Waiting months means a giant “merge hell” 😱.</p></div>
+    </div>
+
+    <div class="stage reveal" data-scene="ci">
+      <div class="stage-view"><span class="stage-tag">3D · CI factory</span><span class="stage-hint">↔ drag to spin</span><div class="loading">✏️ sketching in 3D…</div><div class="stage-caption"></div></div>
+      <div class="stage-ui"></div>
+    </div>
+
+    <div class="block reveal">
+      <h3 class="block-title">⚙️ How a CI pipeline works</h3>
+      <div class="steps">
+        <div class="step"><span class="emo">📤</span><h4>Push</h4><p>You push a commit or open a PR.</p></div>
+        <div class="step"><span class="emo">🛎️</span><h4>Trigger</h4><p>The CI server notices and grabs a clean machine.</p></div>
+        <div class="step"><span class="emo">🔨</span><h4>Build</h4><p>Install dependencies, compile, package.</p></div>
+        <div class="step"><span class="emo">🧪</span><h4>Test</h4><p>Linting + unit + integration tests.</p></div>
+        <div class="step"><span class="emo">🔍</span><h4>Scan</h4><p>Security & code-quality checks.</p></div>
+        <div class="step"><span class="emo">🚦</span><h4>Report</h4><p>✅ green = mergeable · ❌ red = fix first.</p></div>
+      </div>
+    </div>
+
+    <div class="grid g2 block">
+      <figure class="sketch-card reveal" style="margin:0">
+        <svg class="sketch" viewBox="0 0 760 380" role="img" aria-label="Testing pyramid: many unit tests, some integration tests, few end-to-end tests">
+          <g class="rough">
+            <polygon points="260,20 182,130 338,130" class="f-red"/>
+            <polygon points="182,130 101,245 419,245 338,130" class="f-orange"/>
+            <polygon points="101,245 20,360 500,360 419,245" class="f-green"/>
+            <polygon points="260,20 20,360 500,360" class="sk-ink"/>
+            <path d="M182 130 H338 M101 245 H419" class="sk-ink"/>
+            <path d="M345 85 H520" class="sk-dash"/><path d="M425 190 H520" class="sk-dash"/><path d="M505 305 H520" class="sk-dash"/>
+          </g>
+          <text x="260" y="105" class="sk-t l dark" text-anchor="middle">🖱️</text>
+          <text x="260" y="205" class="sk-t l dark" text-anchor="middle">🔗</text>
+          <text x="260" y="320" class="sk-t l dark" text-anchor="middle">🧩🧩🧩</text>
+          <text x="530" y="80" class="sk-t">End-to-end</text><text x="530" y="104" class="sk-t s">few · slow · like a real user</text>
+          <text x="530" y="185" class="sk-t">Integration</text><text x="530" y="209" class="sk-t s">some · parts talking together</text>
+          <text x="530" y="300" class="sk-t">Unit tests</text><text x="530" y="324" class="sk-t s">LOTS · super fast · tiny pieces</text>
+        </svg>
+        <figcaption>The testing pyramid 🔺 — many fast tests at the bottom</figcaption>
+      </figure>
+      <div class="code reveal"><div class="bar"><i></i><i></i><i></i><span>.github/workflows/ci.yml</span></div>
+<pre><span class="k">name</span>: CI
+<span class="k">on</span>: [push, pull_request]   <span class="c"># run on every change</span>
+<span class="k">jobs</span>:
+  <span class="n">build-and-test</span>:
+    <span class="k">runs-on</span>: ubuntu-latest  <span class="c"># fresh robot machine</span>
+    <span class="k">steps</span>:
+      - <span class="k">uses</span>: actions/checkout@v4
+      - <span class="k">uses</span>: actions/setup-node@v4
+        <span class="k">with</span>: { <span class="v">node-version</span>: 20, <span class="v">cache</span>: npm }
+      - <span class="k">run</span>: npm ci          <span class="c"># install</span>
+      - <span class="k">run</span>: npm run lint    <span class="c"># style check</span>
+      - <span class="k">run</span>: npm test        <span class="c"># 🧪 tests</span>
+      - <span class="k">run</span>: npm run build   <span class="c"># 🔨 package</span></pre></div>
+    </div>
+
+    <div class="grid g2 block">
+      <div class="game reveal order-game" data-items="📥 Checkout code|📦 Install deps|🧹 Lint|🧪 Unit tests|🔨 Build image|🔍 Security scan|🚚 Push to registry">
+        <h4>🎮 Mini-game: assemble the pipeline</h4>
+        <p class="mt0">Tap the steps in the order a CI robot runs them.</p>
+        <div class="slots"></div><div class="chips"></div><div class="game-msg"></div>
+        <button class="btn ghost game-reset" type="button">🔁 Shuffle again</button>
+      </div>
+      <div class="card alt reveal"><h4>✅ Best practices</h4>
+        <ul class="checklist">
+          <li>Keep the pipeline <b>fast</b> (aim for &lt; 10 minutes)</li>
+          <li>A red build is <b>everyone's</b> top priority — fix it first</li>
+          <li><b>Fail fast</b>: run quick checks (lint, unit) before slow ones</li>
+          <li><b>Build once</b>, then reuse that exact artifact everywhere</li>
+          <li>Cache dependencies; run tests in parallel</li>
+          <li>Kill <b>flaky tests</b> — they teach people to ignore red</li>
+        </ul></div>
+    </div>
+
+    <div class="block reveal">
+      <h3 class="block-title">⚖️ Design decision</h3>
+      <p class="decision-q">Where should the CI robots live?</p>
+      <div class="decision">
+        <div class="simple"><h4>☁️ Hosted CI</h4><p>GitHub Actions, GitLab CI, CircleCI… zero servers to manage, pay per minute.</p><p class="when">Best for: almost everyone to start</p></div>
+        <div class="or">or</div>
+        <div class="complex"><h4>🏠 Self-hosted</h4><p>Jenkins or self-hosted runners inside your network. Full control, special hardware, private data — but you maintain it.</p><p class="when">Best for: strict compliance, huge scale, GPUs</p></div>
+      </div>
+    </div>
+
+    <div class="prod-card reveal block">
+      <h4>In production</h4>
+      <div class="story">
+        <div class="beat"><span class="t">10:02</span><span>Priya opens a PR: “Add discount codes”.</span></div>
+        <div class="beat"><span class="t">10:03</span><span>CI starts: 1,800 unit tests run in parallel on 6 machines.</span></div>
+        <div class="beat"><span class="t">10:07</span><span>❌ One test fails: 100% discounts made the price negative! Priya fixes it in 2 minutes.</span></div>
+        <div class="beat"><span class="t">10:12</span><span>✅ All green + teammate approval → merged. The bug never reached a single customer.</span></div>
+      </div>
+    </div>
+
+    <details class="deeper reveal"><summary>Go deeper: merge queues, coverage & quality gates</summary>
+      <p><b>Merge queues</b> test PRs <i>together</i> before merging, so two green PRs can't combine into a red <code>main</code>.</p>
+      <p><b>Quality gates</b> block merges when coverage drops, complexity rises or new vulnerabilities appear (tools like SonarQube).</p>
+      <p><b>Test coverage</b> is a hint, not a goal: 80% meaningful tests beat 100% tests that check nothing.</p>
+    </details>
+
+    <div class="done-row"><button class="btn mark-done" data-ch="ch5">⭐ Mark chapter as done</button></div>
+  </div>
+</section>
+
+<!-- ================= CH 6 ================= -->
+<section class="chapter" id="ch6" data-num="6" data-short="Continuous Delivery" data-color="var(--teal)" data-level="Intermediate">
+  <div class="wrap">
+    <div class="ch-head reveal">
+      <div class="ch-num" style="background:var(--teal)">6</div>
+      <div><div class="kicker">Chapter six</div><h2>Continuous Delivery & Deployment 🚂 <span class="lvl-badge lvl-2">Intermediate</span></h2><p class="tag">The tested package rides automatically from “works on CI” to “live for users”.</p></div>
+    </div>
+
+    <div class="grid g2 block">
+      <div class="sticky blue reveal"><h4>🧒 Like I'm 5</h4><p>Your toy train 🚂 (the app) visits 3 stations: the <b>practice room</b> (Dev), the <b>dress rehearsal</b> (Staging) and the <b>big stage</b> (Production). It only moves on when every check light is green 🟢.</p></div>
+      <div class="card reveal"><h4>🆚 Delivery vs Deployment</h4>
+        <p><b class="c-teal">Continuous Delivery</b>: every change is <i>ready</i> to go live; a human presses the button ✋.</p>
+        <p><b class="c-purple">Continuous Deployment</b>: if all checks pass, it goes live <i>automatically</i> 🤖. No button.</p>
+        <p class="mt0">Both need the same thing: a pipeline you trust.</p></div>
+    </div>
+
+    <div class="stage reveal" data-scene="cd">
+      <div class="stage-view"><span class="stage-tag">3D · The release train</span><span class="stage-hint">↔ drag to spin</span><div class="loading">✏️ sketching in 3D…</div><div class="stage-caption"></div></div>
+      <div class="stage-ui"></div>
+    </div>
+
+    <figure class="sketch-card wide block reveal" style="margin-inline:0">
+      <svg class="sketch" viewBox="0 0 800 250" role="img" aria-label="Continuous delivery has a human approval step; continuous deployment is fully automatic">
+        <g class="rough">
+          <g>
+            <rect x="170" y="25" width="100" height="56" rx="12" class="f-yellow"/><rect x="300" y="25" width="100" height="56" rx="12" class="f-green"/><rect x="430" y="25" width="100" height="56" rx="12" class="f-sky"/>
+            <circle cx="595" cy="53" r="30" class="f-pink"/><rect x="660" y="25" width="120" height="56" rx="12" class="f-orange"/>
+            <rect x="170" y="25" width="100" height="56" rx="12" class="sk-thin"/><rect x="300" y="25" width="100" height="56" rx="12" class="sk-thin"/><rect x="430" y="25" width="100" height="56" rx="12" class="sk-thin"/><circle cx="595" cy="53" r="30" class="sk-thin"/><rect x="660" y="25" width="120" height="56" rx="12" class="sk-thin"/>
+            <path d="M272 53 H296 M402 53 H426 M532 53 H561 M627 53 H656" class="sk-thin" marker-end="url(#arr)"/>
+          </g>
+          <g transform="translate(0,140)">
+            <rect x="170" y="25" width="100" height="56" rx="12" class="f-yellow"/><rect x="300" y="25" width="100" height="56" rx="12" class="f-green"/><rect x="430" y="25" width="100" height="56" rx="12" class="f-sky"/>
+            <circle cx="595" cy="53" r="30" class="f-purple"/><rect x="660" y="25" width="120" height="56" rx="12" class="f-orange"/>
+            <rect x="170" y="25" width="100" height="56" rx="12" class="sk-thin"/><rect x="300" y="25" width="100" height="56" rx="12" class="sk-thin"/><rect x="430" y="25" width="100" height="56" rx="12" class="sk-thin"/><circle cx="595" cy="53" r="30" class="sk-thin"/><rect x="660" y="25" width="120" height="56" rx="12" class="sk-thin"/>
+            <path d="M272 53 H296 M402 53 H426 M532 53 H561 M627 53 H656" class="sk-thin" marker-end="url(#arr)"/>
+          </g>
+        </g>
+        <text x="10" y="48" class="sk-t">Continuous</text><text x="10" y="72" class="sk-t">Delivery</text>
+        <text x="10" y="188" class="sk-t">Continuous</text><text x="10" y="212" class="sk-t">Deployment</text>
+        <g class="sk-t dark" text-anchor="middle">
+          <text x="220" y="60">🔨 Build</text><text x="350" y="60">🧪 Test</text><text x="480" y="60">🎭 Staging</text><text x="595" y="62" class="sk-t l">✋</text><text x="720" y="60">🌍 Prod</text>
+          <text x="220" y="200">🔨 Build</text><text x="350" y="200">🧪 Test</text><text x="480" y="200">🎭 Staging</text><text x="595" y="202" class="sk-t l">🤖</text><text x="720" y="200">🌍 Prod</text>
+        </g>
+        <text x="595" y="110" class="sk-t s" text-anchor="middle">human approves</text>
+        <text x="595" y="250" class="sk-t s" text-anchor="middle">automatic</text>
+      </svg>
+      <figcaption>Same pipeline — the only difference is who presses the last button</figcaption>
+    </figure>
+
+    <div class="block reveal">
+      <h3 class="block-title">🏟️ The environments</h3>
+      <div class="grid g3">
+        <div class="tool-box" style="background:var(--note-green)"><h4>🧪 Dev</h4><p>Developers' playground. Changes land here first. Breaking it is okay.</p></div>
+        <div class="tool-box" style="background:var(--note-yellow)"><h4>🎭 Staging</h4><p>A twin of production (same setup, fake data). Final tests & demos happen here.</p></div>
+        <div class="tool-box" style="background:var(--note-pink)"><h4>🌍 Production</h4><p>Real users, real money, real data. Changes arrive here tested, small and reversible.</p></div>
+      </div>
+    </div>
+
+    <div class="grid g2 block">
+      <figure class="sketch-card reveal" style="margin:0">
+        <svg class="sketch" viewBox="0 0 560 330" role="img" aria-label="GitOps: Git holds desired state, an agent in the cluster pulls and syncs it">
+          <g class="rough">
+            <rect x="20" y="40" width="160" height="110" rx="16" class="f-yellow"/><rect x="20" y="40" width="160" height="110" rx="16" class="sk-ink"/>
+            <rect x="380" y="40" width="160" height="110" rx="16" class="f-sky"/><rect x="380" y="40" width="160" height="110" rx="16" class="sk-ink"/>
+            <circle cx="280" cy="250" r="58" class="f-purple" fill-opacity=".8"/><circle cx="280" cy="250" r="58" class="sk-ink"/>
+            <path d="M185 95 H375" class="sk-dash anim-dash" marker-end="url(#arr)"/>
+            <path d="M330 215 C 380 190, 440 175, 455 155" class="sk-ink" marker-end="url(#arr)"/>
+            <path d="M120 155 C 130 200, 180 240, 220 248" class="sk-ink" marker-end="url(#arr)"/>
+          </g>
+          <text x="100" y="85" class="sk-t dark" text-anchor="middle">📜 Git repo</text><text x="100" y="112" class="sk-t s dark" text-anchor="middle">“I want v2,</text><text x="100" y="132" class="sk-t s dark" text-anchor="middle">3 copies”</text>
+          <text x="460" y="88" class="sk-t dark" text-anchor="middle">☸️ Cluster</text><text x="460" y="115" class="sk-t s dark" text-anchor="middle">what is actually</text><text x="460" y="135" class="sk-t s dark" text-anchor="middle">running</text>
+          <text x="280" y="248" class="sk-t white" text-anchor="middle">🔄 Argo CD</text><text x="280" y="272" class="sk-t s white" text-anchor="middle">compare & sync</text>
+          <text x="280" y="82" class="sk-t s" text-anchor="middle">desired state</text>
+          <text x="105" y="230" class="sk-t s" text-anchor="middle">watches</text><text x="440" y="215" class="sk-t s" text-anchor="middle">fixes</text>
+        </svg>
+        <figcaption>GitOps: Git is the single source of truth</figcaption>
+      </figure>
+      <div class="card alt reveal"><h4>✅ Best practices</h4>
+        <ul class="checklist">
+          <li><b>Build once, promote everywhere</b>: the exact same artifact goes Dev → Staging → Prod</li>
+          <li>Keep config (URLs, sizes) <b>separate</b> from code</li>
+          <li>Staging should look like production (<b>environment parity</b>)</li>
+          <li>Database changes must be <b>backward-compatible</b></li>
+          <li>Every deploy can be <b>rolled back</b> with one click/commit</li>
+          <li>Deploy <b>small</b> and <b>often</b> — big releases hide big bugs</li>
+        </ul></div>
+    </div>
+
+    <div class="block reveal">
+      <h3 class="block-title">⚖️ Design decision</h3>
+      <p class="decision-q">How does new code reach the servers?</p>
+      <div class="decision">
+        <div class="simple"><h4>📤 Push-based</h4><p>The CI/CD pipeline logs into the servers/cluster and deploys (“kubectl apply”, scripts).</p><p class="when">Best for: simple setups, VMs, getting started</p></div>
+        <div class="or">or</div>
+        <div class="complex"><h4>📥 Pull-based (GitOps)</h4><p>An agent inside the cluster (Argo CD / Flux) pulls the desired state from Git and keeps fixing drift.</p><p class="when">Best for: Kubernetes, many clusters, audit needs</p></div>
+      </div>
+    </div>
+
+    <div class="prod-card reveal block">
+      <h4>In production: from merge to millions</h4>
+      <div class="story">
+        <div class="beat"><span class="t">+0 min</span><span>PR merged to <code>main</code>. CI builds image <code>shop:4f2a9c1</code> once.</span></div>
+        <div class="beat"><span class="t">+8 min</span><span>Auto-deployed to Dev → smoke tests pass.</span></div>
+        <div class="beat"><span class="t">+15 min</span><span>Promoted to Staging → end-to-end tests + performance check pass.</span></div>
+        <div class="beat"><span class="t">+20 min</span><span>Production rollout begins (a canary — see Chapter 14) and is watched by dashboards.</span></div>
+        <div class="beat"><span class="t">+45 min</span><span>100% of users on the new version. Nobody stayed late. 🎉</span></div>
+      </div>
+    </div>
+
+    <div class="done-row"><button class="btn mark-done" data-ch="ch6">⭐ Mark chapter as done</button></div>
+  </div>
+</section>
+
+<!-- ================= CH 7 ================= -->
+<section class="chapter" id="ch7" data-num="7" data-short="Containers (Docker)" data-color="var(--blue)" data-level="Intermediate">
+  <div class="wrap">
+    <div class="ch-head reveal">
+      <div class="ch-num" style="background:var(--blue);color:#fff">7</div>
+      <div><div class="kicker">Chapter seven</div><h2>Containers: Lunchboxes for Apps 🍱 <span class="lvl-badge lvl-2">Intermediate</span></h2><p class="tag">Pack the app with everything it needs, so it runs the same everywhere.</p></div>
+    </div>
+
+    <div class="grid g2 block">
+      <div class="sticky pink reveal"><h4>🧒 Like I'm 5</h4><p>A <b>lunchbox</b> 🍱 holds your sandwich <b>and</b> the plate <b>and</b> the fork. Open it at school, at the park or on the bus — lunch is exactly the same. A container does that for apps: code + tools + settings, all packed together.</p></div>
+      <div class="card reveal"><h4>🚢 Why “container”?</h4><p>Before shipping containers, every ship was loaded differently — slow and messy. A <b>standard box</b> fits every ship, train and truck. Software containers are that standard box for apps: they fit every laptop, server and cloud.</p></div>
+    </div>
+
+    <div class="stage reveal" data-scene="docker">
+      <div class="stage-view"><span class="stage-tag">3D · Image → containers</span><span class="stage-hint">↔ drag to spin</span><div class="loading">✏️ sketching in 3D…</div><div class="stage-caption"></div></div>
+      <div class="stage-ui"></div>
+    </div>
+
+    <div class="block reveal">
+      <h3 class="block-title">🎂 From recipe to cake</h3>
+      <div class="steps">
+        <div class="step"><span class="emo">📜</span><h4>Dockerfile</h4><p>The <b>recipe</b>: “start with Node, copy my code, run npm start”.</p></div>
+        <div class="step"><span class="emo">🧊</span><h4>Image</h4><p>The <b>frozen cake mix</b>: a read-only package built from the recipe.</p></div>
+        <div class="step"><span class="emo">🍰</span><h4>Container</h4><p>A <b>running copy</b> of the image. Make 1 or 1,000 from the same image.</p></div>
+        <div class="step"><span class="emo">🏪</span><h4>Registry</h4><p>The <b>bakery shelf</b> where images are stored & shared (Docker Hub, ECR, GHCR).</p></div>
+      </div>
+    </div>
+
+    <div class="grid g2 block">
+      <figure class="sketch-card wide reveal" style="margin:0">
+        <svg class="sketch" viewBox="0 0 640 400" role="img" aria-label="Virtual machines each carry a full guest operating system; containers share the host kernel">
+          <g class="rough">
+            <rect x="20" y="330" width="280" height="40" rx="8" class="f-ink" fill-opacity=".15"/><rect x="20" y="330" width="280" height="40" rx="8" class="sk-thin"/>
+            <rect x="20" y="285" width="280" height="40" rx="8" class="f-sky"/><rect x="20" y="285" width="280" height="40" rx="8" class="sk-thin"/>
+            <rect x="20" y="240" width="280" height="40" rx="8" class="f-purple" fill-opacity=".55"/><rect x="20" y="240" width="280" height="40" rx="8" class="sk-thin"/>
+            <g><rect x="20" y="70" width="88" height="165" rx="8" class="f-orange"/><rect x="116" y="70" width="88" height="165" rx="8" class="f-orange"/><rect x="212" y="70" width="88" height="165" rx="8" class="f-orange"/>
+            <rect x="20" y="70" width="88" height="165" rx="8" class="sk-thin"/><rect x="116" y="70" width="88" height="165" rx="8" class="sk-thin"/><rect x="212" y="70" width="88" height="165" rx="8" class="sk-thin"/>
+            <path d="M20 180 H108 M116 180 H204 M212 180 H300 M20 130 H108 M116 130 H204 M212 130 H300" class="sk-thin"/></g>
+
+            <rect x="340" y="330" width="280" height="40" rx="8" class="f-ink" fill-opacity=".15"/><rect x="340" y="330" width="280" height="40" rx="8" class="sk-thin"/>
+            <rect x="340" y="285" width="280" height="40" rx="8" class="f-sky"/><rect x="340" y="285" width="280" height="40" rx="8" class="sk-thin"/>
+            <rect x="340" y="240" width="280" height="40" rx="8" class="f-teal"/><rect x="340" y="240" width="280" height="40" rx="8" class="sk-thin"/>
+            <g><rect x="340" y="150" width="88" height="85" rx="8" class="f-green"/><rect x="436" y="150" width="88" height="85" rx="8" class="f-green"/><rect x="532" y="150" width="88" height="85" rx="8" class="f-green"/>
+            <rect x="340" y="150" width="88" height="85" rx="8" class="sk-thin"/><rect x="436" y="150" width="88" height="85" rx="8" class="sk-thin"/><rect x="532" y="150" width="88" height="85" rx="8" class="sk-thin"/>
+            <path d="M340 195 H428 M436 195 H524 M532 195 H620" class="sk-thin"/></g>
+          </g>
+          <g class="sk-t s dark" text-anchor="middle">
+            <text x="160" y="356">🔩 Hardware</text><text x="160" y="311">Host OS</text><text x="160" y="266" class="sk-t s white">Hypervisor</text>
+            <text x="64" y="105">App</text><text x="160" y="105">App</text><text x="256" y="105">App</text>
+            <text x="64" y="160">Libs</text><text x="160" y="160">Libs</text><text x="256" y="160">Libs</text>
+            <text x="64" y="212">Guest OS</text><text x="160" y="212">Guest OS</text><text x="256" y="212">Guest OS</text>
+            <text x="480" y="356">🔩 Hardware</text><text x="480" y="311">Host OS (shared)</text><text x="480" y="266">Container engine</text>
+            <text x="384" y="180">App</text><text x="480" y="180">App</text><text x="576" y="180">App</text>
+            <text x="384" y="222">Libs</text><text x="480" y="222">Libs</text><text x="576" y="222">Libs</text>
+          </g>
+          <text x="160" y="35" class="sk-t" text-anchor="middle">🐘 Virtual machines</text><text x="160" y="58" class="sk-t s" text-anchor="middle">heavy · GBs · minutes to start</text>
+          <text x="480" y="105" class="sk-t" text-anchor="middle">🐿️ Containers</text><text x="480" y="128" class="sk-t s" text-anchor="middle">light · MBs · seconds to start</text>
+        </svg>
+        <figcaption>VMs carry a whole OS each. Containers share one.</figcaption>
+      </figure>
+      <div class="code reveal"><div class="bar"><i></i><i></i><i></i><span>Dockerfile (multi-stage)</span></div>
+<pre><span class="c"># 🧑‍🍳 Stage 1: build with full tools</span>
+<span class="k">FROM</span> node:20 <span class="k">AS</span> build
+<span class="k">WORKDIR</span> /app
+<span class="k">COPY</span> package*.json ./
+<span class="k">RUN</span> npm ci
+<span class="k">COPY</span> . .
+<span class="k">RUN</span> npm run build
+
+<span class="c"># 🍱 Stage 2: tiny image to ship</span>
+<span class="k">FROM</span> node:20-slim
+<span class="k">WORKDIR</span> /app
+<span class="k">COPY</span> --from=build /app/dist ./dist
+<span class="k">COPY</span> --from=build /app/node_modules ./node_modules
+<span class="k">USER</span> node            <span class="c"># 🔒 not root!</span>
+<span class="k">EXPOSE</span> 3000
+<span class="k">CMD</span> [<span class="s">"node"</span>, <span class="s">"dist/server.js"</span>]</pre></div>
+    </div>
+
+    <div class="grid g2 block">
+      <div class="card reveal"><h4>✅ Best practices</h4>
+        <ul class="checklist">
+          <li>Use <b>small base images</b> (slim, alpine, distroless)</li>
+          <li><b>Multi-stage builds</b>: build tools stay out of the final image</li>
+          <li>Run as a <b>non-root</b> user</li>
+          <li>Pin versions; never deploy <code>:latest</code></li>
+          <li>One main process per container</li>
+          <li>No secrets baked in; add a <code>.dockerignore</code></li>
+          <li>Scan images for known vulnerabilities</li>
+        </ul></div>
+      <div class="table-scroll reveal">
+        <table class="vs">
+          <tr><th></th><th>🐘 VM</th><th>🍱 Container</th><th>⚡ Serverless</th></tr>
+          <tr><td><b>Start time</b></td><td>minutes</td><td>seconds</td><td>milliseconds*</td></tr>
+          <tr><td><b>You manage</b></td><td>OS + app</td><td>image + app</td><td>just code</td></tr>
+          <tr><td><b>Pay for</b></td><td>always on</td><td>always on (shared)</td><td>per request</td></tr>
+          <tr><td><b>Great for</b></td><td>legacy, special OS</td><td>most web services</td><td>spiky, event jobs</td></tr>
+          <tr><td><b>Watch out</b></td><td>slow, drift</td><td>needs orchestration</td><td>cold starts, limits</td></tr>
+        </table>
+        <p class="muted" style="font-size:.9em">*after a “cold start” warm-up</p>
+      </div>
+    </div>
+
+    <details class="deeper reveal"><summary>Go deeper: how containers really work</summary>
+      <p>Containers aren't tiny VMs. They're normal Linux processes wearing blindfolds: <b>namespaces</b> hide other processes/network/files, and <b>cgroups</b> limit CPU & memory. Images are stacks of <b>layers</b>; unchanged layers are cached, so put rarely-changing steps (installing dependencies) <i>before</i> copying your code. The <b>OCI</b> standard means images work with Docker, containerd, Podman and Kubernetes alike.</p>
+    </details>
+
+    <div class="done-row"><button class="btn mark-done" data-ch="ch7">⭐ Mark chapter as done</button></div>
+  </div>
+</section>
+
+<!-- ================= CH 8 ================= -->
+<section class="chapter" id="ch8" data-num="8" data-short="Kubernetes" data-color="var(--purple)" data-level="Intermediate">
+  <div class="wrap">
+    <div class="ch-head reveal">
+      <div class="ch-num" style="background:var(--purple);color:#fff">8</div>
+      <div><div class="kicker">Chapter eight</div><h2>Kubernetes: the Container Conductor ☸️ <span class="lvl-badge lvl-2">Intermediate</span></h2><p class="tag">You say what you want. Kubernetes makes it happen — and keeps it that way.</p></div>
+    </div>
+
+    <div class="grid g2 block">
+      <div class="sticky reveal"><h4>🧒 Like I'm 5</h4><p>Kubernetes is the <b>conductor of an orchestra</b> 🎻. You hand it the music sheet: “I want <b>6 violins</b> playing.” If a violinist gets sick 🤒, the conductor instantly calls a replacement. If the concert gets popular, it adds more players.</p></div>
+      <div class="card reveal"><h4>🎯 The big idea: desired state</h4><p>You don't say <i>“start a container on server 3”</i>. You say <b>“I want 6 copies of my web app”</b>. Kubernetes runs a loop forever:</p>
+      <p style="font-size:1.15em">👀 <b>Observe</b> what's running → 🤔 <b>Compare</b> with what you want → 🔧 <b>Act</b> to fix the difference.</p></div>
+    </div>
+
+    <div class="stage reveal" data-scene="k8s">
+      <div class="stage-view"><span class="stage-tag">3D · Self-healing cluster</span><span class="stage-hint">↔ drag to spin</span><div class="loading">✏️ sketching in 3D…</div><div class="stage-caption"></div></div>
+      <div class="stage-ui"></div>
+    </div>
+
+    <figure class="sketch-card wide block reveal" style="margin-inline:0">
+      <svg class="sketch" viewBox="0 0 800 420" role="img" aria-label="Kubernetes architecture: control plane with API server, scheduler, controllers and etcd; worker nodes running pods; users enter via Ingress and Service">
+        <g class="rough">
+          <rect x="190" y="20" width="420" height="130" rx="18" class="f-purple" fill-opacity=".35"/><rect x="190" y="20" width="420" height="130" rx="18" class="sk-ink"/>
+          <rect x="210" y="62" width="90" height="70" rx="10" class="f-card"/><rect x="310" y="62" width="90" height="70" rx="10" class="f-card"/><rect x="410" y="62" width="90" height="70" rx="10" class="f-card"/><rect x="510" y="62" width="80" height="70" rx="10" class="f-card"/>
+          <rect x="210" y="62" width="90" height="70" rx="10" class="sk-thin"/><rect x="310" y="62" width="90" height="70" rx="10" class="sk-thin"/><rect x="410" y="62" width="90" height="70" rx="10" class="sk-thin"/><rect x="510" y="62" width="80" height="70" rx="10" class="sk-thin"/>
+          <g id="k8node">
+            <rect x="140" y="230" width="170" height="130" rx="16" class="f-teal" fill-opacity=".45"/><rect x="140" y="230" width="170" height="130" rx="16" class="sk-ink"/>
+            <circle cx="180" cy="315" r="20" class="f-blue"/><circle cx="225" cy="315" r="20" class="f-blue"/><circle cx="270" cy="315" r="20" class="f-pink"/>
+            <circle cx="180" cy="315" r="20" class="sk-thin"/><circle cx="225" cy="315" r="20" class="sk-thin"/><circle cx="270" cy="315" r="20" class="sk-thin"/>
+          </g>
+          <use href="#k8node" x="175"/><use href="#k8node" x="350"/>
+          <path d="M310 152 L240 226 M400 152 L400 226 M490 152 L560 226" class="sk-dash"/>
+          <path d="M60 60 H185" class="sk-ink" marker-end="url(#arr)"/>
+          <path d="M60 395 C 120 395, 160 380, 200 365" class="sk-ink" marker-end="url(#arr)"/>
+        </g>
+        <g class="sk-t s" text-anchor="middle">
+          <text x="400" y="47" class="sk-t">🧠 Control plane (the brain)</text>
+          <text x="255" y="92">🚪 API</text><text x="255" y="114">server</text>
+          <text x="355" y="92">📋</text><text x="355" y="114">scheduler</text>
+          <text x="455" y="92">🔁</text><text x="455" y="114">controllers</text>
+          <text x="550" y="92">🗄️</text><text x="550" y="114">etcd</text>
+          <text x="225" y="262">🖥️ Node 1</text><text x="400" y="262">🖥️ Node 2</text><text x="575" y="262">🖥️ Node 3</text>
+          <text x="225" y="285">kubelet</text><text x="400" y="285">kubelet</text><text x="575" y="285">kubelet</text>
+          <text x="40" y="45">👩‍💻 kubectl</text>
+          <text x="40" y="385">😀 users</text>
+          <text x="400" y="395">● pods (your containers) live on nodes</text>
+        </g>
+      </svg>
+      <figcaption>Inside a Kubernetes cluster</figcaption>
+    </figure>
+
+    <div class="block reveal">
+      <h3 class="block-title">🧩 The Kubernetes LEGO pieces</h3>
+      <div class="gloss">
+        <div><b>🫛 Pod</b> — smallest unit: one (or a few) containers that live together.</div>
+        <div><b>📋 Deployment</b> — “keep N copies of this pod running, update them gently”.</div>
+        <div><b>📞 Service</b> — a stable name & address that load-balances across pods.</div>
+        <div><b>🚪 Ingress / Gateway</b> — the front door from the internet (URLs, HTTPS).</div>
+        <div><b>⚙️ ConfigMap / 🔑 Secret</b> — settings & passwords given to pods.</div>
+        <div><b>🏘️ Namespace</b> — folders to separate teams or environments.</div>
+        <div><b>📈 HPA</b> — Horizontal Pod Autoscaler: adds pods when busy.</div>
+        <div><b>🖥️ Node</b> — a machine (VM) that runs pods.</div>
+      </div>
+    </div>
+
+    <div class="grid g2 block">
+      <div class="code reveal"><div class="bar"><i></i><i></i><i></i><span>web.yaml — “I want 3 copies”</span></div>
+<pre><span class="k">apiVersion</span>: apps/v1
+<span class="k">kind</span>: <span class="n">Deployment</span>
+<span class="k">metadata</span>: { <span class="v">name</span>: web }
+<span class="k">spec</span>:
+  <span class="k">replicas</span>: <span class="n">3</span>                 <span class="c"># desired state</span>
+  <span class="k">selector</span>: { <span class="v">matchLabels</span>: { <span class="v">app</span>: web } }
+  <span class="k">template</span>:
+    <span class="k">metadata</span>: { <span class="v">labels</span>: { <span class="v">app</span>: web } }
+    <span class="k">spec</span>:
+      <span class="k">containers</span>:
+        - <span class="k">name</span>: web
+          <span class="k">image</span>: <span class="s">ghcr.io/acme/web:1.4.2</span>
+          <span class="k">ports</span>: [{ <span class="v">containerPort</span>: 3000 }]
+          <span class="k">resources</span>:
+            <span class="k">requests</span>: { <span class="v">cpu</span>: 100m, <span class="v">memory</span>: 128Mi }
+            <span class="k">limits</span>:   { <span class="v">memory</span>: 256Mi }
+          <span class="k">readinessProbe</span>:         <span class="c"># ready for users?</span>
+            <span class="k">httpGet</span>: { <span class="v">path</span>: /healthz, <span class="v">port</span>: 3000 }
+---
+<span class="k">apiVersion</span>: v1
+<span class="k">kind</span>: <span class="n">Service</span>
+<span class="k">metadata</span>: { <span class="v">name</span>: web }
+<span class="k">spec</span>:
+  <span class="k">selector</span>: { <span class="v">app</span>: web }
+  <span class="k">ports</span>: [{ <span class="v">port</span>: 80, <span class="v">targetPort</span>: 3000 }]</pre></div>
+      <div class="card alt reveal"><h4>✅ Best practices</h4>
+        <ul class="checklist">
+          <li>Always set CPU/memory <b>requests & limits</b></li>
+          <li>Add <b>readiness</b> & <b>liveness</b> probes (health checks)</li>
+          <li>Run <b>2+ replicas</b> spread across zones</li>
+          <li>Use <b>namespaces + RBAC</b> (least privilege)</li>
+          <li>Package with <b>Helm</b> or <b>Kustomize</b>; deploy via GitOps</li>
+          <li>Autoscale with HPA; protect with PodDisruptionBudgets</li>
+          <li>Pin image tags/digests — no <code>:latest</code></li>
+        </ul></div>
+    </div>
+
+    <div class="block reveal">
+      <h3 class="block-title">⚖️ Design decision</h3>
+      <p class="decision-q">Do you even need Kubernetes?</p>
+      <div class="decision">
+        <div class="simple"><h4>🛵 Simpler platforms</h4><p>Cloud Run, App Runner, ECS, Heroku-style PaaS: push a container, get a URL. Far less to learn and operate.</p><p class="when">Best for: small teams, a handful of services</p></div>
+        <div class="or">or</div>
+        <div class="complex"><h4>☸️ Managed Kubernetes</h4><p>EKS / GKE / AKS: huge ecosystem, portable, powerful — but a real learning curve and ongoing care.</p><p class="when">Best for: many services, many teams, platform team</p></div>
+      </div>
+    </div>
+
+    <details class="deeper reveal"><summary>Go deeper: operators, CRDs & service meshes</summary>
+      <p><b>CRDs</b> (Custom Resource Definitions) let you teach Kubernetes new nouns, like <code>kind: Database</code>. An <b>Operator</b> is a controller that knows how to run that thing (backups, upgrades, failover) using the same observe → compare → act loop.</p>
+      <p>A <b>service mesh</b> (Istio, Linkerd) adds a tiny proxy next to each pod for encryption (mTLS), retries, traffic splitting and detailed metrics — powerful, but adds complexity. Add it when you feel the pain, not before.</p>
+    </details>
+
+    <div class="done-row"><button class="btn mark-done" data-ch="ch8">⭐ Mark chapter as done</button></div>
+  </div>
+</section>
+
+<!-- ================= CH 9 ================= -->
+<section class="chapter" id="ch9" data-num="9" data-short="Infrastructure as Code" data-color="var(--sky)" data-level="Intermediate">
+  <div class="wrap">
+    <div class="ch-head reveal">
+      <div class="ch-num" style="background:var(--sky)">9</div>
+      <div><div class="kicker">Chapter nine</div><h2>Infrastructure as Code: Blueprints for the Cloud 📜 <span class="lvl-badge lvl-2">Intermediate</span></h2><p class="tag">Servers, networks and databases — described in files, built by robots.</p></div>
+    </div>
+
+    <div class="grid g2 block">
+      <div class="sticky green reveal"><h4>🧒 Like I'm 5</h4><p>Instead of building a sandcastle 🏖️ by hand every time, you <b>write the recipe</b>: “4 towers, 1 moat, 1 flag”. Now a robot can build the <b>exact same castle</b> on any beach, any time — and if a wave knocks a tower down, the robot rebuilds it from the recipe.</p></div>
+      <div class="card reveal"><h4>🖱️ ClickOps vs 📜 IaC</h4>
+        <p><b>ClickOps</b>: clicking around a cloud console. Fast once, impossible to repeat exactly, no history.</p>
+        <p class="mt0"><b>IaC</b>: infra in code files → reviewed in PRs, versioned in Git, repeatable for dev/staging/prod, and self-documenting.</p></div>
+    </div>
+
+    <div class="stage reveal" data-scene="iac">
+      <div class="stage-view"><span class="stage-tag">3D · Blueprint → buildings</span><span class="stage-hint">↔ drag to spin</span><div class="loading">✏️ sketching in 3D…</div><div class="stage-caption"></div></div>
+      <div class="stage-ui"></div>
+    </div>
+
+    <div class="block reveal">
+      <h3 class="block-title">🔁 The IaC workflow</h3>
+      <div class="steps">
+        <div class="step"><span class="emo">✍️</span><h4>Write</h4><p>Describe what you want in <code>.tf</code> files.</p></div>
+        <div class="step"><span class="emo">🔮</span><h4>Plan</h4><p>Preview: “3 to add, 1 to change, 0 to destroy”.</p></div>
+        <div class="step"><span class="emo">👀</span><h4>Review</h4><p>Teammates review the plan in a Pull Request.</p></div>
+        <div class="step"><span class="emo">▶️</span><h4>Apply</h4><p>The robot creates/changes the real cloud resources.</p></div>
+        <div class="step"><span class="emo">📒</span><h4>State</h4><p>A state file remembers what exists, to compare next time.</p></div>
+      </div>
+    </div>
+
+    <div class="grid g2 block">
+      <div class="code reveal"><div class="bar"><i></i><i></i><i></i><span>main.tf (Terraform)</span></div>
+<pre><span class="c"># 🌍 which cloud & region</span>
+<span class="k">provider</span> <span class="s">"aws"</span> { <span class="v">region</span> = <span class="s">"eu-west-1"</span> }
+
+<span class="c"># 🖥️ 3 identical app servers</span>
+<span class="k">resource</span> <span class="s">"aws_instance"</span> <span class="s">"app"</span> {
+  <span class="v">count</span>         = <span class="n">3</span>
+  <span class="v">ami</span>           = var.app_image
+  <span class="v">instance_type</span> = <span class="s">"t3.small"</span>
+  <span class="v">tags</span> = { <span class="v">Name</span> = <span class="s">"app-${count.index}"</span>, <span class="v">env</span> = var.env }
+}
+
+<span class="c"># 🗄️ a managed database</span>
+<span class="k">resource</span> <span class="s">"aws_db_instance"</span> <span class="s">"main"</span> {
+  <span class="v">engine</span>            = <span class="s">"postgres"</span>
+  <span class="v">instance_class</span>    = <span class="s">"db.t3.medium"</span>
+  <span class="v">multi_az</span>          = <span class="n">true</span>   <span class="c"># survives a zone outage</span>
+  <span class="v">allocated_storage</span> = <span class="n">50</span>
+}</pre></div>
+      <div>
+        <div class="grid g2" style="gap:14px">
+          <div class="tool-box reveal" style="background:var(--note-pink)"><h4>🐶 Pets</h4><p>Servers with names, hand-fed and nursed back to health when sick. Hard to replace.</p></div>
+          <div class="tool-box reveal" style="background:var(--note-blue)"><h4>🐄 Cattle</h4><p>Numbered, identical servers. Sick one? Replace it from the blueprint. <b>Prefer this!</b></p></div>
+        </div>
+        <div class="card alt reveal" style="margin-top:18px"><h4>✅ Best practices</h4>
+          <ul class="checklist">
+            <li>Store <b>state remotely</b> with locking (no two applies at once)</li>
+            <li>Reusable <b>modules</b> (“a standard web app = these parts”)</li>
+            <li>Review <code>plan</code> output in every PR</li>
+            <li>Separate state per environment; same code</li>
+            <li>No secrets in code — use a secrets manager</li>
+            <li><b>Policy as code</b> (e.g. “no public databases”) checked in CI</li>
+          </ul></div>
+      </div>
+    </div>
+
+    <div class="block reveal">
+      <h3 class="block-title">⚖️ Design decisions</h3>
+      <p class="decision-q">How do you describe infrastructure?</p>
+      <div class="decision">
+        <div class="simple"><h4>📋 Declarative</h4><p>Describe the <b>end result</b> (“3 servers exist”). The tool works out the steps. Terraform/OpenTofu, CloudFormation, Kubernetes YAML.</p><p class="when">Best for: provisioning cloud resources</p></div>
+        <div class="or">or</div>
+        <div class="complex"><h4>🪜 Imperative / general code</h4><p>Write the <b>steps</b> or use real programming languages (Pulumi, CDK; Ansible playbooks for configuring machines).</p><p class="when">Best for: complex logic, server configuration</p></div>
+      </div>
+      <p class="decision-q">Fix servers, or replace them?</p>
+      <div class="decision">
+        <div class="simple"><h4>🔧 Mutable</h4><p>Log in and patch/upgrade servers in place (config-management tools keep them in line).</p><p class="when">OK for: long-lived legacy systems</p></div>
+        <div class="or">or</div>
+        <div class="complex"><h4>🧊 Immutable</h4><p>Never change a running server — build a new image and replace it. No drift, easy rollback.</p><p class="when">Best for: modern cloud & containers</p></div>
+      </div>
+    </div>
+
+    <div class="done-row"><button class="btn mark-done" data-ch="ch9">⭐ Mark chapter as done</button></div>
+  </div>
+</section>
+
+<!-- ================= CH 10 ================= -->
+<section class="chapter" id="ch10" data-num="10" data-short="Cloud & microservices" data-color="var(--red)" data-level="Intermediate">
+  <div class="wrap">
+    <div class="ch-head reveal">
+      <div class="ch-num" style="background:var(--red);color:#fff">10</div>
+      <div><div class="kicker">Chapter ten</div><h2>Cloud & Microservices: Big Robot vs Robot Team 🤖 <span class="lvl-badge lvl-3">Intermediate+</span></h2><p class="tag">Where your app lives, and how you slice it.</p></div>
+    </div>
+
+    <div class="grid g2 block">
+      <div class="sticky pink reveal"><h4>🧒 Like I'm 5</h4><p>A <b>monolith</b> is one giant robot 🤖 that does everything. If its arm breaks, the <b>whole robot stops</b>. <b>Microservices</b> are a team of small robots 🤖🤖🤖, each with one job. If one trips, the others keep working — and you can add more of just the busy ones.</p></div>
+      <div class="card reveal"><h4>☁️ What is “the cloud”?</h4><p>Someone else's giant, well-run computers that you <b>rent by the minute</b>. Need 100 servers for an hour? Click (or code!) — done. Don't need them? Give them back and stop paying. AWS, Azure and Google Cloud are the big three.</p></div>
+    </div>
+
+    <div class="block reveal">
+      <h3 class="block-title">🍕 Pizza-as-a-Service (who does what?)</h3>
+      <div class="table-scroll">
+        <table class="vs" style="text-align:center">
+          <tr><th style="text-align:left">Layer</th><th>🏠 Homemade<br><small>On-premises</small></th><th>🛒 Take & bake<br><small>IaaS</small></th><th>🛵 Delivery<br><small>PaaS</small></th><th>🍽️ Restaurant<br><small>SaaS</small></th></tr>
+          <tr><td style="text-align:left">🍽️ Table & serving <small>(your app)</small></td><td style="background:color-mix(in srgb,var(--pink) 35%,transparent)">you</td><td style="background:color-mix(in srgb,var(--pink) 35%,transparent)">you</td><td style="background:color-mix(in srgb,var(--pink) 35%,transparent)">you</td><td style="background:color-mix(in srgb,var(--blue) 35%,transparent)">them</td></tr>
+          <tr><td style="text-align:left">🍅 Toppings <small>(your data)</small></td><td style="background:color-mix(in srgb,var(--pink) 35%,transparent)">you</td><td style="background:color-mix(in srgb,var(--pink) 35%,transparent)">you</td><td style="background:color-mix(in srgb,var(--pink) 35%,transparent)">you</td><td style="background:color-mix(in srgb,var(--blue) 35%,transparent)">them</td></tr>
+          <tr><td style="text-align:left">👨‍🍳 Cooking <small>(runtime)</small></td><td style="background:color-mix(in srgb,var(--pink) 35%,transparent)">you</td><td style="background:color-mix(in srgb,var(--pink) 35%,transparent)">you</td><td style="background:color-mix(in srgb,var(--blue) 35%,transparent)">them</td><td style="background:color-mix(in srgb,var(--blue) 35%,transparent)">them</td></tr>
+          <tr><td style="text-align:left">🔥 Oven <small>(operating system)</small></td><td style="background:color-mix(in srgb,var(--pink) 35%,transparent)">you</td><td style="background:color-mix(in srgb,var(--pink) 35%,transparent)">you</td><td style="background:color-mix(in srgb,var(--blue) 35%,transparent)">them</td><td style="background:color-mix(in srgb,var(--blue) 35%,transparent)">them</td></tr>
+          <tr><td style="text-align:left">🏠 Kitchen <small>(servers, network)</small></td><td style="background:color-mix(in srgb,var(--pink) 35%,transparent)">you</td><td style="background:color-mix(in srgb,var(--blue) 35%,transparent)">them</td><td style="background:color-mix(in srgb,var(--blue) 35%,transparent)">them</td><td style="background:color-mix(in srgb,var(--blue) 35%,transparent)">them</td></tr>
+          <tr><td style="text-align:left"><b>Examples</b></td><td>your own data center</td><td>EC2, Compute Engine</td><td>Heroku, App Engine, Cloud Run</td><td>Gmail, Slack, Salesforce</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="stage reveal" data-scene="micro">
+      <div class="stage-view"><span class="stage-tag">3D · Monolith ↔ microservices</span><span class="stage-hint">↔ drag to spin</span><div class="loading">✏️ sketching in 3D…</div><div class="stage-caption"></div></div>
+      <div class="stage-ui"></div>
+    </div>
+
+    <div class="block reveal">
+      <h3 class="block-title">🧱 Cloud building blocks</h3>
+      <div class="steps">
+        <div class="step"><span class="emo">🖥️</span><h4>Compute</h4><p>VMs, containers, functions — where code runs.</p></div>
+        <div class="step"><span class="emo">🗄️</span><h4>Databases</h4><p>Managed SQL/NoSQL with backups built in.</p></div>
+        <div class="step"><span class="emo">🪣</span><h4>Storage</h4><p>Buckets for files, images, backups.</p></div>
+        <div class="step"><span class="emo">🕸️</span><h4>Network</h4><p>Private networks, firewalls, load balancers.</p></div>
+        <div class="step"><span class="emo">🌐</span><h4>CDN & DNS</h4><p>Serve files close to users; turn names into addresses.</p></div>
+        <div class="step"><span class="emo">📬</span><h4>Queues</h4><p>Let services pass messages without waiting.</p></div>
+        <div class="step"><span class="emo">🔐</span><h4>IAM</h4><p>Who/what is allowed to do what.</p></div>
+      </div>
+    </div>
+
+    <div class="block reveal">
+      <h3 class="block-title">⚖️ Design decision</h3>
+      <p class="decision-q">One app, or many small ones?</p>
+      <div class="decision">
+        <div class="simple"><h4>🏰 Monolith (or modular monolith)</h4><p>One codebase, one deploy. Easy to build, test, debug and run. Keep clean modules inside so you can split later.</p><p class="when">Best for: new products, small teams (start here!)</p></div>
+        <div class="or">or</div>
+        <div class="complex"><h4>🧩 Microservices</h4><p>Independent services, deploys, scaling and team ownership. But: network calls fail, data is spread out, you need great CI/CD, tracing and automation.</p><p class="when">Best for: many teams, parts with very different scaling needs</p></div>
+      </div>
+    </div>
+
+    <div class="grid g2 block">
+      <div class="card reveal"><h4>✅ Microservice best practices</h4>
+        <ul class="checklist">
+          <li>Split by <b>business capability</b> (orders, payments), not by tech layer</li>
+          <li>Each service owns its <b>own data</b> — no shared database</li>
+          <li>Talk through clear, versioned <b>APIs</b> or <b>events</b></li>
+          <li>Use <b>timeouts, retries & circuit breakers</b> on every call</li>
+          <li>Distributed <b>tracing</b> from day one</li>
+          <li>“You build it, you run it” — one team owns each service</li>
+        </ul></div>
+      <div class="card alt reveal"><h4>📜 The Twelve-Factor App (highlights)</h4>
+        <p>A famous checklist for cloud-friendly apps:</p>
+        <p>🔧 <b>Config in environment</b>, not code · 🧊 <b>Stateless</b> processes (store state in DBs) · 📦 <b>Build, release, run</b> are separate · 📈 <b>Scale out</b> by adding processes · 🪵 Treat <b>logs as streams</b> · ⚡ <b>Fast startup</b>, graceful shutdown · 🟰 Keep dev & prod <b>similar</b>.</p></div>
+    </div>
+
+    <div class="done-row"><button class="btn mark-done" data-ch="ch10">⭐ Mark chapter as done</button></div>
+  </div>
+</section>
+
+<!-- ================= CH 11 ================= -->
+<section class="chapter" id="ch11" data-num="11" data-short="Data & databases" data-color="var(--teal)" data-level="Intermediate+">
+  <div class="wrap">
+    <div class="ch-head reveal">
+      <div class="ch-num" style="background:var(--teal)">11</div>
+      <div><div class="kicker">Chapter eleven</div><h2>Data & Databases: Guarding the Treasure 💾 <span class="lvl-badge lvl-3">Intermediate+</span></h2><p class="tag">Apps can be rebuilt in minutes. Lost data is lost forever.</p></div>
+    </div>
+
+    <div class="grid g2 block">
+      <div class="sticky green reveal"><h4>🧒 Like I'm 5</h4><p>A bakery 🥐 can buy a new oven tomorrow. But if it loses the <b>notebook of every customer's order</b>, it's in big trouble. So the baker keeps a <b>twin notebook</b> that's written at the same time (a <b>replica</b>), and every night puts a <b>photocopy in a safe</b> in another town (a <b>backup</b>).</p></div>
+      <div class="card reveal"><h4>🐄 Stateless vs 💎 stateful</h4>
+        <p><b>Stateless</b> app servers keep nothing important inside — kill one, start another, nobody notices. That's what makes containers & autoscaling easy.</p>
+        <p class="mt0"><b>Stateful</b> things (databases, file storage, queues) hold the <b>truth</b>. They need copies, backups, careful upgrades and the most respect in DevOps.</p></div>
+    </div>
+
+    <div class="stage reveal" data-scene="data">
+      <div class="stage-view"><span class="stage-tag">3D · Replicas & backups</span><span class="stage-hint">↔ drag to spin</span><div class="loading">✏️ sketching in 3D…</div><div class="stage-caption"></div></div>
+      <div class="stage-ui"></div>
+    </div>
+
+    <div class="grid g2 block">
+      <figure class="sketch-card reveal" style="margin:0">
+        <svg class="sketch" viewBox="0 0 520 300" role="img" aria-label="Timeline: last backup, RPO, disaster, RTO, back online">
+          <g class="rough">
+            <path d="M30 150 H490" class="sk-ink" marker-end="url(#arr)"/>
+            <rect x="110" y="100" width="150" height="34" rx="10" class="f-yellow"/><rect x="110" y="100" width="150" height="34" rx="10" class="sk-thin"/>
+            <rect x="260" y="166" width="170" height="34" rx="10" class="f-pink"/><rect x="260" y="166" width="170" height="34" rx="10" class="sk-thin"/>
+            <circle cx="110" cy="150" r="16" class="f-green"/><circle cx="110" cy="150" r="16" class="sk-thin"/>
+            <circle cx="260" cy="150" r="18" class="f-red"/><circle cx="260" cy="150" r="18" class="sk-thin"/>
+            <circle cx="430" cy="150" r="16" class="f-blue"/><circle cx="430" cy="150" r="16" class="sk-thin"/>
+          </g>
+          <g text-anchor="middle">
+            <text x="110" y="60" class="sk-t s">💾 last good backup</text>
+            <text x="260" y="60" class="sk-t s">💥 disaster!</text>
+            <text x="430" y="60" class="sk-t s">✅ back online</text>
+            <text x="185" y="123" class="sk-t s dark">RPO = data lost</text>
+            <text x="345" y="189" class="sk-t s dark">RTO = time down</text>
+            <text x="260" y="250" class="sk-t s">RPO: “how much can we lose?”</text>
+            <text x="260" y="276" class="sk-t s">RTO: “how fast must we be back?”</text>
+          </g>
+        </svg>
+        <figcaption>The two numbers every disaster-recovery plan starts with</figcaption>
+      </figure>
+      <div class="reveal">
+        <h4 class="hand" style="font-size:1.5rem;margin:0 0 8px">🛟 Disaster-recovery levels</h4>
+        <div class="table-scroll">
+          <table class="vs">
+            <tr><th>Strategy</th><th>How it works</th><th>Back in…</th><th>Cost</th></tr>
+            <tr><td>💾 Backup & restore</td><td>Rebuild from backups</td><td>hours</td><td>$</td></tr>
+            <tr><td>🔥 Pilot light</td><td>Tiny copy always on, grow it</td><td>tens of minutes</td><td>$$</td></tr>
+            <tr><td>🌤️ Warm standby</td><td>Smaller full copy running</td><td>minutes</td><td>$$$</td></tr>
+            <tr><td>🌍 Active-active</td><td>Two full sites serving users</td><td>~instantly</td><td>$$$$</td></tr>
+          </table>
+        </div>
+        <p class="hand muted">Pick per system: the shopping cart may need minutes; the monthly report can wait a day.</p>
+      </div>
+    </div>
+
+    <div class="block reveal">
+      <h3 class="block-title">🧬 Changing a database safely: expand → contract</h3>
+      <p class="hand muted center" style="margin-top:-6px">Renaming <code>phone</code> to <code>mobile</code> without a single second of downtime:</p>
+      <div class="steps">
+        <div class="step"><span class="emo">➕</span><h4>1 · Expand</h4><p>Add the new <code>mobile</code> column. Old code ignores it — nothing breaks.</p></div>
+        <div class="step"><span class="emo">✍️</span><h4>2 · Write both</h4><p>Deploy code that writes to <code>phone</code> <b>and</b> <code>mobile</code>.</p></div>
+        <div class="step"><span class="emo">🚚</span><h4>3 · Backfill</h4><p>Copy old rows across in small batches.</p></div>
+        <div class="step"><span class="emo">📖</span><h4>4 · Read new</h4><p>Deploy code that reads only <code>mobile</code>.</p></div>
+        <div class="step"><span class="emo">✂️</span><h4>5 · Contract</h4><p>Later, drop <code>phone</code>. Every step could be rolled back.</p></div>
+      </div>
+    </div>
+
+    <div class="grid g2 block">
+      <div class="code reveal"><div class="bar"><i></i><i></i><i></i><span>migrations/V42__add_mobile.sql</span></div>
+<pre><span class="c">-- 🧬 versioned migration: runs once, in order,</span>
+<span class="c">--    automatically in the CD pipeline</span>
+<span class="k">ALTER TABLE</span> customers
+  <span class="k">ADD COLUMN</span> mobile <span class="v">VARCHAR</span>(<span class="n">20</span>);   <span class="c">-- expand ✅</span>
+
+<span class="c">-- big tables: build indexes without locking</span>
+<span class="k">CREATE INDEX CONCURRENTLY</span> idx_customers_mobile
+  <span class="k">ON</span> customers (mobile);
+
+<span class="c">-- ❌ never in the same release:</span>
+<span class="c">-- ALTER TABLE customers DROP COLUMN phone;</span></pre></div>
+      <div class="card alt reveal"><h4>✅ Best practices</h4>
+        <ul class="checklist">
+          <li><b>3-2-1 backups</b>: 3 copies, 2 kinds of storage, 1 far away</li>
+          <li><b>Test restores</b> regularly — an untested backup is just a hope</li>
+          <li>Point-in-time recovery (rewind to any minute)</li>
+          <li>Migrations are code: versioned, reviewed, run by the pipeline</li>
+          <li>Nobody edits production data by hand</li>
+          <li>Encrypt data at rest & in transit; least-privilege DB users</li>
+          <li>Replicas protect against <b>crashes</b>, not <b>mistakes</b> — backups do</li>
+        </ul></div>
+    </div>
+
+    <div class="block reveal">
+      <h3 class="block-title">⚖️ Design decisions</h3>
+      <p class="decision-q">Who runs the database?</p>
+      <div class="decision">
+        <div class="simple"><h4>🛎️ Managed database</h4><p>The cloud handles backups, patches, replicas and failover (RDS, Cloud SQL, Azure SQL…).</p><p class="when">Best for: almost everyone</p></div>
+        <div class="or">or</div>
+        <div class="complex"><h4>🔧 Run it yourself</h4><p>On VMs or Kubernetes with operators. Full control, but you own every 3 AM failover.</p><p class="when">Best for: special engines, huge scale, strict rules</p></div>
+      </div>
+      <p class="decision-q">The database is too busy — now what?</p>
+      <div class="decision">
+        <div class="simple"><h4>📗 Bigger machine + read replicas</h4><p>Scale up, send read-only queries to replicas, add a cache.</p><p class="when">Goes surprisingly far — try this first</p></div>
+        <div class="or">or</div>
+        <div class="complex"><h4>🧩 Sharding</h4><p>Split data across many databases (e.g. by customer). Huge scale, but queries, joins and operations get much harder.</p><p class="when">Best for: truly massive data</p></div>
+      </div>
+    </div>
+
+    <details class="deeper reveal"><summary>Go deeper: sync vs async replication, SQL vs NoSQL</summary>
+      <p><b>Synchronous</b> replication waits until the replica has the data before saying “saved” — no data loss on failover, but every write is a bit slower. <b>Asynchronous</b> replication is faster, but the replica may be a few seconds behind (“replication lag”), so a failover can lose those seconds.</p>
+      <p><b>SQL</b> databases (PostgreSQL, MySQL) give tables, joins and strong consistency — a great default. <b>NoSQL</b> stores (key-value, document, wide-column) trade some of that for easy horizontal scale or flexible shapes. Many companies use both, each for what it's good at.</p>
+    </details>
+
+    <div class="done-row"><button class="btn mark-done" data-ch="ch11">⭐ Mark chapter as done</button></div>
+  </div>
+</section>
+
+<!-- ================= CH 12 ================= -->
+<section class="chapter" id="ch12" data-num="12" data-short="Monitoring & observability" data-color="var(--yellow)" data-level="Intermediate+">
+  <div class="wrap">
+    <div class="ch-head reveal">
+      <div class="ch-num" style="background:var(--yellow)">12</div>
+      <div><div class="kicker">Chapter twelve</div><h2>Observability: the App's Doctor Check-up 🩺 <span class="lvl-badge lvl-3">Intermediate+</span></h2><p class="tag">You can't fix what you can't see.</p></div>
+    </div>
+
+    <div class="grid g2 block">
+      <div class="sticky reveal"><h4>🧒 Like I'm 5</h4><p>A doctor checks your <b>heartbeat</b> 💓 (metrics), reads your <b>diary</b> 📔 of what happened today (logs), and follows a <b>GPS trail</b> 🗺️ of everywhere you went (traces). Put together, they can tell exactly <b>why</b> you have a tummy ache.</p></div>
+      <div class="card reveal"><h4>🔭 Monitoring vs Observability</h4>
+        <p><b>Monitoring</b> answers questions you knew to ask: “Is CPU above 80%?”</p>
+        <p class="mt0"><b>Observability</b> lets you answer <i>new</i> questions you didn't predict: “Why are checkouts slow only for Android users in Brazil?”</p></div>
+    </div>
+
+    <div class="stage reveal" data-scene="observe">
+      <div class="stage-view"><span class="stage-tag">3D · Live dashboard</span><span class="stage-hint">↔ drag to spin</span><div class="loading">✏️ sketching in 3D…</div><div class="stage-caption"></div></div>
+      <div class="stage-ui"></div>
+    </div>
+
+    <div class="block reveal">
+      <h3 class="block-title">🏛️ The three pillars</h3>
+      <div class="grid g3">
+        <div class="card">
+          <svg class="sketch" viewBox="0 0 220 90" aria-hidden="true"><path class="rough" d="M5 70 L40 55 L70 62 L100 30 L130 40 L160 15 L215 25" style="fill:none;stroke:var(--blue);stroke-width:5;stroke-linecap:round;stroke-linejoin:round"/><path d="M5 85 H215" class="sk-thin"/></svg>
+          <h4>📈 Metrics</h4><p>Numbers over time: requests/sec, CPU, error %, response time. Cheap, great for dashboards & alerts.</p></div>
+        <div class="card alt">
+          <svg class="sketch" viewBox="0 0 220 90" aria-hidden="true"><g class="sk-t s" style="font-family:var(--f-code);font-size:12px"><text x="4" y="18">10:02 INFO order=81 ok</text><text x="4" y="40" style="fill:var(--red)">10:02 ERROR pay timeout</text><text x="4" y="62">10:03 INFO user=7 login</text><text x="4" y="84">10:03 WARN slow db 2.1s</text></g></svg>
+          <h4>📔 Logs</h4><p>Timestamped diary lines of events. Use <b>structured</b> (JSON) logs so you can search & filter them.</p></div>
+        <div class="card">
+          <svg class="sketch" viewBox="0 0 220 90" aria-hidden="true"><g class="rough"><rect x="5" y="8" width="210" height="14" rx="4" class="f-purple"/><rect x="25" y="28" width="90" height="14" rx="4" class="f-blue"/><rect x="120" y="48" width="85" height="14" rx="4" class="f-pink"/><rect x="130" y="68" width="40" height="14" rx="4" class="f-orange"/></g></svg>
+          <h4>🗺️ Traces</h4><p>The journey of <b>one request</b> through every service, with timings. Shows exactly which hop was slow.</p></div>
+      </div>
+    </div>
+
+    <div class="block reveal">
+      <h3 class="block-title">🚦 The 4 Golden Signals (watch these first)</h3>
+      <div class="steps">
+        <div class="step"><span class="emo">⏱️</span><h4>Latency</h4><p>How long requests take (watch the slow ones: p95/p99).</p></div>
+        <div class="step"><span class="emo">🚗</span><h4>Traffic</h4><p>How much demand: requests per second.</p></div>
+        <div class="step"><span class="emo">❌</span><h4>Errors</h4><p>How many requests fail.</p></div>
+        <div class="step"><span class="emo">🫙</span><h4>Saturation</h4><p>How “full” you are: CPU, memory, queue length.</p></div>
+      </div>
+    </div>
+
+    <div class="grid g2 block">
+      <div class="code reveal"><div class="bar"><i></i><i></i><i></i><span>alerts.yml (Prometheus)</span></div>
+<pre><span class="k">groups</span>:
+- <span class="k">name</span>: checkout
+  <span class="k">rules</span>:
+  - <span class="k">alert</span>: <span class="n">HighErrorRate</span>
+    <span class="c"># more than 5% of requests failing…</span>
+    <span class="k">expr</span>: |
+      sum(rate(http_requests_total{status=~"5.."}[5m]))
+        / sum(rate(http_requests_total[5m])) > 0.05
+    <span class="k">for</span>: 5m            <span class="c"># …for 5 minutes straight</span>
+    <span class="k">labels</span>: { <span class="v">severity</span>: page }
+    <span class="k">annotations</span>:
+      <span class="v">summary</span>: <span class="s">"Checkout errors above 5%"</span>
+      <span class="v">runbook</span>: <span class="s">"https://wiki/runbooks/checkout"</span></pre></div>
+      <div class="card alt reveal"><h4>✅ Alerting best practices</h4>
+        <ul class="checklist">
+          <li>Alert on <b>symptoms users feel</b> (errors, slowness), not every CPU blip</li>
+          <li>Every page must be <b>actionable</b> — or it's noise</li>
+          <li>Each alert links to a <b>runbook</b> (“what to do”)</li>
+          <li>Avoid <b>alert fatigue</b>: fewer, better alerts</li>
+          <li>Add a <b>correlation/trace ID</b> to every log line</li>
+          <li>Standardize with <b>OpenTelemetry</b></li>
+          <li>One clear dashboard per service</li>
+        </ul></div>
+    </div>
+
+    <div class="prod-card reveal block">
+      <h4>In production: the 2 AM page</h4>
+      <div class="story">
+        <div class="beat"><span class="t">02:13</span><span>📟 Alert: “Checkout errors above 5%”. On-call engineer Sam wakes up.</span></div>
+        <div class="beat"><span class="t">02:16</span><span>📈 Dashboard: errors started at 01:58 — exactly when a new version rolled out.</span></div>
+        <div class="beat"><span class="t">02:18</span><span>🗺️ Trace: the payments call times out after 30s. Logs: “new config: wrong payment URL”.</span></div>
+        <div class="beat"><span class="t">02:20</span><span>⏪ Rollback. Errors drop to 0.1%. Back to bed in 10 minutes 😴 — investigation continues in daylight.</span></div>
+      </div>
+    </div>
+
+    <div class="done-row"><button class="btn mark-done" data-ch="ch12">⭐ Mark chapter as done</button></div>
+  </div>
+</section>
+
+<!-- ================= CH 13 ================= -->
+<section class="chapter" id="ch13" data-num="13" data-short="DevSecOps" data-color="var(--purple)" data-level="Advanced">
+  <div class="wrap">
+    <div class="ch-head reveal">
+      <div class="ch-num" style="background:var(--purple);color:#fff">13</div>
+      <div><div class="kicker">Chapter thirteen</div><h2>DevSecOps: Security Guards Everywhere 🛡️ <span class="lvl-badge lvl-3">Advanced</span></h2><p class="tag">Security isn't a final exam — it's built into every step.</p></div>
+    </div>
+
+    <div class="grid g2 block">
+      <div class="sticky blue reveal"><h4>🧒 Like I'm 5</h4><p>Instead of checking for monsters 👾 only at the castle door, you put friendly guards 💂 at <b>every bridge</b> along the road. Monsters get caught early, when they're still small and easy to shoo away.</p></div>
+      <div class="card reveal"><h4>⬅️ “Shift left”</h4><p>Picture the pipeline as a line from <b>left</b> (writing code) to <b>right</b> (production). “Shift left” = do security checks as far <b>left</b> (early) as possible, automatically, on every change — so they're fast and cheap to fix.</p></div>
+    </div>
+
+    <div class="stage reveal" data-scene="secops">
+      <div class="stage-view"><span class="stage-tag">3D · Security gates</span><span class="stage-hint">↔ drag to spin</span><div class="loading">✏️ sketching in 3D…</div><div class="stage-caption"></div></div>
+      <div class="stage-ui"></div>
+    </div>
+
+    <div class="grid g2 block">
+      <figure class="sketch-card reveal" style="margin:0">
+        <svg class="sketch" viewBox="0 0 560 340" role="img" aria-label="Bar chart: the later a security bug is found, the more it costs to fix">
+          <g class="rough">
+            <rect x="40" y="262" width="70" height="18" class="f-green"/><rect x="140" y="250" width="70" height="30" class="f-teal"/><rect x="240" y="215" width="70" height="65" class="f-yellow"/><rect x="340" y="160" width="70" height="120" class="f-orange"/><rect x="440" y="40" width="70" height="240" class="f-red"/>
+            <rect x="40" y="262" width="70" height="18" class="sk-thin"/><rect x="140" y="250" width="70" height="30" class="sk-thin"/><rect x="240" y="215" width="70" height="65" class="sk-thin"/><rect x="340" y="160" width="70" height="120" class="sk-thin"/><rect x="440" y="40" width="70" height="240" class="sk-thin"/>
+            <path d="M25 280 H540" class="sk-ink"/>
+            <path d="M60 230 C 200 220, 380 150, 430 60" class="sk-dash" marker-end="url(#arr)"/>
+          </g>
+          <g class="sk-t s" text-anchor="middle"><text x="75" y="305">✏️ Design</text><text x="175" y="305">💻 Code</text><text x="275" y="305">🧪 Test</text><text x="375" y="305">🎭 Staging</text><text x="475" y="305">🌍 Prod</text></g>
+          <text x="475" y="30" class="sk-t" text-anchor="middle">😱 $$$$</text><text x="75" y="250" class="sk-t s" text-anchor="middle">🙂 $</text>
+          <text x="280" y="332" class="sk-t s" text-anchor="middle">cost to fix a security bug (illustrative)</text>
+        </svg>
+        <figcaption>Catch it early → cheap. Catch it late → painful.</figcaption>
+      </figure>
+      <div class="card alt reveal"><h4>💂 The security guards in a pipeline</h4>
+        <p>🔑 <b>Secret scanning</b> — passwords/keys accidentally committed (Gitleaks)</p>
+        <p>🔬 <b>SAST</b> — reads your code for risky patterns (SQL injection…)</p>
+        <p>📚 <b>SCA / dependency scan</b> — libraries with known holes (CVEs)</p>
+        <p>📜 <b>IaC scan</b> — “public bucket!”, “open firewall!”</p>
+        <p>🐳 <b>Image scan</b> — vulnerable OS packages in containers (Trivy)</p>
+        <p>🕵️ <b>DAST</b> — attacks the running app in staging like a hacker would</p>
+        <p class="mt0">✍️ <b>SBOM + signing</b> — an ingredient list for every artifact, signed to prove it's genuine</p></div>
+    </div>
+
+    <div class="grid g2 block">
+      <div class="code reveal"><div class="bar"><i></i><i></i><i></i><span>security steps in CI</span></div>
+<pre>  <span class="n">security</span>:
+    <span class="k">runs-on</span>: ubuntu-latest
+    <span class="k">steps</span>:
+      - <span class="k">uses</span>: actions/checkout@v4
+      <span class="c"># 🔑 leaked passwords?</span>
+      - <span class="k">run</span>: gitleaks detect --source .
+      <span class="c"># 📚 + 🐳 known vulnerabilities?</span>
+      - <span class="k">run</span>: trivy fs --exit-code 1 --severity HIGH,CRITICAL .
+      - <span class="k">run</span>: trivy image --exit-code 1 ghcr.io/acme/web:${{ github.sha }}
+      <span class="c"># 📜 risky infrastructure?</span>
+      - <span class="k">run</span>: checkov -d infra/</pre></div>
+      <div class="card reveal"><h4>✅ Best practices</h4>
+        <ul class="checklist">
+          <li><b>Least privilege</b>: every person & robot gets only the access it needs</li>
+          <li>Secrets live in a <b>vault</b> (Vault, cloud secret managers) — never in code</li>
+          <li>Short-lived credentials (OIDC) instead of long-lived keys</li>
+          <li>Patch dependencies automatically (Dependabot/Renovate)</li>
+          <li>Encrypt data in transit (HTTPS/mTLS) and at rest</li>
+          <li>Security is <b>everyone's job</b>; security team = coaches, not gatekeepers</li>
+        </ul></div>
+    </div>
+
+    <details class="deeper reveal"><summary>Go deeper: software supply-chain security</summary>
+      <p>Attackers increasingly target the <b>pipeline</b> itself: poisoned libraries, hijacked build servers, fake images. Defenses: pin dependencies, verify checksums, generate an <b>SBOM</b> (software bill of materials), <b>sign</b> artifacts (e.g. Sigstore/cosign) and only allow signed images into production (admission policies). Frameworks like <b>SLSA</b> describe levels of build integrity to aim for.</p>
+    </details>
+
+    <div class="done-row"><button class="btn mark-done" data-ch="ch13">⭐ Mark chapter as done</button></div>
+  </div>
+</section>
+
+<!-- ================= CH 14 ================= -->
+<section class="chapter" id="ch14" data-num="14" data-short="Deployment strategies" data-color="var(--green)" data-level="Advanced">
+  <div class="wrap">
+    <div class="ch-head reveal">
+      <div class="ch-num" style="background:var(--green)">14</div>
+      <div><div class="kicker">Chapter fourteen</div><h2>Deployment Strategies: Releasing Without Fear 🐤 <span class="lvl-badge lvl-3">Advanced</span></h2><p class="tag">How to swap the engine while the plane is flying.</p></div>
+    </div>
+
+    <div class="grid g2 block">
+      <div class="sticky green reveal"><h4>🧒 Like I'm 5</h4><p>A new ice-cream flavor 🍦? You don't give it to the <b>whole school</b> at once. First <b>two friends</b> taste it (that's a canary 🐤). If they smile 😋, give it to a class. Then everyone. If they make a yucky face 🤢, put it away — only two kids were sad.</p></div>
+      <div class="card reveal"><h4>🎯 The goal</h4><p>Ship new versions with <b>zero downtime</b>, limit the <b>blast radius</b> if something's wrong, and make <b>rollback instant</b>. Deploying (putting code on servers) and releasing (users seeing it) can even be separate steps!</p></div>
+    </div>
+
+    <div class="stage reveal" data-scene="deploy">
+      <div class="stage-view"><span class="stage-tag">3D · Traffic switching</span><span class="stage-hint">↔ drag to spin</span><div class="loading">✏️ sketching in 3D…</div><div class="stage-caption"></div></div>
+      <div class="stage-ui"></div>
+    </div>
+
+    <div class="block reveal">
+      <h3 class="block-title">🎨 The strategies at a glance</h3>
+      <div class="grid g3">
+        <div class="card"><h4>💥 Recreate</h4><p style="font-size:1.5rem;letter-spacing:2px">🟦🟦🟦 → ⬛⬛⬛ → 🟩🟩🟩</p><p>Stop everything, start the new one. Simple — but <b>downtime</b>.</p></div>
+        <div class="card alt"><h4>🔄 Rolling</h4><p style="font-size:1.5rem;letter-spacing:2px">🟦🟦🟦 → 🟩🟦🟦 → 🟩🟩🟩</p><p>Replace servers a few at a time. Kubernetes' default.</p></div>
+        <div class="card"><h4>🔵🟢 Blue / Green</h4><p style="font-size:1.5rem;letter-spacing:2px">🟦🟦|⬜⬜ → ⬜⬜|🟩🟩</p><p>Run two full copies; flip traffic at once. Instant rollback, double cost during the switch.</p></div>
+        <div class="card alt"><h4>🐤 Canary</h4><p style="font-size:1.5rem;letter-spacing:2px">🟦🟦🟦🟦🟩 → 🟦🟦🟩🟩🟩 → 🟩🟩🟩🟩🟩</p><p>Small % of users first, grow while metrics stay healthy.</p></div>
+        <div class="card"><h4>🚩 Feature flags</h4><p style="font-size:1.5rem;letter-spacing:2px">🟩 code shipped · 🚩 off → 5% → 100%</p><p>Code is deployed “dark”; flip features on for chosen users without redeploying.</p></div>
+        <div class="card alt"><h4>👥 Shadow / A·B</h4><p style="font-size:1.5rem;letter-spacing:2px">🟦 ↔ 👻🟩 · 🅰️ vs 🅱️</p><p>Shadow: copy real traffic to v2 and ignore its answers. A/B: compare versions on business metrics.</p></div>
+      </div>
+    </div>
+
+    <div class="block reveal table-scroll">
+      <table class="vs">
+        <tr><th>Strategy</th><th>Downtime</th><th>Extra cost</th><th>Rollback speed</th><th>Risk to users</th><th>Complexity</th></tr>
+        <tr><td>💥 Recreate</td><td>😬 yes</td><td>none</td><td>slow</td><td>all users</td><td>⭐</td></tr>
+        <tr><td>🔄 Rolling</td><td>✅ none</td><td>tiny</td><td>medium</td><td>grows gradually</td><td>⭐⭐</td></tr>
+        <tr><td>🔵🟢 Blue/Green</td><td>✅ none</td><td>2× briefly</td><td>⚡ instant</td><td>all at once</td><td>⭐⭐⭐</td></tr>
+        <tr><td>🐤 Canary</td><td>✅ none</td><td>small</td><td>⚡ fast</td><td>a few users</td><td>⭐⭐⭐⭐</td></tr>
+        <tr><td>🚩 Feature flag</td><td>✅ none</td><td>flag service</td><td>⚡ instant</td><td>chosen users</td><td>⭐⭐⭐</td></tr>
+      </table>
+    </div>
+
+    <div class="grid g2 block">
+      <div class="code reveal"><div class="bar"><i></i><i></i><i></i><span>checkout.js — feature flag</span></div>
+<pre><span class="c">// 🚩 new checkout is deployed, but hidden</span>
+<span class="k">if</span> (flags.isEnabled(<span class="s">"new-checkout"</span>, { <span class="v">userId</span>, <span class="v">country</span> })) {
+  <span class="k">return</span> renderNewCheckout();   <span class="c">// 5% → 50% → 100%</span>
+}
+<span class="k">return</span> renderOldCheckout();     <span class="c">// instant “undo”: flip flag off</span></pre></div>
+      <div class="card alt reveal"><h4>✅ Best practices</h4>
+        <ul class="checklist">
+          <li><b>Automate rollback</b> when error rate or latency crosses a line</li>
+          <li><b>Expand → migrate → contract</b> database changes so old & new code both work</li>
+          <li>Separate <b>deploy</b> (code on servers) from <b>release</b> (feature visible)</li>
+          <li>Clean up old feature flags — they're tech debt</li>
+          <li>Watch business metrics too (orders/minute), not just CPU</li>
+        </ul></div>
+    </div>
+
+    <div class="done-row"><button class="btn mark-done" data-ch="ch14">⭐ Mark chapter as done</button></div>
+  </div>
+</section>
+
+<!-- ================= CH 15 ================= -->
+<section class="chapter" id="ch15" data-num="15" data-short="Scaling & performance" data-color="var(--red)" data-level="Advanced">
+  <div class="wrap">
+    <div class="ch-head reveal">
+      <div class="ch-num" style="background:var(--red);color:#fff">15</div>
+      <div><div class="kicker">Chapter fifteen</div><h2>Scaling & Performance: Handling the Crowd 📈 <span class="lvl-badge lvl-3">Advanced</span></h2><p class="tag">From 10 users to 10 million — without the site melting.</p></div>
+    </div>
+
+    <div class="grid g2 block">
+      <div class="sticky pink reveal"><h4>🧒 Like I'm 5</h4><p>An ice-cream shop 🍦 on the hottest day of the year. You can hire <b>more cashiers</b> (scale out), get a <b>faster cashier</b> (scale up), keep <b>pre-scooped cones</b> ready (cache), hand out <b>numbered tickets</b> so nobody pushes (queue), and open <b>little stands</b> in every neighbourhood (CDN). And when evening comes — send the extra cashiers home 🌙.</p></div>
+      <div class="card reveal"><h4>⏱️ Why speed matters</h4>
+        <p>People leave slow pages: every extra second of loading costs visitors and sales. And traffic is spiky — a TV advert, a sale or going viral can bring <b>10× the crowd in minutes</b>.</p>
+        <p class="mt0">Scaling means <b>serving more people</b>. Performance means <b>serving each one fast</b>. You need both.</p></div>
+    </div>
+
+    <div class="stage reveal" data-scene="scale">
+      <div class="stage-view"><span class="stage-tag">3D · Autoscaling & cache</span><span class="stage-hint">↔ drag to spin</span><div class="loading">✏️ sketching in 3D…</div><div class="stage-caption"></div></div>
+      <div class="stage-ui"></div>
+    </div>
+
+    <div class="grid g2 block">
+      <figure class="sketch-card reveal" style="margin:0">
+        <svg class="sketch" viewBox="0 0 520 300" role="img" aria-label="Scale up: one bigger server. Scale out: many small servers">
+          <g class="rough">
+            <rect x="60" y="70" width="110" height="170" rx="12" class="f-orange"/><rect x="60" y="70" width="110" height="170" rx="12" class="sk-ink"/>
+            <rect x="85" y="190" width="60" height="50" rx="8" class="f-paper"/><rect x="85" y="190" width="60" height="50" rx="8" class="sk-thin"/>
+            <path d="M115 180 V95" class="sk-ink" marker-end="url(#arr)"/>
+            <rect x="290" y="170" width="44" height="70" rx="8" class="f-blue"/><rect x="345" y="170" width="44" height="70" rx="8" class="f-blue"/><rect x="400" y="170" width="44" height="70" rx="8" class="f-blue"/><rect x="455" y="170" width="44" height="70" rx="8" class="f-teal" fill-opacity=".6"/>
+            <g class="sk-thin"><rect x="290" y="170" width="44" height="70" rx="8"/><rect x="345" y="170" width="44" height="70" rx="8"/><rect x="400" y="170" width="44" height="70" rx="8"/><rect x="455" y="170" width="44" height="70" rx="8" stroke-dasharray="6 5"/></g>
+            <path d="M300 140 H490" class="sk-ink" marker-end="url(#arr)"/>
+          </g>
+          <g text-anchor="middle">
+            <text x="115" y="34" class="sk-t">⬆️ Scale UP</text><text x="115" y="272" class="sk-t s">one bigger machine</text>
+            <text x="395" y="34" class="sk-t">➡️ Scale OUT</text><text x="395" y="272" class="sk-t s">many small machines</text>
+            <text x="395" y="122" class="sk-t s">add more copies</text>
+          </g>
+        </svg>
+        <figcaption>Up is simple but has a ceiling. Out needs stateless apps, but scales (almost) forever.</figcaption>
+      </figure>
+      <div class="code reveal"><div class="bar"><i></i><i></i><i></i><span>autoscaler.yaml (Kubernetes HPA)</span></div>
+<pre><span class="k">apiVersion</span>: autoscaling/v2
+<span class="k">kind</span>: HorizontalPodAutoscaler
+<span class="k">metadata</span>: { <span class="v">name</span>: shop }
+<span class="k">spec</span>:
+  <span class="v">scaleTargetRef</span>: { <span class="v">kind</span>: Deployment, <span class="v">name</span>: shop }
+  <span class="v">minReplicas</span>: <span class="n">2</span>     <span class="c"># 👯 never fewer (redundancy)</span>
+  <span class="v">maxReplicas</span>: <span class="n">20</span>    <span class="c"># 💸 never more (cost guard)</span>
+  <span class="v">metrics</span>:
+    - <span class="v">type</span>: Resource
+      <span class="v">resource</span>:
+        <span class="v">name</span>: cpu
+        <span class="v">target</span>: { <span class="v">type</span>: Utilization, <span class="v">averageUtilization</span>: <span class="n">60</span> }
+<span class="c">#  🤖 CPU above 60%? add pods. Below? remove some.</span></pre></div>
+    </div>
+
+    <div class="block reveal">
+      <h3 class="block-title">🧰 The performance toolbox</h3>
+      <div class="grid g3">
+        <div class="tool-box" style="background:var(--note-yellow)"><h4>⚡ Cache</h4><p>Keep popular answers in fast memory (Redis, Memcached). Ask the database once, reuse 1,000 times.</p></div>
+        <div class="tool-box" style="background:var(--note-blue)"><h4>🌐 CDN</h4><p>Copies of images, videos & pages on servers near every user. Less distance = less waiting.</p></div>
+        <div class="tool-box" style="background:var(--note-green)"><h4>📬 Queue</h4><p>Slow jobs (emails, videos, reports) go in a line (SQS, RabbitMQ, Kafka). Workers handle them at their own pace.</p></div>
+        <div class="tool-box" style="background:var(--note-pink)"><h4>🚰 Rate limiting</h4><p>“Max 100 requests a minute per user” — protects you from floods and bots.</p></div>
+        <div class="tool-box" style="background:var(--note-yellow)"><h4>🏊 Connection pools</h4><p>Reuse database connections instead of opening a new one for every request.</p></div>
+        <div class="tool-box" style="background:var(--note-blue)"><h4>📗 Read replicas</h4><p>Send read-only questions to copies of the database (see Chapter 11).</p></div>
+      </div>
+    </div>
+
+    <div class="grid g2 block">
+      <div class="card reveal"><h4>📏 Measure the slowest, not the average</h4>
+        <p>If 99 requests take 0.1 s and 1 takes 10 s, the <b>average</b> looks fine (0.2 s)… but 1 in 100 people is furious.</p>
+        <p class="mt0">Track <b>percentiles</b>: <b>p50</b> (typical), <b>p95</b>, <b>p99</b> (the unlucky ones). Busy users make many requests per visit, so most of them will hit your p99 sooner or later.</p></div>
+      <div class="card alt reveal"><h4>✅ Best practices</h4>
+        <ul class="checklist">
+          <li>Make app servers <b>stateless</b> (sessions in Redis/DB, not memory)</li>
+          <li><b>Load test</b> before big events (k6, Gatling, Locust)</li>
+          <li>Set autoscaling <b>min & max</b> — redundancy and a cost ceiling</li>
+          <li>Cache with an expiry (TTL) and a plan to refresh it</li>
+          <li>Do slow work <b>async</b> through queues</li>
+          <li>Find the real bottleneck first (often the database!)</li>
+        </ul></div>
+    </div>
+
+    <div class="block reveal">
+      <h3 class="block-title">⚖️ Design decisions</h3>
+      <p class="decision-q">Answer now, or answer later?</p>
+      <div class="decision">
+        <div class="simple"><h4>📞 Synchronous</h4><p>Do the whole job while the user waits. Easy to reason about.</p><p class="when">Best for: quick things (show my cart)</p></div>
+        <div class="or">or</div>
+        <div class="complex"><h4>📬 Asynchronous (queue)</h4><p>Say “got it! ✅” instantly, finish the work in the background. Absorbs spikes, survives slow services — but adds moving parts.</p><p class="when">Best for: emails, payments processing, video, reports</p></div>
+      </div>
+      <p class="decision-q">When should autoscaling kick in?</p>
+      <div class="decision">
+        <div class="simple"><h4>📊 Reactive</h4><p>Scale on CPU, memory or queue length as it happens.</p><p class="when">Best for: most normal traffic</p></div>
+        <div class="or">or</div>
+        <div class="complex"><h4>📅 Scheduled / predictive</h4><p>Scale up <b>before</b> 9 AM, the sale, or the big match — new servers need minutes to warm up.</p><p class="when">Best for: known peaks</p></div>
+      </div>
+    </div>
+
+    <details class="deeper reveal"><summary>Go deeper: cache stampedes, cold starts & backpressure</summary>
+      <p><b>Cache stampede</b>: a popular cache entry expires and thousands of requests hit the database at once. Fixes: let only one request refresh it, serve the slightly old value meanwhile, and add random jitter to expiry times.</p>
+      <p><b>Cold starts</b>: new servers, containers or serverless functions need time to boot and warm caches. Keep a minimum warm, pre-scale for known peaks, and make startup fast.</p>
+      <p><b>Backpressure</b>: when a system is full it should say “slow down” (HTTP 429/503, bounded queues) instead of accepting everything and falling over. Failing fast and politely beats failing slowly for everyone.</p>
+    </details>
+
+    <div class="done-row"><button class="btn mark-done" data-ch="ch15">⭐ Mark chapter as done</button></div>
+  </div>
+</section>
+
+<!-- ================= CH 16 ================= -->
+<section class="chapter" id="ch16" data-num="16" data-short="SRE & reliability" data-color="var(--orange)" data-level="Advanced">
+  <div class="wrap">
+    <div class="ch-head reveal">
+      <div class="ch-num" style="background:var(--orange)">16</div>
+      <div><div class="kicker">Chapter sixteen</div><h2>SRE: Reliability as a Science 🎯 <span class="lvl-badge lvl-4">Expert</span></h2><p class="tag">Site Reliability Engineering: treat operations as a software problem.</p></div>
+    </div>
+
+    <div class="grid g2 block">
+      <div class="sticky pink reveal"><h4>🧒 Like I'm 5</h4><p>The ice-cream truck 🚚🍦 promises: “We're open <b>999 days out of 1,000</b>.” That 1 day off is the <b>oops allowance</b> (error budget). Plenty left? Try new flavors! Used it all? <b>Stop</b> adding flavors and fix the truck first.</p></div>
+      <div class="card reveal"><h4>🧪 SRE in one line</h4><p>Pick a reliability target with the business, <b>measure</b> it honestly, spend the leftover “budget” on shipping features, and <b>automate</b> away repetitive ops work (“toil”).</p></div>
+    </div>
+
+    <div class="stage reveal" data-scene="sre">
+      <div class="stage-view"><span class="stage-tag">3D · Chaos & error budget</span><span class="stage-hint">↔ drag to spin</span><div class="loading">✏️ sketching in 3D…</div><div class="stage-caption"></div></div>
+      <div class="stage-ui"></div>
+    </div>
+
+    <div class="grid g2 block">
+      <figure class="sketch-card reveal" style="margin:0">
+        <svg class="sketch" viewBox="0 0 520 360" role="img" aria-label="SLA contains SLO contains SLI">
+          <g class="rough">
+            <rect x="20" y="20" width="480" height="320" rx="40" class="f-pink" fill-opacity=".35"/><rect x="20" y="20" width="480" height="320" rx="40" class="sk-ink"/>
+            <rect x="70" y="95" width="380" height="225" rx="34" class="f-yellow" fill-opacity=".7"/><rect x="70" y="95" width="380" height="225" rx="34" class="sk-ink"/>
+            <rect x="130" y="175" width="260" height="125" rx="28" class="f-green" fill-opacity=".8"/><rect x="130" y="175" width="260" height="125" rx="28" class="sk-ink"/>
+          </g>
+          <text x="260" y="52" class="sk-t" text-anchor="middle">📜 SLA — the promise to customers</text><text x="260" y="78" class="sk-t s" text-anchor="middle">“99.5% or you get money back”</text>
+          <text x="260" y="128" class="sk-t dark" text-anchor="middle">🎯 SLO — our internal target</text><text x="260" y="154" class="sk-t s dark" text-anchor="middle">“99.9% of checkouts succeed in 30 days”</text>
+          <text x="260" y="218" class="sk-t dark" text-anchor="middle">📏 SLI — the measurement</text><text x="260" y="246" class="sk-t s dark" text-anchor="middle">good requests ÷ all requests</text><text x="260" y="276" class="sk-t s dark" text-anchor="middle">= 99.95% right now ✅</text>
+        </svg>
+        <figcaption>SLI ⊂ SLO ⊂ SLA — measure, target, promise</figcaption>
+      </figure>
+      <div class="reveal">
+        <div class="table-scroll">
+          <table class="vs">
+            <tr><th>Target (“nines”)</th><th>Allowed downtime / year</th><th>…per month</th></tr>
+            <tr><td>99%</td><td>3.65 days</td><td>≈ 7.3 hours</td></tr>
+            <tr><td>99.9% <small>(three nines)</small></td><td>8.77 hours</td><td>≈ 43.8 minutes</td></tr>
+            <tr><td>99.95%</td><td>4.38 hours</td><td>≈ 21.9 minutes</td></tr>
+            <tr><td>99.99% <small>(four nines)</small></td><td>52.6 minutes</td><td>≈ 4.4 minutes</td></tr>
+            <tr><td>99.999% <small>(five nines)</small></td><td>5.26 minutes</td><td>≈ 26 seconds</td></tr>
+          </table>
+        </div>
+        <p class="hand muted">Each extra “9” costs roughly 10× more effort. 100% is the wrong target — even your users' Wi-Fi isn't that reliable!</p>
+      </div>
+    </div>
+
+    <div class="block reveal">
+      <h3 class="block-title">🚒 Incident response</h3>
+      <div class="steps">
+        <div class="step"><span class="emo">🔔</span><h4>Detect</h4><p>Alerts (or users) notice something is wrong.</p></div>
+        <div class="step"><span class="emo">🩺</span><h4>Triage</h4><p>How bad? Who's affected? Declare severity, pick an Incident Commander.</p></div>
+        <div class="step"><span class="emo">🩹</span><h4>Mitigate</h4><p>Stop the bleeding first: rollback, failover, flag off. Root cause can wait.</p></div>
+        <div class="step"><span class="emo">✅</span><h4>Resolve</h4><p>Service healthy; keep customers updated (status page).</p></div>
+        <div class="step"><span class="emo">📝</span><h4>Postmortem</h4><p><b>Blameless</b> write-up: timeline, causes, and action items so it can't happen again.</p></div>
+      </div>
+    </div>
+
+    <div class="grid g2 block">
+      <div class="game reveal order-game" data-items="🔔 Detect|🩺 Triage|🩹 Mitigate|✅ Resolve|📝 Postmortem">
+        <h4>🎮 Mini-game: handle the incident!</h4>
+        <p class="mt0">The site is down! Tap the steps in the right order.</p>
+        <div class="slots"></div><div class="chips"></div><div class="game-msg"></div>
+        <button class="btn ghost game-reset" type="button">🔁 Shuffle again</button>
+      </div>
+      <div class="card alt reveal"><h4>🐒 Chaos engineering</h4>
+        <p>Break things <b>on purpose</b>, in a controlled way, to prove the system survives. Netflix famously built <b>Chaos Monkey</b>, which randomly shuts down production servers during work hours — so engineers are forced to build services that don't care.</p>
+        <p class="mt0">Start small: “What if this one server dies?” → in staging → then production with a tiny blast radius and a big red stop button 🛑.</p></div>
+    </div>
+
+    <div class="block reveal">
+      <h3 class="block-title">🏗️ Designing for reliability</h3>
+      <div class="gloss">
+        <div><b>👯 Redundancy</b> — 2+ of everything, in 2+ zones. No single point of failure.</div>
+        <div><b>🩺 Health checks</b> — load balancers stop sending traffic to sick servers.</div>
+        <div><b>⏳ Timeouts</b> — never wait forever for another service.</div>
+        <div><b>🔁 Retries + backoff</b> — try again, waiting longer each time (with jitter).</div>
+        <div><b>🔌 Circuit breaker</b> — stop calling a failing service for a while, let it recover.</div>
+        <div><b>🪂 Graceful degradation</b> — recommendations down? Still let people check out.</div>
+        <div><b>🚰 Rate limiting</b> — protect yourself from floods of requests.</div>
+        <div><b>💾 Backups + restore drills</b> — a backup you never restored is just a hope.</div>
+      </div>
+    </div>
+
+    <details class="deeper reveal"><summary>Go deeper: toil, error-budget policy & on-call health</summary>
+      <p><b>Toil</b> is manual, repetitive, automatable work that grows with traffic. A classic SRE guideline is to keep toil under about half of the team's time and spend the rest on engineering that removes it.</p>
+      <p>An <b>error-budget policy</b> is agreed in advance: if the budget is exhausted, feature releases pause and reliability work takes priority until the service is back within its SLO.</p>
+      <p><b>Healthy on-call</b>: fair rotations, a few actionable pages per shift (not dozens), time off after rough nights, and runbooks for every alert.</p>
+    </details>
+
+    <div class="done-row"><button class="btn mark-done" data-ch="ch16">⭐ Mark chapter as done</button></div>
+  </div>
+</section>
+
+<!-- ================= CH 17 ================= -->
+<section class="chapter" id="ch17" data-num="17" data-short="GitOps & platforms" data-color="var(--purple)" data-level="Expert">
+  <div class="wrap">
+    <div class="ch-head reveal">
+      <div class="ch-num" style="background:var(--purple);color:#fff">17</div>
+      <div><div class="kicker">Chapter seventeen</div><h2>GitOps & Platform Engineering: Paved Roads 🛣️ <span class="lvl-badge lvl-4">Expert</span></h2><p class="tag">Git as the single source of truth, and a self-service platform so every team can ship safely.</p></div>
+    </div>
+
+    <div class="grid g2 block">
+      <div class="sticky reveal"><h4>🧒 Like I'm 5</h4><p>Imagine a <b>magic notebook</b> 📒: whatever you write in it, robots build for real. If someone sneaks in and moves things by hand, the robots notice and put them back to match the notebook.</p><p class="mt0">Now imagine a theme park 🎢 where, instead of every family building its own ride, the park team builds <b>safe rides on rails</b> that anyone can hop on. That's a <b>platform</b> with <b>golden paths</b>.</p></div>
+      <div class="card reveal"><h4>🔄 GitOps in one line</h4>
+        <p>The <b>desired state</b> of every environment lives in Git. An agent inside the cluster (Argo CD, Flux) <b>pulls</b> it and keeps reality matching it — forever.</p>
+        <p class="mt0">Every change is a pull request: reviewed, logged, and undone with <code>git revert</code>. No one needs cluster passwords to deploy.</p></div>
+    </div>
+
+    <div class="stage reveal" data-scene="platform">
+      <div class="stage-view"><span class="stage-tag">3D · Git → robot → cluster</span><span class="stage-hint">↔ drag to spin</span><div class="loading">✏️ sketching in 3D…</div><div class="stage-caption"></div></div>
+      <div class="stage-ui"></div>
+    </div>
+
+    <div class="block reveal">
+      <h3 class="block-title">🔁 The GitOps loop</h3>
+      <div class="steps">
+        <div class="step"><span class="emo">✍️</span><h4>1 · Change</h4><p>Open a PR: “image v1.5, 5 replicas”.</p></div>
+        <div class="step"><span class="emo">👀</span><h4>2 · Review</h4><p>Teammates + automated policy checks approve it.</p></div>
+        <div class="step"><span class="emo">🔀</span><h4>3 · Merge</h4><p>Git now says what production <i>should</i> look like.</p></div>
+        <div class="step"><span class="emo">🤖</span><h4>4 · Sync</h4><p>The agent sees the difference and applies it.</p></div>
+        <div class="step"><span class="emo">♻️</span><h4>5 · Reconcile</h4><p>Forever after, any drift is detected and fixed.</p></div>
+      </div>
+    </div>
+
+    <div class="grid g2 block">
+      <figure class="sketch-card reveal" style="margin:0">
+        <svg class="sketch" viewBox="0 0 520 320" role="img" aria-label="Push based CD versus pull based GitOps">
+          <g class="rough">
+            <rect x="20" y="40" width="110" height="60" rx="12" class="f-green"/><rect x="200" y="40" width="110" height="60" rx="12" class="f-orange"/><rect x="380" y="40" width="120" height="60" rx="12" class="f-purple"/>
+            <g class="sk-thin"><rect x="20" y="40" width="110" height="60" rx="12"/><rect x="200" y="40" width="110" height="60" rx="12"/><rect x="380" y="40" width="120" height="60" rx="12"/></g>
+            <path d="M132 70 H196 M312 70 H376" class="sk-ink" marker-end="url(#arr)"/>
+            <rect x="20" y="200" width="110" height="60" rx="12" class="f-green"/><rect x="200" y="200" width="110" height="60" rx="12" class="f-yellow"/><rect x="380" y="185" width="120" height="90" rx="12" class="f-purple"/>
+            <g class="sk-thin"><rect x="20" y="200" width="110" height="60" rx="12"/><rect x="200" y="200" width="110" height="60" rx="12"/><rect x="380" y="185" width="120" height="90" rx="12"/></g>
+            <path d="M132 230 H196" class="sk-ink" marker-end="url(#arr)"/>
+            <path d="M400 222 C 360 205, 350 205, 314 222" class="sk-ink anim-dash" marker-end="url(#arr)"/>
+          </g>
+          <g text-anchor="middle">
+            <text x="260" y="24" class="sk-t">📤 Push (classic CD)</text>
+            <text x="75" y="76" class="sk-t s dark">🌳 code</text><text x="255" y="76" class="sk-t s dark">🏭 pipeline</text><text x="440" y="76" class="sk-t s white">☸️ cluster</text>
+            <text x="260" y="128" class="sk-t s">the pipeline holds the cluster's keys 🔑</text>
+            <text x="260" y="176" class="sk-t">📥 Pull (GitOps)</text>
+            <text x="75" y="236" class="sk-t s dark">🌳 code</text><text x="255" y="236" class="sk-t s dark">📒 config repo</text><text x="440" y="226" class="sk-t s white">☸️ cluster</text><text x="440" y="252" class="sk-t s white">+ 🤖 agent</text>
+            <text x="260" y="302" class="sk-t s">the agent pulls changes; keys never leave 🔒</text>
+          </g>
+        </svg>
+        <figcaption>GitOps flips deployment around: the cluster pulls from Git</figcaption>
+      </figure>
+      <div class="code reveal"><div class="bar"><i></i><i></i><i></i><span>shop-app.yaml (Argo CD)</span></div>
+<pre><span class="k">apiVersion</span>: argoproj.io/v1alpha1
+<span class="k">kind</span>: Application
+<span class="k">metadata</span>: { <span class="v">name</span>: shop-prod }
+<span class="k">spec</span>:
+  <span class="v">source</span>:                       <span class="c"># 📒 the notebook</span>
+    <span class="v">repoURL</span>: https://github.com/acme/deploy
+    <span class="v">path</span>: apps/shop/prod
+    <span class="v">targetRevision</span>: main
+  <span class="v">destination</span>:                  <span class="c"># ☸️ where it goes</span>
+    <span class="v">server</span>: https://kubernetes.default.svc
+    <span class="v">namespace</span>: shop
+  <span class="v">syncPolicy</span>:
+    <span class="v">automated</span>:
+      <span class="v">prune</span>: <span class="n">true</span>      <span class="c"># 🧹 delete what Git no longer has</span>
+      <span class="v">selfHeal</span>: <span class="n">true</span>   <span class="c"># ♻️ undo manual changes</span></pre></div>
+    </div>
+
+    <div class="block reveal">
+      <h3 class="block-title">🛣️ What an internal developer platform gives every team</h3>
+      <div class="grid g3">
+        <div class="tool-box" style="background:var(--note-pink)"><h4>🧩 Templates</h4><p>“New service” button → repo, Dockerfile, pipeline, Helm chart — ready in minutes.</p></div>
+        <div class="tool-box" style="background:var(--note-yellow)"><h4>🛎️ Self-service infra</h4><p>Need a database or a queue? Ask the portal, not a ticket queue.</p></div>
+        <div class="tool-box" style="background:var(--note-green)"><h4>📚 Service catalog</h4><p>Who owns what, docs, dashboards, on-call — all in one place (e.g. Backstage).</p></div>
+        <div class="tool-box" style="background:var(--note-blue)"><h4>🔭 Built-in observability</h4><p>Logs, metrics, traces and alerts wired up from day one.</p></div>
+        <div class="tool-box" style="background:var(--note-pink)"><h4>🛡️ Secure by default</h4><p>Scanning, signing, secrets and policies already baked in.</p></div>
+        <div class="tool-box" style="background:var(--note-yellow)"><h4>🧭 Golden paths</h4><p>The easy way <b>is</b> the right way — but teams may step off the path when they really need to.</p></div>
+      </div>
+    </div>
+
+    <div class="grid g2 block">
+      <div class="card reveal"><h4>✅ Best practices</h4>
+        <ul class="checklist">
+          <li>Treat the platform as a <b>product</b>; developers are its customers</li>
+          <li>Start with the most painful, most common task — pave that first</li>
+          <li>Keep app code and deploy config in separate repos (or folders)</li>
+          <li>Never store plain secrets in Git — use sealed/external secrets</li>
+          <li>Promote between environments with PRs (dev → staging → prod)</li>
+          <li>Measure developer happiness & time-to-first-deploy</li>
+        </ul></div>
+      <div class="card alt reveal"><h4>🚫 Anti-patterns</h4>
+        <ul class="checklist no">
+          <li>A “golden cage”: no way to do anything the platform didn't foresee</li>
+          <li>Building a giant platform before talking to a single developer</li>
+          <li>Hand-fixing the cluster while GitOps is on (it will undo you!)</li>
+          <li>One mega-repo PR that changes 40 services at once</li>
+        </ul></div>
+    </div>
+
+    <div class="block reveal">
+      <h3 class="block-title">⚖️ Design decisions</h3>
+      <p class="decision-q">How do changes reach the cluster?</p>
+      <div class="decision">
+        <div class="simple"><h4>📤 Push from CI</h4><p>The pipeline runs <code>kubectl</code>/<code>helm</code> at the end. Simple, one tool, easy to start.</p><p class="when">Best for: few clusters, small teams</p></div>
+        <div class="or">or</div>
+        <div class="complex"><h4>📥 Pull with GitOps</h4><p>An agent in each cluster syncs from Git. Drift detection, easy audit, no cluster keys in CI.</p><p class="when">Best for: many clusters, many teams, compliance</p></div>
+      </div>
+      <p class="decision-q">Build a platform or buy one?</p>
+      <div class="decision">
+        <div class="simple"><h4>🛵 Use a PaaS</h4><p>Heroku-style platforms, Cloud Run, App Runner, Vercel: the platform is someone else's job.</p><p class="when">Best for: small & mid-size teams</p></div>
+        <div class="or">or</div>
+        <div class="complex"><h4>🏗️ Build an internal platform</h4><p>A platform team glues Kubernetes, GitOps, IaC and a portal into your own golden paths.</p><p class="when">Best for: many teams with special needs</p></div>
+      </div>
+    </div>
+
+    <div class="done-row"><button class="btn mark-done" data-ch="ch17">⭐ Mark chapter as done</button></div>
+  </div>
+</section>
+
+<!-- ================= CH 18 ================= -->
+<section class="chapter" id="ch18" data-num="18" data-short="Cloud costs (FinOps)" data-color="var(--yellow)" data-level="Expert">
+  <div class="wrap">
+    <div class="ch-head reveal">
+      <div class="ch-num" style="background:var(--yellow)">18</div>
+      <div><div class="kicker">Chapter eighteen</div><h2>Cloud Costs & FinOps: Every Server Has a Price Tag 💰 <span class="lvl-badge lvl-4">Expert</span></h2><p class="tag">The cloud is a taxi meter that never stops. Great teams watch it.</p></div>
+    </div>
+
+    <div class="grid g2 block">
+      <div class="sticky reveal"><h4>🧒 Like I'm 5</h4><p>Leaving every light 💡 and the TV on in an empty house all month makes a <b>huge</b> electricity bill. The cloud is the same: every server, disk and copy costs money <b>every hour</b> — even when nobody uses it. FinOps is turning off the lights in empty rooms, buying the right-size bulbs, and showing each family member their part of the bill.</p></div>
+      <div class="card reveal"><h4>💸 Why it's a DevOps topic</h4>
+        <p>In the cloud, <b>engineers spend the money</b>: one line of Terraform can cost thousands a month. So cost becomes an engineering metric, right next to speed and reliability.</p>
+        <p class="mt0">Bonus 🌱: less waste also means less electricity and a smaller carbon footprint.</p></div>
+    </div>
+
+    <div class="stage reveal" data-scene="cost">
+      <div class="stage-view"><span class="stage-tag">3D · Shrink the bill</span><span class="stage-hint">↔ drag to spin</span><div class="loading">✏️ sketching in 3D…</div><div class="stage-caption"></div></div>
+      <div class="stage-ui"></div>
+    </div>
+
+    <div class="block reveal">
+      <h3 class="block-title">🔁 The FinOps cycle</h3>
+      <div class="steps">
+        <div class="step"><span class="emo">🔦</span><h4>Inform</h4><p>Tag everything. Show each team its own bill and the cost per customer/order.</p></div>
+        <div class="step"><span class="emo">✂️</span><h4>Optimize</h4><p>Right-size, delete zombies, schedule, commit to discounts.</p></div>
+        <div class="step"><span class="emo">⚙️</span><h4>Operate</h4><p>Budgets, alerts and policies so savings stay saved. Then repeat.</p></div>
+      </div>
+    </div>
+
+    <div class="grid g2 block">
+      <div class="reveal">
+        <h4 class="hand" style="font-size:1.5rem;margin:0 0 8px">🏷️ Ways to pay for servers</h4>
+        <div class="table-scroll">
+          <table class="vs">
+            <tr><th>Model</th><th>Like…</th><th>Discount</th><th>Use for</th></tr>
+            <tr><td>🚕 On-demand</td><td>a taxi</td><td>none</td><td>new or unpredictable work</td></tr>
+            <tr><td>📅 Reserved / savings plan</td><td>a yearly train pass</td><td>up to ~70%</td><td>the steady baseline</td></tr>
+            <tr><td>🎟️ Spot / preemptible</td><td>standby airline seats</td><td>up to ~90%</td><td>batch jobs, CI, anything that can be interrupted</td></tr>
+            <tr><td>⚡ Serverless</td><td>paying per ride</td><td>pay per request</td><td>spiky or tiny workloads</td></tr>
+          </table>
+        </div>
+        <p class="hand muted">Typical mix: commit to the baseline, autoscale on-demand above it, and run batch work on spot.</p>
+      </div>
+      <div class="code reveal"><div class="bar"><i></i><i></i><i></i><span>cost.tf — tags & a budget alarm</span></div>
+<pre><span class="k">provider</span> <span class="s">"aws"</span> {
+  <span class="v">region</span> = <span class="s">"eu-west-1"</span>
+  <span class="v">default_tags</span> {              <span class="c"># 🏷️ on EVERY resource</span>
+    <span class="v">tags</span> = {
+      <span class="v">team</span>        = <span class="s">"checkout"</span>
+      <span class="v">environment</span> = var.env
+      <span class="v">cost_center</span> = <span class="s">"cc-1042"</span>
+    }
+  }
+}
+
+<span class="k">resource</span> <span class="s">"aws_budgets_budget"</span> <span class="s">"monthly"</span> {
+  <span class="v">budget_type</span>  = <span class="s">"COST"</span>
+  <span class="v">limit_amount</span> = <span class="s">"5000"</span>          <span class="c"># 💵 per month</span>
+  <span class="v">limit_unit</span>   = <span class="s">"USD"</span>
+  <span class="v">time_unit</span>    = <span class="s">"MONTHLY"</span>
+  <span class="v">notification</span> {
+    <span class="v">comparison_operator</span> = <span class="s">"GREATER_THAN"</span>
+    <span class="v">threshold</span>           = <span class="n">80</span>     <span class="c"># 🔔 at 80%</span>
+    <span class="v">threshold_type</span>      = <span class="s">"PERCENTAGE"</span>
+    <span class="v">notification_type</span>   = <span class="s">"FORECASTED"</span>
+    <span class="v">subscriber_email_addresses</span> = [<span class="s">"team@acme.dev"</span>]
+  }
+}</pre></div>
+    </div>
+
+    <div class="grid g2 block">
+      <div class="card reveal"><h4>👻 Common zombies (paying for nothing)</h4>
+        <ul class="checklist no">
+          <li>Disks left behind after a server was deleted</li>
+          <li>Years of old snapshots & backups nobody needs</li>
+          <li>Idle load balancers and unused public IPs</li>
+          <li>Test environments running all weekend</li>
+          <li>Logs kept forever in expensive “hot” storage</li>
+          <li>Surprise <b>data-transfer</b> (egress) fees between regions</li>
+        </ul></div>
+      <div class="card alt reveal"><h4>✅ Best practices</h4>
+        <ul class="checklist">
+          <li>Tag every resource: team, environment, service</li>
+          <li>Budgets with <b>forecast</b> alerts, not just “you already spent it”</li>
+          <li>Right-size monthly — most servers are 2× too big</li>
+          <li>Autoscale down at night; turn off dev outside work hours</li>
+          <li>Storage lifecycle rules: hot → cool → archive → delete</li>
+          <li>Track <b>unit cost</b> (cost per order/user), not just the total</li>
+          <li>Show cost in PRs (e.g. Infracost) before it's spent</li>
+        </ul></div>
+    </div>
+
+    <div class="block reveal">
+      <h3 class="block-title">⚖️ Design decisions</h3>
+      <p class="decision-q">Always-on servers or pay-per-use?</p>
+      <div class="decision">
+        <div class="simple"><h4>🖥️ Always-on containers/VMs</h4><p>Predictable bill, no cold starts. Cheaper when busy all day.</p><p class="when">Best for: steady, high traffic</p></div>
+        <div class="or">or</div>
+        <div class="complex"><h4>⚡ Serverless</h4><p>Costs zero when idle and scales instantly — but can get pricey at constant high volume, and has limits.</p><p class="when">Best for: spiky, event-driven or small workloads</p></div>
+      </div>
+      <p class="decision-q">Discounts: commit or stay flexible?</p>
+      <div class="decision">
+        <div class="simple"><h4>🚕 Stay on-demand</h4><p>Pay more per hour, but change anything anytime.</p><p class="when">Best for: young products still finding their shape</p></div>
+        <div class="or">or</div>
+        <div class="complex"><h4>📅 Commit 1–3 years</h4><p>Big discounts on the baseline you're sure you'll use — wasted money if you shrink.</p><p class="when">Best for: stable, well-understood usage</p></div>
+      </div>
+    </div>
+
+    <details class="deeper reveal"><summary>Go deeper: showback vs chargeback, and cost as an SLO</summary>
+      <p><b>Showback</b> shows each team what it spends; <b>chargeback</b> actually bills it to their budget. Start with showback — visibility alone often cuts waste noticeably.</p>
+      <p>Some teams set a <b>cost objective</b> next to their SLOs, e.g. “under $0.02 of cloud cost per order”. If a release makes unit cost jump, it's treated like a performance regression and investigated.</p>
+    </details>
+
+    <div class="done-row"><button class="btn mark-done" data-ch="ch18">⭐ Mark chapter as done</button></div>
+  </div>
+</section>
+
+<!-- ================= CH 19 ================= -->
+<section class="chapter" id="ch19" data-num="19" data-short="DevOps in production" data-color="var(--blue)" data-level="Expert">
+  <div class="wrap">
+    <div class="ch-head reveal">
+      <div class="ch-num" style="background:var(--blue);color:#fff">19</div>
+      <div><div class="kicker">Chapter nineteen</div><h2>DevOps in Real Production 🌍 <span class="lvl-badge lvl-4">Expert</span></h2><p class="tag">Putting it all together: a global app, a request's journey, and a day in the life.</p></div>
+    </div>
+
+    <div class="grid g2 block">
+      <div class="sticky reveal"><h4>🧒 Like I'm 5</h4><p>When you tap <b>“Buy”</b> 🛒 in a shopping app, your tap goes on a super-fast trip: it asks for directions, visits a nearby helper, waits in line at the right door, talks to the brain, writes in the big notebook… and comes back with “✅ Order placed!” — all <b>faster than a blink</b> 👀.</p></div>
+      <div class="card reveal"><h4>🧩 Every chapter, working together</h4><p>Git 🌳 holds the code → CI 🏭 tests it → CD 🚂 ships it as a container 🍱 onto Kubernetes ☸️ running on IaC-built 📜 cloud 🌥️ infrastructure, behind a load balancer 🌐 and next to well-guarded data 💾 → observability 🔭 watches it, DevSecOps 🛡️ guards it, canaries 🐤 roll it out, autoscaling 📈 handles the crowd, GitOps 🔄 keeps it in sync, FinOps 💰 keeps it affordable, and SRE 🎯 keeps it reliable.</p></div>
+    </div>
+
+    <figure class="sketch-card wide block reveal" style="margin-inline:0">
+      <svg class="sketch" viewBox="0 0 880 360" role="img" aria-label="Request journey: phone, DNS, CDN, load balancer, app pods, cache, database, queue">
+        <g class="rough">
+          <path d="M140 85 H250 M360 85 H470 M580 85 H690" class="sk-ink anim-dash" marker-end="url(#arr)"/>
+          <path d="M745 140 V215" class="sk-ink anim-dash" marker-end="url(#arr)"/>
+          <path d="M690 270 H580" class="sk-ink anim-dash" marker-end="url(#arr)"/>
+          <path d="M470 270 H360" class="sk-dash" marker-end="url(#arr)"/>
+          <path d="M720 322 C 600 352, 260 352, 145 318" class="sk-dash" marker-end="url(#arr)"/>
+          <circle cx="85" cy="85" r="52" class="f-pink"/><circle cx="305" cy="85" r="52" class="f-yellow"/><circle cx="525" cy="85" r="52" class="f-teal"/><circle cx="745" cy="85" r="52" class="f-orange"/>
+          <circle cx="745" cy="270" r="52" class="f-purple"/><circle cx="525" cy="270" r="52" class="f-sky"/><circle cx="305" cy="270" r="52" class="f-green"/><circle cx="85" cy="270" r="52" class="f-blue"/>
+          <g class="sk-thin"><circle cx="85" cy="85" r="52"/><circle cx="305" cy="85" r="52"/><circle cx="525" cy="85" r="52"/><circle cx="745" cy="85" r="52"/><circle cx="745" cy="270" r="52"/><circle cx="525" cy="270" r="52"/><circle cx="305" cy="270" r="52"/><circle cx="85" cy="270" r="52"/></g>
+        </g>
+        <g text-anchor="middle">
+          <text x="85" y="95" class="sk-t l">📱</text><text x="305" y="95" class="sk-t l">📖</text><text x="525" y="95" class="sk-t l">🌐</text><text x="745" y="95" class="sk-t l">⚖️</text>
+          <text x="745" y="280" class="sk-t l">☸️</text><text x="525" y="280" class="sk-t l">⚡</text><text x="305" y="280" class="sk-t l">🗄️</text><text x="85" y="280" class="sk-t l">📬</text>
+          <g class="sk-t s"><text x="85" y="22">1 · You tap Buy</text><text x="305" y="22">2 · DNS: name → address</text><text x="525" y="22">3 · CDN: nearby edge</text><text x="745" y="22">4 · Load balancer</text>
+          <text x="820" y="180" text-anchor="end">5 · App pods</text><text x="525" y="205">6 · Cache (fast memory)</text><text x="305" y="205">7 · Database</text><text x="85" y="205">8 · Queue → email ✉️</text></g>
+        </g>
+      </svg>
+      <figcaption>The journey of one “Buy” tap (usually well under a second)</figcaption>
+    </figure>
+
+    <div class="stage reveal" data-scene="prod">
+      <div class="stage-view"><span class="stage-tag">3D · Global production</span><span class="stage-hint">↔ drag to spin</span><div class="loading">✏️ sketching in 3D…</div><div class="stage-caption"></div></div>
+      <div class="stage-ui"></div>
+    </div>
+
+    <div class="prod-card reveal block">
+      <h4>A day in the life of a production team</h4>
+      <div class="story">
+        <div class="beat"><span class="t">09:30</span><span>☕ Stand-up. Dashboards are green; error budget 82% left → green light for releases.</span></div>
+        <div class="beat"><span class="t">10:15</span><span>🔀 Three PRs merged. CI ✅, images built and signed, GitOps updates staging.</span></div>
+        <div class="beat"><span class="t">11:00</span><span>🐤 Canary: 5% of users on v3.18. Latency and errors match v3.17 → automatic promotion to 100% by 11:40.</span></div>
+        <div class="beat"><span class="t">14:30</span><span>📈 A TV ad airs; traffic ×5. Autoscalers add pods and nodes. Nobody touches anything.</span></div>
+        <div class="beat"><span class="t">16:00</span><span>🧪 Game day: the team kills a database replica on purpose. Failover takes 22s. Runbook updated.</span></div>
+        <div class="beat"><span class="t">02:13</span><span>📟 Page: a region's payment provider is slow. Traffic shifts to another provider via feature flag. Postmortem tomorrow, blameless.</span></div>
+      </div>
+    </div>
+
+    <div class="block reveal">
+      <h3 class="block-title">🧯 Disaster recovery strategies</h3>
+      <p class="mt0"><b>RTO</b> = how long can we be down? ⏱️ · <b>RPO</b> = how much data can we lose? 💾</p>
+      <div class="table-scroll">
+        <table class="vs">
+          <tr><th>Strategy</th><th>What it is</th><th>RTO / RPO</th><th>Cost</th></tr>
+          <tr><td>💾 Backup & restore</td><td>Back up data to another region; rebuild everything from IaC if disaster strikes</td><td>hours / hours</td><td>$</td></tr>
+          <tr><td>🕯️ Pilot light</td><td>Data replicated; core pieces switched off but ready to scale up</td><td>tens of minutes / minutes</td><td>$$</td></tr>
+          <tr><td>🔥 Warm standby</td><td>A smaller, always-running copy in another region</td><td>minutes / seconds</td><td>$$$</td></tr>
+          <tr><td>🌍 Active-active</td><td>Full copies in several regions all serving users</td><td>~zero / ~zero</td><td>$$$$</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="grid g2 block">
+      <div class="card reveal"><h4>🚀 Production-readiness checklist</h4>
+        <ul class="checklist">
+          <li>Runs as 2+ replicas across zones, autoscaling configured</li>
+          <li>Health checks, timeouts and graceful shutdown</li>
+          <li>Dashboards + SLOs + alerts with runbooks</li>
+          <li>Logs, metrics & traces with correlation IDs</li>
+          <li>Secrets in a vault; least-privilege access</li>
+          <li>Backups tested by actually restoring them</li>
+          <li>Rollback tested; deploys via pipeline only</li>
+          <li>Load tested above expected peak</li>
+          <li>Owner & on-call rotation defined</li>
+        </ul></div>
+      <div class="card alt reveal"><h4>🛍️ Story: surviving Black Friday</h4>
+        <p><b>6 weeks before:</b> load tests at 3× last year's peak find a slow database query → fixed + cache added.</p>
+        <p><b>1 week before:</b> code freeze for risky changes; capacity pre-warmed; chaos test of a zone failure.</p>
+        <p><b>The day:</b> traffic ×8. Autoscaling goes from 40 → 260 pods. A recommendations service struggles → feature flag turns it off (graceful degradation); checkout never slows.</p>
+        <p class="mt0"><b>After:</b> scale back down, blameless review, three improvements for next year. 🎉</p></div>
+    </div>
+
+    <div class="done-row"><button class="btn mark-done" data-ch="ch19">⭐ Mark chapter as done</button></div>
+  </div>
+</section>
+
+<!-- ================= CH 20 ================= -->
+<section class="chapter" id="ch20" data-num="20" data-short="Best practices & design" data-color="var(--pink)" data-level="Expert">
+  <div class="wrap">
+    <div class="ch-head reveal">
+      <div class="ch-num" style="background:var(--pink);color:#fff">20</div>
+      <div><div class="kicker">Chapter twenty</div><h2>Best Practices & Big Design Decisions 🏆 <span class="lvl-badge lvl-4">Expert</span></h2><p class="tag">How great teams measure themselves, choose wisely, and keep climbing.</p></div>
+    </div>
+
+    <div class="grid g2 block">
+      <div class="sticky green reveal"><h4>🧒 Like I'm 5</h4><p>Getting great at DevOps is like getting great at a sport ⚽: practice <b>small things every day</b>, keep score 📊, learn from every lost match (without blaming teammates!), and climb one step at a time.</p></div>
+      <div class="card reveal"><h4>🧗 Climb the staircase</h4><p>Nobody jumps from “manual deploys on Friday night” to “elite” in one go. Each step makes the next one possible. Use the 3D model to climb!</p></div>
+    </div>
+
+    <div class="stage reveal" data-scene="practices">
+      <div class="stage-view"><span class="stage-tag">3D · Maturity staircase</span><span class="stage-hint">↔ drag to spin</span><div class="loading">✏️ sketching in 3D…</div><div class="stage-caption"></div></div>
+      <div class="stage-ui"></div>
+    </div>
+
+    <div class="block reveal">
+      <h3 class="block-title">📊 Keep score: the 4 DORA metrics</h3>
+      <div class="grid g4">
+        <div class="tool-box" style="background:var(--note-green)"><h4>🚀 Deployment frequency</h4><p>How often you ship to production.</p><p class="mt0"><b>Elite:</b> on demand, many times a day</p></div>
+        <div class="tool-box" style="background:var(--note-yellow)"><h4>⏱️ Lead time for changes</h4><p>Commit → running in production.</p><p class="mt0"><b>Elite:</b> under a day</p></div>
+        <div class="tool-box" style="background:var(--note-pink)"><h4>💥 Change failure rate</h4><p>% of deploys that cause a problem.</p><p class="mt0"><b>Elite:</b> low (single-digit to ~15%)</p></div>
+        <div class="tool-box" style="background:var(--note-blue)"><h4>🩹 Time to restore</h4><p>How fast you recover from a failure.</p><p class="mt0"><b>Elite:</b> under an hour</p></div>
+      </div>
+      <p class="hand muted center">Speed (first two) and stability (last two) go <b>together</b> — elite teams are faster <i>and</i> safer.</p>
+    </div>
+
+    <div class="block reveal">
+      <h3 class="block-title">📏 The golden rules</h3>
+      <div class="grid g4">
+        <div class="sticky"><h4>1. Small batches</h4><p>Tiny changes, shipped often.</p></div>
+        <div class="sticky pink"><h4>2. Automate it</h4><p>Done twice? Script it.</p></div>
+        <div class="sticky blue"><h4>3. Everything as code</h4><p>App, infra, config, policies, dashboards.</p></div>
+        <div class="sticky green"><h4>4. Fast feedback</h4><p>Know in minutes, not weeks.</p></div>
+        <div class="sticky green"><h4>5. You build it, you run it</h4><p>Teams own their services.</p></div>
+        <div class="sticky"><h4>6. Measure</h4><p>DORA + SLOs, not gut feeling.</p></div>
+        <div class="sticky pink"><h4>7. Blameless</h4><p>Fix systems, not people.</p></div>
+        <div class="sticky blue"><h4>8. Secure by default</h4><p>Guards in every step.</p></div>
+      </div>
+    </div>
+
+    <div class="block reveal">
+      <h3 class="block-title">⚖️ Big design decisions (simple → complex)</h3>
+      <p class="decision-q">One region or many?</p>
+      <div class="decision">
+        <div class="simple"><h4>📍 Single region, multi-zone</h4><p>Survives a data-center failure; simple data handling; much cheaper.</p><p class="when">Best for: the vast majority of apps</p></div>
+        <div class="or">or</div>
+        <div class="complex"><h4>🌍 Multi-region</h4><p>Survives a whole region outage, lower latency worldwide — but data replication & consistency get hard, costs climb.</p><p class="when">Best for: global apps with strict uptime or data-residency needs</p></div>
+      </div>
+      <p class="decision-q">Run it yourself or use managed services?</p>
+      <div class="decision">
+        <div class="simple"><h4>🛎️ Managed</h4><p>Managed databases, queues, Kubernetes. You pay more per unit but your team focuses on the product.</p><p class="when">Best for: most teams (people are expensive!)</p></div>
+        <div class="or">or</div>
+        <div class="complex"><h4>🔧 Self-managed</h4><p>Full control & possibly cheaper at huge scale — but you own upgrades, backups, 3 AM pages.</p><p class="when">Best for: special needs, very large scale, strong ops team</p></div>
+      </div>
+      <p class="decision-q">How do developers get infrastructure?</p>
+      <div class="decision">
+        <div class="simple"><h4>🎫 Tickets to an ops team</h4><p>Simple to start, but becomes a queue & bottleneck as you grow.</p><p class="when">OK for: very small companies</p></div>
+        <div class="or">or</div>
+        <div class="complex"><h4>🛣️ Internal developer platform</h4><p>A platform team builds “golden paths”: templates + self-service (new service with CI/CD, monitoring & security in minutes).</p><p class="when">Best for: many teams (platform engineering — see Chapter 17)</p></div>
+      </div>
+    </div>
+
+    <div class="grid g2 block">
+      <div class="card reveal"><h4>🧰 Starter stack (small team)</h4>
+        <p>🌳 GitHub · 🤖 GitHub Actions · 🍱 Docker · 🛵 a managed container platform (Cloud Run / App Runner / ECS) · 🗄️ managed Postgres · 📜 Terraform · 🔭 a hosted monitoring tool · 🚩 simple feature flags</p>
+        <p class="hand muted">Boring, managed, cheap to run. 👍</p></div>
+      <div class="card alt reveal"><h4>🏗️ Scale-up stack (many teams)</h4>
+        <p>☸️ Managed Kubernetes · 🔄 Argo CD (GitOps) · 📦 Helm · 📜 Terraform modules + policy-as-code · 🔭 OpenTelemetry + Prometheus + Grafana · 🔐 Vault · 🛡️ image signing · 🛣️ internal developer portal</p>
+        <p class="hand muted">Powerful — needs a platform team. 💪</p></div>
+    </div>
+
+    <div class="grid g2 block">
+      <div class="card reveal"><h4>🚫 Anti-patterns to avoid</h4>
+        <ul class="checklist no">
+          <li>A separate “DevOps team” that becomes the new wall</li>
+          <li>Hero culture: one person who “knows how prod works”</li>
+          <li>Snowflake servers configured by hand</li>
+          <li>Hundreds of noisy alerts nobody reads</li>
+          <li>Big-bang releases & long-lived branches</li>
+          <li>Buying tools before fixing how people work</li>
+          <li>Security only at the end; blame after incidents</li>
+        </ul></div>
+      <div class="card alt reveal"><h4>🔮 What's next: AI & MLOps</h4>
+        <p><b>MLOps</b> = DevOps for machine-learning models: version the <b>data</b> and models (not just code), test model quality in CI, deploy models with canaries, and monitor for <b>drift</b> when the real world changes.</p>
+        <p class="mt0"><b>AI in DevOps</b>: assistants that write pipelines & IaC, summarize incidents, spot anomalies in metrics and suggest fixes. Same rules apply: review the change, test it, ship small, watch the dashboards. 🤖✅</p>
+        <p class="hand muted">Cost tips moved to their own chapter → <a href="#ch18">Chapter 18 💰</a></p></div>
+    </div>
+
+    <div class="done-row"><button class="btn mark-done" data-ch="ch20">⭐ Mark chapter as done</button></div>
+  </div>
+</section>
+
+<!-- ================= BONUS ================= -->
+<section class="chapter" id="bonus">
+  <div class="wrap">
+    <div class="ch-head reveal">
+      <div class="ch-num" style="background:var(--yellow)">🎁</div>
+      <div><div class="kicker">Bonus pages</div><h2>Toolbox, Roadmap, Glossary & Final Quiz</h2><p class="tag">Everything you need to keep going.</p></div>
+    </div>
+
+    <div class="block reveal">
+      <h3 class="block-title">🧰 The DevOps toolbox map</h3>
+      <div class="tools">
+        <div class="tool-box" style="background:var(--note-pink)"><h4>📝 Plan</h4><div class="pill-row"><span class="pill">Jira</span><span class="pill">Linear</span><span class="pill">GitHub Issues</span></div></div>
+        <div class="tool-box" style="background:var(--note-yellow)"><h4>🌳 Code</h4><div class="pill-row"><span class="pill">Git</span><span class="pill">GitHub</span><span class="pill">GitLab</span><span class="pill">Bitbucket</span></div></div>
+        <div class="tool-box" style="background:var(--note-green)"><h4>🏭 CI / CD</h4><div class="pill-row"><span class="pill">GitHub Actions</span><span class="pill">GitLab CI</span><span class="pill">Jenkins</span><span class="pill">CircleCI</span><span class="pill">Argo CD</span><span class="pill">Flux</span></div></div>
+        <div class="tool-box" style="background:var(--note-blue)"><h4>🍱 Package</h4><div class="pill-row"><span class="pill">Docker</span><span class="pill">Podman</span><span class="pill">Buildpacks</span><span class="pill">Harbor</span><span class="pill">Artifactory</span></div></div>
+        <div class="tool-box" style="background:var(--note-pink)"><h4>☸️ Run</h4><div class="pill-row"><span class="pill">Kubernetes</span><span class="pill">Helm</span><span class="pill">Kustomize</span><span class="pill">ECS</span><span class="pill">Cloud Run</span><span class="pill">Nomad</span></div></div>
+        <div class="tool-box" style="background:var(--note-yellow)"><h4>📜 Infra as code</h4><div class="pill-row"><span class="pill">Terraform</span><span class="pill">OpenTofu</span><span class="pill">Pulumi</span><span class="pill">CloudFormation</span><span class="pill">Ansible</span></div></div>
+        <div class="tool-box" style="background:var(--note-green)"><h4>☁️ Cloud</h4><div class="pill-row"><span class="pill">AWS</span><span class="pill">Azure</span><span class="pill">Google Cloud</span><span class="pill">DigitalOcean</span></div></div>
+        <div class="tool-box" style="background:var(--note-blue)"><h4>🔭 Observe</h4><div class="pill-row"><span class="pill">Prometheus</span><span class="pill">Grafana</span><span class="pill">Loki</span><span class="pill">ELK</span><span class="pill">Jaeger</span><span class="pill">OpenTelemetry</span><span class="pill">Datadog</span></div></div>
+        <div class="tool-box" style="background:var(--note-pink)"><h4>🛡️ Secure</h4><div class="pill-row"><span class="pill">Trivy</span><span class="pill">Snyk</span><span class="pill">Gitleaks</span><span class="pill">Vault</span><span class="pill">SonarQube</span><span class="pill">OPA</span></div></div>
+        <div class="tool-box" style="background:var(--note-yellow)"><h4>🚒 Respond</h4><div class="pill-row"><span class="pill">PagerDuty</span><span class="pill">Opsgenie</span><span class="pill">Statuspage</span><span class="pill">incident.io</span></div></div>
+      </div>
+      <p class="hand muted center">Tools change every year. The ideas in this book don't. 🧠</p>
+    </div>
+
+    <div class="block reveal">
+      <h3 class="block-title">🧭 Learning roadmap (hands-on!)</h3>
+      <div class="steps">
+        <div class="step"><span class="emo">🐧</span><h4>Linux & terminal</h4><p>Files, processes, permissions, SSH, a little Bash.</p></div>
+        <div class="step"><span class="emo">🌐</span><h4>Networking basics</h4><p>IP, DNS, HTTP(S), ports, load balancers.</p></div>
+        <div class="step"><span class="emo">🌳</span><h4>Git</h4><p>Branch, commit, PR, merge — every day.</p></div>
+        <div class="step"><span class="emo">🐍</span><h4>A scripting language</h4><p>Python or Go to automate things.</p></div>
+        <div class="step"><span class="emo">🏭</span><h4>CI/CD</h4><p>Build a pipeline for a small app.</p></div>
+        <div class="step"><span class="emo">🍱</span><h4>Docker</h4><p>Containerize that app.</p></div>
+        <div class="step"><span class="emo">☁️</span><h4>One cloud</h4><p>Deploy it; learn IAM & networking.</p></div>
+        <div class="step"><span class="emo">📜</span><h4>Terraform</h4><p>Rebuild the infra as code.</p></div>
+        <div class="step"><span class="emo">☸️</span><h4>Kubernetes</h4><p>Run it on a cluster with GitOps.</p></div>
+        <div class="step"><span class="emo">🔭</span><h4>Observe & secure</h4><p>Dashboards, alerts, scanners, SLOs.</p></div>
+      </div>
+    </div>
+
+    <div class="block reveal">
+      <h3 class="block-title">📖 Glossary</h3>
+      <input class="search" id="glossSearch" type="search" placeholder="🔎 Search a word… (e.g. canary, pod, SLO)" aria-label="Search glossary">
+      <div class="gloss" id="gloss"></div>
+    </div>
+
+    <div class="block reveal" id="quiz">
+      <h3 class="block-title">🧠 Final quiz — are you a DevOps wizard? 🧙</h3>
+      <div id="quizBox"></div>
+      <div class="scoreboard"><span class="btn purple" id="score">Score: 0 / 17</span></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="hand" style="font-size:2rem;margin:0">🎉 You made it to the end of the doodle book!</p>
+    <p>Now go build something, break it on purpose, and fix it with a pipeline. ♾️</p>
+    <p class="muted">Made with ✏️ doodles, 🎨 colors and a sprinkle of 3D · <a href="#top">Back to top ↑</a></p>
+  </div>
+</footer>
+
+<button class="btn purple to-top" id="toTop" type="button" aria-label="Back to top">↑</button>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="js/kit.js"></script>
+<script src="js/env.js"></script>
+<script src="js/scenes.js"></script>
+<script src="js/scenes-more.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

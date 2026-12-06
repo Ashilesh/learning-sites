@@ -44,6 +44,8 @@ IOT/                IoT Sketchbook (single page + css/ + js/, three.js r128 from
 AI/                 The AI Sketchbook (single page + css/ + js/, 21 chapters). Home link is a dashed .home-link first in header.top.
 AWS/                Cloud Sketchbook, about AWS (single page, hash-routed; chapters live in js/content-*.js as CHAPTERS).
                     Home link is a dashed .home-link first in .top-in.
+Devops/             DevOps Doodle Book (single page + css/ + js/, 20 chapters + bonus, three.js r128 from a CDN).
+                    Home link is a dashed .home-link first in .topbar-in.
 <TOPIC>/            ← new sub-sites go in their own top-level folder
 ```
 

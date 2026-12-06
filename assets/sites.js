@@ -410,5 +410,21 @@ window.SITES = [
     minutes: 230,
   },
 
+  {
+    id: "devops-doodle-book",
+    title: "DevOps Doodle Book",
+    path: "Devops/index.html",
+    category: "cloud",
+    topic: "DevOps",
+    format: "Interactive guide · 20 chapters",
+    description:
+      "DevOps from zero to production, doodled: the wall of confusion, Linux and networking, Git, CI/CD, containers, Kubernetes, infrastructure as code, " +
+      "observability, DevSecOps, deployment strategies, scaling, SRE, GitOps and FinOps. A 3D toy in every chapter, real production stories and a final quiz.",
+    tags: ["devops", "beginners", "linux", "networking", "git", "version control", "ci", "cd", "ci/cd", "continuous integration", "continuous delivery", "pipelines", "docker", "containers", "kubernetes", "k8s", "infrastructure as code", "terraform", "cloud", "microservices", "databases", "backups", "monitoring", "observability", "logs", "metrics", "tracing", "devsecops", "security", "deployment", "blue-green", "canary", "scaling", "performance", "sre", "slo", "error budget", "incidents", "gitops", "platform engineering", "finops", "cost", "dora metrics", "glossary", "quiz", "3d"],
+    added: "2026-12-06",
+    minutes: 240,
+    spine: "DevOps",
+  },
+
   // ↓↓↓ ADD NEW SITES HERE ↓↓↓
 ];
