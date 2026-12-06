@@ -36,12 +36,11 @@
       this.setTouch(!coarse);
     }
 
-    // ---------- look: realistic (PBR + shadows) or sketch (toon) ----------
+    // ---------- look: cartoon island (cel shading + shadows, K.real) or sketch (toon + ink) ----------
     _applyStyle() {
       const r = this.r;
       r.outputEncoding = K.real ? T.sRGBEncoding : T.LinearEncoding;
-      r.toneMapping = K.real ? T.ACESFilmicToneMapping : T.NoToneMapping;
-      r.toneMappingExposure = 0.95;
+      r.toneMapping = T.NoToneMapping;
       r.shadowMap.enabled = K.real;
       r.shadowMap.type = T.PCFSoftShadowMap;
       r.shadowMap.needsUpdate = true;
@@ -59,25 +58,12 @@
       this._applyStyle();
       if (this.host && this.def) this.mount(this.host, this.def, Object.assign({}, this.opts, { start: Math.max(0, this.i | 0) }));
     }
-    _lights(sc, def) {
-      if (!K.real) {
-        sc.add(new T.AmbientLight(0xffffff, 0.5));
-        const dl = new T.DirectionalLight(0xffffff, 0.6); dl.position.set(4, 10, 7); sc.add(dl);
-        const fl = new T.DirectionalLight(0xffffff, 0.15); fl.position.set(-6, 3, -5); sc.add(fl);
-        return;
-      }
-      const env = this._env();
-      sc.environment = env;
-      sc.add(new T.HemisphereLight(0xf2f5ff, K.dark ? 0x20253f : 0xcdbfa3, env ? 0.12 : 0.6));
-      const key = new T.DirectionalLight(0xfff2df, env ? 2.3 : 2.4);
-      key.position.set(6, 14, 8); key.castShadow = true;
-      const gd = Array.isArray(def.ground) ? def.ground : [20, 12], S = Math.max(gd[0], gd[1]) / 2 + 3;
-      Object.assign(key.shadow.camera, { left: -S, right: S, top: S, bottom: -S, near: 1, far: 60 });
-      key.shadow.camera.updateProjectionMatrix();
-      const ms = coarse ? 1024 : 2048; key.shadow.mapSize.set(ms, ms);
-      key.shadow.bias = -0.0004; key.shadow.normalBias = 0.025;
-      sc.add(key);
-      const fill = new T.DirectionalLight(0xdbe5ff, 0.35); fill.position.set(-7, 5, -6); sc.add(fill);
+    // the sketch look lights itself here; the cartoon look's sun and sky lights come with its world (world.js)
+    _lights(sc) {
+      if (K.real) { sc.environment = this._env(); return; } // reflections for the few PBR materials (screens, globe, planets)
+      sc.add(new T.AmbientLight(0xffffff, 0.5));
+      const dl = new T.DirectionalLight(0xffffff, 0.6); dl.position.set(4, 10, 7); sc.add(dl);
+      const fl = new T.DirectionalLight(0xffffff, 0.15); fl.position.set(-6, 3, -5); sc.add(fl);
     }
 
     setTouch(on) {
@@ -101,7 +87,7 @@
             <button type="button" data-a="zout" aria-label="Zoom out" title="Zoom out">－</button>
             <button type="button" data-a="reset" aria-label="Reset view" title="Reset view">⟲</button>
             <button type="button" data-a="touch" class="only-touch" aria-label="Rotate with finger" title="Turn on finger-rotate">✋</button>
-            <button type="button" data-a="style" aria-label="${K.real ? 'Switch to sketch look' : 'Switch to realistic look'}" title="${K.real ? 'Switch to sketch look' : 'Switch to realistic look'}">${K.real ? '✏️' : '📷'}</button>
+            <button type="button" data-a="style" aria-label="${K.real ? 'Switch to sketch look' : 'Switch to cartoon island look'}" title="${K.real ? 'Switch to sketch look' : 'Switch to cartoon island look'}">${K.real ? '✏️' : '🏝️'}</button>
             <button type="button" data-a="full" aria-label="Big screen" title="Big screen">⛶</button>
           </div>
           <div class="stage-hint">${coarse ? '✋ tap the hand, then drag to spin' : '🖱️ drag to spin the model'}</div>
@@ -154,9 +140,12 @@
 
       // scene
       const sc = (this.scene = new T.Scene());
-      this._lights(sc, def);
-      if (def.ground !== false) { this.ground = K.ground(...(def.ground || [20, 12])); sc.add(this.ground); }
+      this._lights(sc);
+      if (K.real && K.world) {
+        try { this.worldFx = K.world(sc, def); this.ground = this.worldFx.ground; } catch (e) { console.error('world build failed', e); this.worldFx = null; }
+      } else if (def.ground !== false) { this.ground = K.ground(...(def.ground || [20, 12])); sc.add(this.ground); }
       try { this.world = def.build(this) || {}; } catch (e) { console.error('scene build failed', e); this.world = {}; }
+      if (this.worldFx && this.worldFx.decorate) { try { this.worldFx.decorate(sc); } catch (e) { console.warn('lawn decoration failed', e); } }
 
       this.io.observe(host); this.ro.observe(this.ui.view);
       this.resize();
@@ -176,7 +165,7 @@
         K.dispose(this.scene);
         this.scene = null;
       }
-      this.ticks.clear(); this.ground = null; this.world = null;
+      this.ticks.clear(); this.ground = null; this.world = null; this.worldFx = null;
       if (this.host) { this.io.unobserve(this.host); this.ro.disconnect(); this.ro = new ResizeObserver(() => this.resize()); }
       if (this.host && this.host.classList.contains('full')) { this.host.classList.remove('full'); document.body.classList.remove('stage-open'); }
       this.host = null; this.ui = null; this.running = false; this.token = null;
@@ -277,7 +266,7 @@
         });
       };
       s.label = (text, at, o = {}) => { const l = K.label(text, o); l.position.copy(V(at)); return s.add(l); };
-      s.log = (html, color) => st._log(html, color);
+      s.log = (html, color) => { if (s.alive) st._log(html, color); }; // a finished step must not write into the next one's log
       s.loop = async (fn, gap = 0.6) => { while (s.alive) { await fn(); if (!s.alive) break; await s.sleep(gap); } };
       s.cable = (a, b, o) => s.add(K.cable(a, b, o));
       s.grow = (cable, dur = 0.8) => {
@@ -411,6 +400,7 @@
       this.ticks.forEach(f => f(t, dt));
       if (this.ctx) this.ctx.frames.forEach(f => f(t, dt));
       if (this.def && this.def.tick) this.def.tick(t, dt, this.world);
+      if (this.worldFx) { try { this.worldFx.update(t, dt, this.cam, this.ctrl.target); } catch (e) { console.warn(e); this.worldFx = null; } }
       if (this.auto && this.def.steps && this.ui) {
         const dur = (this.def.steps[this.i].dur || this.def.dur || 10);
         const el = t - this.stepT0;
@@ -439,6 +429,7 @@
     _hint(show) { if (this.ui) this.ui.hint.classList.toggle('gone', !show); }
     _retheme() {
       if (!this.scene) return;
+      if (this.worldFx) this.worldFx.mood(K.dark);
       this.scene.traverse(o => { if (o.userData.retheme) o.userData.retheme(); });
     }
   }

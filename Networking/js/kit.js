@@ -1,7 +1,8 @@
 /* =========================================================
    K — a tiny 3D toolkit on top of three.js (r147)
-   Two looks: "real" (PBR materials, rounded edges, detailed
-   devices, shadows) and "sketch" (toon shading + ink outlines).
+   Two looks: "cartoon" (K.real: bright cel-shaded colours,
+   rounded detailed devices, shadows, on a sunny island built
+   by world.js) and "sketch" (toon shading + ink outlines).
    ========================================================= */
 (function () {
   'use strict';
@@ -23,7 +24,7 @@
   K.css = n => (typeof n === 'string' ? n : '#' + (n >>> 0).toString(16).padStart(6, '0'));
   K.dark = false;
 
-  // ---------- look: realistic (default) or sketch ----------
+  // ---------- look: cartoon (default, flag K.real) or sketch ----------
   K.real = (function () { try { return localStorage.getItem('ns-style') !== 'sketch'; } catch (e) { return true; } })();
   K.onStyle = [];
   const colorMode = () => { if (T.ColorManagement) T.ColorManagement.legacyMode = !K.real; };
@@ -43,31 +44,71 @@
   };
 
   // ---------- toon materials ----------
-  const grad = new T.DataTexture(new Uint8Array([105, 105, 105, 255, 185, 185, 185, 255, 255, 255, 255, 255]), 3, 1, T.RGBAFormat);
-  grad.minFilter = grad.magFilter = T.NearestFilter; grad.generateMipmaps = false; grad.needsUpdate = true;
+  // a toon ramp: how much of the sun reaches a face, from facing away (left) to facing it (right)
+  const ramp = vals => {
+    const t = new T.DataTexture(new Uint8Array(vals.flatMap(v => [v, v, v, 255])), vals.length, 1, T.RGBAFormat);
+    t.minFilter = t.magFilter = T.NearestFilter; t.generateMipmaps = false; t.needsUpdate = true;
+    return t;
+  };
+  const grad = ramp([105, 185, 255]);       // sketch: three hard bands
+  const cgrad = ramp([70, 128, 200, 255]);   // cartoon: four friendly bands
+  // cartoon rim light: a soft, sky-tinted glow along the edges of toon-shaded things. It only
+  // switches on when a hemisphere light is in the scene, i.e. in the cartoon look.
+  if (T.ShaderLib && T.ShaderLib.toon && T.ShaderLib.toon.fragmentShader.indexOf('#include <output_fragment>') >= 0) {
+    T.ShaderLib.toon.fragmentShader = T.ShaderLib.toon.fragmentShader.replace('#include <output_fragment>', [
+      '#if NUM_HEMI_LIGHTS > 0',
+      '  float rimF = 1.0 - saturate( dot( normal, normalize( vViewPosition ) ) );',
+      '  outgoingLight += hemisphereLights[ 0 ].skyColor * diffuseColor.rgb * smoothstep( 0.6, 0.95, rimF ) * 0.12;',
+      '#endif',
+      '#include <output_fragment>'].join('\n'));
+  }
+  K.toonMat = (o = {}) => {
+    const m = new T.MeshToonMaterial({ color: o.color ?? 0xffffff, gradientMap: K.real ? cgrad : grad });
+    if (o.map) m.map = o.map;
+    if (o.emissive != null) { m.emissive = new T.Color(o.emissive); m.emissiveIntensity = o.ei ?? 1; }
+    if (o.flat) m.flatShading = true;
+    if (o.side) m.side = o.side;
+    if (o.alphaTest) m.alphaTest = o.alphaTest;
+    if (o.opacity != null && o.opacity < 1) { m.transparent = true; m.opacity = o.opacity; m.depthWrite = false; }
+    return m;
+  };
 
-  // surface finishes for the realistic look: [roughness, metalness]
-  K.envI = 0.5; // how strongly the studio reflections show
-  const FIN = { plastic: [0.42, 0], gloss: [0.2, 0], matte: [0.88, 0], satin: [0.45, 0.35], metal: [0.3, 0.85], glass: [0.05, 0.25], rubber: [0.9, 0], paper: [0.95, 0] };
+  K.envI = 0.5; // reflection strength for the few PBR materials chapters make themselves (globe, planets)
+
+  // finishes still tune the colour a little in the cartoon look (metal reads lighter, glass bluer)
   const autoFin = c => (c === C.steel ? 'metal' : c === C.grey ? 'satin' : c === C.brown || c === C.green ? 'matte' : 'plastic');
-  // real things are rarely 100% saturated: soften the candy palette a little (luminance kept)
+  const mix = (a, b, k) => {
+    const f = s => [(a >> s) & 255, (b >> s) & 255];
+    const ch = s => { const [x, y] = f(s); return Math.round(x + (y - x) * k); };
+    return (ch(16) << 16) | (ch(8) << 8) | ch(0);
+  };
+  // cartoon colour: a touch more saturated, and nothing near-black (darks lift towards a friendly slate)
   K.grade = c => {
     if (typeof c !== 'number') return c;
-    let r = ((c >> 16) & 255) / 255, g = ((c >> 8) & 255) / 255, b = (c & 255) / 255;
-    const L = 0.2126 * r + 0.7152 * g + 0.0722 * b, k = 0.72, f = v => Math.round(Math.min(1, Math.max(0, (L + (v - L) * k) * 0.97)) * 255);
-    return (f(r) << 16) | (f(g) << 8) | f(b);
+    const r = ((c >> 16) & 255) / 255, g = ((c >> 8) & 255) / 255, b = (c & 255) / 255;
+    const mx = Math.max(r, g, b), mn = Math.min(r, g, b), L = (mx + mn) / 2, d = mx - mn;
+    let h = 0, s = 0;
+    if (d > 1e-6) {
+      s = L > 0.5 ? d / (2 - mx - mn) : d / (mx + mn);
+      h = (mx === r ? (g - b) / d + (g < b ? 6 : 0) : mx === g ? (b - r) / d + 2 : (r - g) / d + 4) / 6;
+    }
+    s = Math.min(1, s * 1.12);
+    const l = 0.17 + L * 0.83, q = l < 0.5 ? l * (1 + s) : l + s - l * s, p = 2 * l - q;
+    const f = t => { t = (t + 1) % 1; return t < 1 / 6 ? p + (q - p) * 6 * t : t < 1 / 2 ? q : t < 2 / 3 ? p + (q - p) * (2 / 3 - t) * 6 : p; };
+    const to = v => Math.round(Math.min(1, Math.max(0, v)) * 255);
+    return (to(f(h + 1 / 3)) << 16) | (to(f(h)) << 8) | to(f(h - 1 / 3));
   };
   const mcache = new Map();
   K.mat = (color, o = {}) => {
     const fin = K.real && !o.basic ? o.finish || autoFin(color) : '';
-    const key = [K.real ? 'R' : 'T', color, o.opacity ?? 1, o.basic ? 'b' : 't', o.side || 0, fin, o.rough ?? '', o.metal ?? '', o.emissive ?? '', o.ei ?? '', o.raw ? 'raw' : ''].join('|');
+    const key = [K.real ? 'R' : 'T', color, o.opacity ?? 1, o.basic ? 'b' : 't', o.side || 0, fin, o.emissive ?? '', o.ei ?? ''].join('|');
     if (!o.fresh && mcache.has(key)) return mcache.get(key);
     let m;
     if (o.basic) { m = new T.MeshBasicMaterial({ color }); m.toneMapped = !K.real; }
     else if (K.real) {
-      const f = FIN[fin] || FIN.plastic;
-      m = new T.MeshStandardMaterial({ color: o.raw ? color : K.grade(color), roughness: o.rough ?? f[0], metalness: o.metal ?? f[1], envMapIntensity: K.envI });
-      if (o.emissive != null) { m.emissive = new T.Color(o.emissive === true ? color : o.emissive); m.emissiveIntensity = o.ei ?? 0.8; }
+      const col = K.grade(fin === 'metal' ? mix(color, 0xffffff, 0.22) : fin === 'glass' ? mix(color, 0x5b8fd9, 0.3) : color);
+      m = K.toonMat({ color: col });
+      if (o.emissive != null) { m.emissive = new T.Color(o.emissive === true ? col : o.emissive); m.emissiveIntensity = o.ei ?? 0.8; }
     } else m = new T.MeshToonMaterial({ color, gradientMap: grad });
     if (o.opacity != null && o.opacity < 1) { m.transparent = true; m.opacity = o.opacity; m.depthWrite = false; }
     if (o.side) m.side = o.side;
@@ -188,7 +229,7 @@
   K.label = (text, o = {}) => {
     const cv = document.createElement('canvas');
     const ctx = cv.getContext('2d');
-    const mat = new T.SpriteMaterial({ transparent: true, depthTest: !!o.depthTest, depthWrite: false, toneMapped: false });
+    const mat = new T.SpriteMaterial({ transparent: true, depthTest: !!o.depthTest, depthWrite: false, toneMapped: false, fog: false });
     const sp = new T.Sprite(mat);
     sp.renderOrder = 30;
     sp.raycast = () => {};
@@ -300,7 +341,7 @@
     m.material[slot] = K.screenTex(content, bg, fg); m.material.needsUpdate = true;
   };
 
-  // ---------- realistic detail textures (ports, vents, keys, drive bays, solar cells) ----------
+  // ---------- detail textures for the cartoon look (ports, vents, keys, drive bays, solar cells) ----------
   const TX = new Map();
   const canvas = (w, h) => { const cv = document.createElement('canvas'); cv.width = w; cv.height = h; return [cv, cv.getContext('2d')]; };
   const MAKE = {
@@ -378,7 +419,8 @@
     const key = [name, o.alpha ? 1 : 0, o.rough ?? '', o.metal ?? ''].join('|');
     let mat = dmc.get(key);
     if (!mat) {
-      mat = new T.MeshStandardMaterial({ map: tex(name), envMapIntensity: K.envI, roughness: o.rough ?? 0.55, metalness: o.metal ?? 0.1, alphaTest: o.alpha ? 0.5 : 0, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
+      mat = K.toonMat({ map: tex(name), alphaTest: o.alpha ? 0.5 : 0 });
+      Object.assign(mat, { polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
       mat.userData.shared = true; dmc.set(key, mat);
     }
     const m = new T.Mesh(G(`pl${r2(w)},${r2(h)}`, () => new T.PlaneGeometry(w, h)), mat);
@@ -575,7 +617,7 @@
     const g = new T.Group(), s = o.s ?? 1;
     if (K.real) {
       // fluffy cumulus: many soft puffs, a flatter bottom, and a little inner glow so it never looks grey
-      const mat = K.mat(0xffffff, { finish: 'matte', rough: 1, emissive: 0x8d96aa, ei: 0.45, raw: true });
+      const mat = K.mat(0xffffff, { finish: 'matte', emissive: 0x9fb4d8, ei: 0.4 });
       const inner = new T.Group(); inner.scale.set(1, 0.82, 0.9); g.add(inner);
       [[0, 0.05, 0, 0.82], [0.72, -0.12, 0.1, 0.62], [-0.78, -0.14, 0, 0.64], [0.34, 0.46, -0.1, 0.58], [-0.38, 0.4, 0.05, 0.54], [0.1, -0.08, 0.46, 0.6],
         [-0.3, -0.18, -0.4, 0.58], [1.24, -0.3, 0, 0.42], [-1.28, -0.28, 0.05, 0.44], [0.62, 0.16, 0.4, 0.46], [-0.62, 0.12, -0.36, 0.47], [0.02, 0.66, 0.1, 0.44],
@@ -749,14 +791,14 @@
   K.tree = (o = {}) => {
     const g = new T.Group(), s = o.s ?? 1, R = K.real, leaf = o.color ?? (R ? 0x3d8b4a : C.green);
     if (R) {
-      // a real-ish tree: tapered trunk and lumpy leaf clusters (round, or a tall cypress every third tree)
+      // a cartoon tree: tapered trunk and lumpy leaf clusters (round, or a tall cypress every third tree)
       const v = treeN++ % 3, tall = (o.kind ?? (v === 2 ? 'tall' : 'round')) === 'tall';
-      const greens = [0x3a7434, 0x467f3a, 0x33672f, 0x4f8c42];
-      const trunk = K.at(K.cyl(0.05 * s, 0.1 * s, (tall ? 0.7 : 0.95) * s, 0x5a4230, { seg: 10, finish: 'matte', raw: true }), 0, (tall ? 0.35 : 0.475) * s, 0);
+      const greens = [0x4fbf4a, 0x5ccc52, 0x45b043, 0x6bd65c];
+      const trunk = K.at(K.cyl(0.05 * s, 0.1 * s, (tall ? 0.7 : 0.95) * s, 0x8a5a36, { seg: 10, finish: 'matte' }), 0, (tall ? 0.35 : 0.475) * s, 0);
       g.add(trunk);
       const parts = tall ? [[0, 1.25, 0, 0.36, 0.95], [0.04, 1.95, 0.02, 0.24, 0.7]] : [[0, 1.3, 0, 0.56, 0.85], [0.3, 1.08, 0.14, 0.4, 0.8], [-0.28, 1.1, -0.12, 0.42, 0.8], [0.06, 1.6, -0.06, 0.38, 0.85], [-0.1, 1.15, 0.3, 0.34, 0.8]];
       parts.forEach(([x, y, z, r, sy], i) => {
-        const m = mk(blobGeo((v * 5 + i) % 7), (o.color ?? greens[(i + v) % greens.length]), { finish: 'matte', rough: 0.95, raw: o.color == null });
+        const m = mk(blobGeo((v * 5 + i) % 7), (o.color ?? greens[(i + v) % greens.length]), { finish: 'matte' });
         m.scale.set(r * s, r * s * (tall ? 2.2 : 1) * sy, r * s); m.position.set(x * s, y * s, z * s); m.rotation.y = i * 1.3 + v;
         g.add(m);
       });
@@ -885,18 +927,8 @@
   };
 
   // ---------- ground & zones ----------
+  // the sketch look's paper ground (the cartoon look stands on world.js's island instead)
   const groundTex = () => {
-    if (K.real) {
-      const cv = document.createElement('canvas'); cv.width = cv.height = 256;
-      const ctx = cv.getContext('2d');
-      ctx.fillStyle = K.dark ? '#1c2241' : '#b9b2a4'; ctx.fillRect(0, 0, 256, 256);
-      let seed = 7; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
-      for (let i = 0; i < 2600; i++) { ctx.fillStyle = rnd() < 0.5 ? 'rgba(0,0,0,0.035)' : 'rgba(255,255,255,0.05)'; ctx.fillRect(rnd() * 256, rnd() * 256, 1 + rnd() * 2, 1 + rnd() * 2); }
-      ctx.strokeStyle = K.dark ? 'rgba(130,150,255,0.18)' : 'rgba(80,70,55,0.18)'; ctx.lineWidth = 3;
-      ctx.beginPath(); ctx.moveTo(0, 1.5); ctx.lineTo(256, 1.5); ctx.moveTo(1.5, 0); ctx.lineTo(1.5, 256); ctx.stroke();
-      const t = K.ctex(cv); t.wrapS = t.wrapT = T.RepeatWrapping; t.anisotropy = 8;
-      return t;
-    }
     const cv = document.createElement('canvas'); cv.width = cv.height = 64;
     const ctx = cv.getContext('2d');
     ctx.fillStyle = K.dark ? '#1a2146' : '#fffaf0'; ctx.fillRect(0, 0, 64, 64);
@@ -905,67 +937,21 @@
     const t = new T.CanvasTexture(cv); t.wrapS = t.wrapT = T.RepeatWrapping; t.anisotropy = 4;
     return t;
   };
-  // realistic look: a seamless polished-concrete studio floor that fades into the page
-  const floorTex = () => {
-    const N = 512, cv = document.createElement('canvas'); cv.width = cv.height = N;
-    const g = cv.getContext('2d');
-    let seed = 11; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
-    const base = K.dark ? [46, 51, 66] : [134, 129, 121];
-    // 2 x 2 big tiles, each a slightly different shade
-    for (let ty = 0; ty < 2; ty++) for (let tx = 0; tx < 2; tx++) {
-      const v = (rnd() - 0.5) * (K.dark ? 6 : 10);
-      g.fillStyle = `rgb(${base.map(c => Math.round(c + v)).join(',')})`; g.fillRect(tx * N / 2, ty * N / 2, N / 2, N / 2);
-    }
-    // soft cloudy mottling, like trowelled concrete
-    for (let i = 0; i < 140; i++) {
-      const x = rnd() * N, y = rnd() * N, r = 20 + rnd() * 70, lt = rnd() < 0.5;
-      const gr = g.createRadialGradient(x, y, 0, x, y, r);
-      gr.addColorStop(0, lt ? 'rgba(255,255,255,0.035)' : 'rgba(0,0,0,0.035)'); gr.addColorStop(1, 'rgba(0,0,0,0)');
-      g.fillStyle = gr; g.fillRect(x - r, y - r, r * 2, r * 2);
-    }
-    // fine speckles
-    for (let i = 0; i < 5000; i++) { g.fillStyle = rnd() < 0.5 ? 'rgba(0,0,0,0.06)' : 'rgba(255,255,255,0.07)'; g.fillRect(rnd() * N, rnd() * N, 1 + rnd() * 1.5, 1 + rnd() * 1.5); }
-    // thin seams between tiles, with a tiny bevel highlight
-    g.fillStyle = K.dark ? 'rgba(0,0,0,0.3)' : 'rgba(60,52,40,0.22)';
-    g.fillRect(0, 0, N, 2); g.fillRect(0, N / 2, N, 2); g.fillRect(0, 0, 2, N); g.fillRect(N / 2, 0, 2, N);
-    g.fillStyle = K.dark ? 'rgba(255,255,255,0.05)' : 'rgba(255,255,255,0.25)';
-    g.fillRect(0, 2, N, 1); g.fillRect(0, N / 2 + 2, N, 1); g.fillRect(2, 0, 1, N); g.fillRect(N / 2 + 2, 0, 1, N);
-    const t = K.ctex(cv); t.wrapS = t.wrapT = T.RepeatWrapping; t.anisotropy = 8;
-    return t;
-  };
-  const studioFloor = (w, d) => {
-    const F = 9, W = w + F * 2, D = d + F * 2, U = 4; // one texture repeat = 4 x 4 units (2 m tiles)
-    const mat = new T.MeshStandardMaterial({ map: floorTex(), roughness: 0.62, metalness: 0, envMapIntensity: K.envI * 0.7, transparent: true, dithering: true });
-    mat.map.repeat.set(W / U, D / U);
-    const half = new T.Vector2(w / 2 + 0.6, d / 2 + 0.6);
-    mat.onBeforeCompile = sh => {
-      sh.uniforms.uHalf = { value: half }; sh.uniforms.uFade = { value: F - 1.5 };
-      sh.vertexShader = 'varying vec2 vFloor;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n  vFloor = position.xy;');
-      sh.fragmentShader = 'uniform vec2 uHalf;\nuniform float uFade;\nvarying vec2 vFloor;\n' + sh.fragmentShader.replace('#include <dithering_fragment>',
-        '#include <dithering_fragment>\n  vec2 fq = max(abs(vFloor) - uHalf, 0.0);\n  gl_FragColor.a *= 1.0 - smoothstep(0.0, uFade, length(fq));');
-    };
-    const m = new T.Mesh(new T.PlaneGeometry(W, D), mat);
-    m.rotation.x = -Math.PI / 2; m.receiveShadow = true; m.renderOrder = -10;
-    m.userData.retheme = () => { mat.map.dispose(); mat.map = floorTex(); mat.map.repeat.set(W / U, D / U); mat.needsUpdate = true; };
-    return m;
-  };
   K.ground = (w = 18, d = 12) => {
-    if (K.real) return studioFloor(w, d);
     const tex = groundTex(); tex.repeat.set(w, d);
-    const sideCol = () => (K.real ? (K.dark ? 0x262d52 : 0x8f887a) : K.dark ? 0x2a3260 : 0xf1e4c4);
+    const sideCol = () => (K.dark ? 0x2a3260 : 0xf1e4c4);
     const side = K.mat(sideCol(), { fresh: true, finish: 'matte' });
-    const top = K.real ? new T.MeshStandardMaterial({ map: tex, roughness: 0.92, metalness: 0, envMapIntensity: K.envI }) : new T.MeshBasicMaterial({ map: tex });
+    const top = new T.MeshBasicMaterial({ map: tex });
     const m = new T.Mesh(new T.BoxGeometry(w, 0.2, d), [side, side, top, side, side, side]);
     m.position.y = -0.1;
     K.ink(m);
-    m.receiveShadow = K.real;
     m.userData.retheme = () => {
       top.map.dispose(); top.map = groundTex(); top.map.repeat.set(w, d); top.needsUpdate = true;
       side.color.setHex(sideCol());
     };
     return m;
   };
-  // real floor surfaces for rooms: wood, tile, carpet, grass (one texture repeat = U units)
+  // floor surfaces for rooms in the cartoon look: wood, tile, carpet, grass (one texture repeat = U units)
   const SURF = {
     wood: { U: 2, rough: 0.5, make(c, N, rnd) {
       const rows = 10, ph = N / rows;
@@ -1000,16 +986,16 @@
     } },
     office: { U: 1, rough: 1, make(c, N, rnd) {
       [[0, 0, 1], [1, 0, 0], [0, 1, 0], [1, 1, 1]].forEach(([i, j, dir]) => {
-        const h = N / 2, v = (rnd() - 0.5) * 8; c.fillStyle = `rgb(${92 + v},${98 + v},${110 + v})`; c.fillRect(i * h, j * h, h, h);
+        const h = N / 2, v = (rnd() - 0.5) * 8; c.fillStyle = `rgb(${116 + v},${126 + v},${146 + v})`; c.fillRect(i * h, j * h, h, h);
         c.strokeStyle = 'rgba(0,0,0,0.12)'; c.lineWidth = 1;
         for (let k = 3; k < h; k += 5) { c.beginPath(); if (dir) { c.moveTo(i * h, j * h + k); c.lineTo(i * h + h, j * h + k); } else { c.moveTo(i * h + k, j * h); c.lineTo(i * h + k, j * h + h); } c.stroke(); }
         c.strokeStyle = 'rgba(0,0,0,0.3)'; c.strokeRect(i * h + 0.5, j * h + 0.5, h - 1, h - 1);
       });
     } },
     grass: { U: 2, rough: 1, make(c, N, rnd) {
-      c.fillStyle = '#5d8a3e'; c.fillRect(0, 0, N, N);
-      for (let k = 0; k < 120; k++) { const x = rnd() * N, y = rnd() * N, r = 10 + rnd() * 40, gr = c.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, rnd() < 0.5 ? 'rgba(120,160,70,0.25)' : 'rgba(40,70,30,0.25)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = gr; c.fillRect(x - r, y - r, r * 2, r * 2); }
-      for (let k = 0; k < 7000; k++) { c.strokeStyle = rnd() < 0.5 ? 'rgba(150,190,90,0.35)' : 'rgba(30,60,25,0.3)'; const x = rnd() * N, y = rnd() * N; c.lineWidth = 1; c.beginPath(); c.moveTo(x, y); c.lineTo(x + (rnd() - 0.5) * 3, y - 2 - rnd() * 4); c.stroke(); }
+      c.fillStyle = '#6cc64c'; c.fillRect(0, 0, N, N);
+      for (let k = 0; k < 120; k++) { const x = rnd() * N, y = rnd() * N, r = 10 + rnd() * 40, gr = c.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, rnd() < 0.5 ? 'rgba(160,230,110,0.3)' : 'rgba(60,150,60,0.25)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = gr; c.fillRect(x - r, y - r, r * 2, r * 2); }
+      for (let k = 0; k < 3000; k++) { c.strokeStyle = rnd() < 0.5 ? 'rgba(180,240,120,0.45)' : 'rgba(50,140,55,0.4)'; const x = rnd() * N, y = rnd() * N; c.lineWidth = 1.5; c.beginPath(); c.moveTo(x, y); c.lineTo(x + (rnd() - 0.5) * 3, y - 3 - rnd() * 5); c.stroke(); }
     } }
   };
   const surfTex = (kind, col) => {
@@ -1028,7 +1014,7 @@
       let plate;
       if (o.floor && SURF[o.floor]) {
         const sf = SURF[o.floor], t = surfTex(o.floor, o.floorColor).clone(); t.needsUpdate = true; t.repeat.set(w / sf.U, d / sf.U);
-        plate = new T.Mesh(new T.BoxGeometry(w, 0.01, d), new T.MeshStandardMaterial({ map: t, roughness: sf.rough, metalness: 0, envMapIntensity: K.envI }));
+        plate = new T.Mesh(new T.BoxGeometry(w, 0.01, d), K.toonMat({ map: t }));
         plate.position.y = 0.005; plate.receiveShadow = true;
       } else plate = K.at(K.box(w, 0.02, d, color, { opacity: o.opacity ?? 0.2, finish: 'gloss', radius: 0.01 }), 0, 0.012, 0);
       g.add(plate);
@@ -1048,7 +1034,7 @@
     return g;
   };
   K.water = (w, d) => {
-    const m = new T.Mesh(G(`water${w},${d}`, () => new T.BoxGeometry(w, 0.05, d)), K.real ? K.mat(0x2c79ad, { opacity: 0.82, finish: 'glass', rough: 0.06, metal: 0.1, raw: true }) : K.mat(C.water, { opacity: 0.75 }));
+    const m = new T.Mesh(G(`water${w},${d}`, () => new T.BoxGeometry(w, 0.05, d)), K.real ? K.mat(0x45c8ee, { opacity: 0.85 }) : K.mat(C.water, { opacity: 0.75 }));
     m.position.y = 0.03;
     return m;
   };
@@ -1089,7 +1075,7 @@
     const cv = document.createElement('canvas');
     const ctx = cv.getContext('2d');
     const W = o.w ?? 3.2;
-    const mat = new T.SpriteMaterial({ transparent: true, depthTest: false, depthWrite: false, toneMapped: false });
+    const mat = new T.SpriteMaterial({ transparent: true, depthTest: false, depthWrite: false, toneMapped: false, fog: false });
     const plane = new T.Sprite(mat);
     plane.renderOrder = 25; plane.raycast = () => {};
     const draw = rws => {
@@ -1121,9 +1107,78 @@
     return plane;
   };
 
+  // a floating screen you can draw on (waveforms, dot maps, meters). Always faces the camera.
+  // panel.userData.paint((ctx, x, y, w, h, look) => { ...draw inside the box... })
+  K.panel = (o = {}) => {
+    const PX = o.px ?? 640, PY = o.py ?? 340, W = o.w ?? 3.2, head = o.title ? 56 : 0;
+    const cv = document.createElement('canvas'); cv.width = PX; cv.height = PY;
+    const ctx = cv.getContext('2d');
+    const mat = new T.SpriteMaterial({ transparent: true, depthTest: false, depthWrite: false, toneMapped: false, fog: false });
+    mat.map = K.ctex(cv); mat.map.minFilter = T.LinearFilter; mat.map.generateMipmaps = false;
+    const sp = new T.Sprite(mat);
+    sp.renderOrder = 25; sp.raycast = () => {}; sp.scale.set(W, (W * PY) / PX, 1);
+    const paint = fn => {
+      sp.userData.last = fn;
+      const look = { ink: K.dark ? '#f3f1ff' : '#26243a', bg: K.dark ? '#1a2042' : '#fffdf6', soft: K.dark ? 'rgba(255,255,255,0.12)' : 'rgba(38,36,58,0.1)', font: FONT, dark: K.dark };
+      ctx.clearRect(0, 0, PX, PY);
+      ctx.fillStyle = look.bg; rr(ctx, 4, 4, PX - 8, PY - 8, 22); ctx.fill();
+      ctx.lineWidth = 6; ctx.strokeStyle = K.css(o.color ?? C.ink); ctx.stroke();
+      if (o.title) {
+        ctx.fillStyle = K.css(o.color ?? C.ink); rr(ctx, 4, 4, PX - 8, head, 22); ctx.fill();
+        ctx.fillStyle = '#fff'; ctx.font = `700 32px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillText(sp.userData.title || o.title, PX / 2, head / 2 + 6);
+      }
+      ctx.save();
+      try { fn(ctx, 22, head + 14, PX - 44, PY - head - 34, look); } catch (e) { console.warn(e); }
+      ctx.restore();
+      mat.map.needsUpdate = true;
+    };
+    sp.userData.paint = paint;
+    sp.userData.retheme = () => sp.userData.last && paint(sp.userData.last);
+    paint(() => {});
+    return sp;
+  };
+
+  // drawing helpers for K.panel screens: K.plot.guides / stepWave / trace
+  K.font = FONT;
+  K.plot = (function () {
+    // dashed level lines with labels on the left
+    const guides = (c, x, y, w, h, lo, hi, L, names) => {
+      c.save(); c.setLineDash([7, 9]); c.lineWidth = 2; c.strokeStyle = L.soft;
+      c.font = `700 20px ${FONT}`; c.textAlign = 'right'; c.textBaseline = 'middle';
+      for (let v = lo; v <= hi; v++) {
+        const Y = y + h - ((v - lo) / (hi - lo || 1)) * h;
+        c.beginPath(); c.moveTo(x, Y); c.lineTo(x + w, Y); c.stroke();
+        if (names) { c.fillStyle = L.ink; c.fillText(names[v - lo], x - 8, Y); }
+      }
+      c.restore();
+    };
+    // a stepped (square) wave: one flat step per value
+    const stepWave = (c, x, y, w, h, vals, o = {}) => {
+      const lo = o.lo ?? 0, hi = o.hi ?? 1, n = o.n ?? vals.length, sw = w / n;
+      const Y = v => y + h - ((v - lo) / (hi - lo || 1)) * h;
+      c.strokeStyle = o.color || '#ff9f1c'; c.lineWidth = o.lw ?? 6; c.lineJoin = 'round'; c.lineCap = 'round';
+      c.beginPath();
+      vals.forEach((v, i) => { const X = x + i * sw; if (i) c.lineTo(X, Y(v)); else c.moveTo(X, Y(v)); c.lineTo(X + sw, Y(v)); });
+      c.stroke();
+      if (o.marks) {
+        c.font = `700 24px ui-monospace, Menlo, monospace`; c.textAlign = 'center'; c.textBaseline = 'top';
+        vals.forEach((v, i) => { c.fillStyle = o.markColor ? o.markColor(v) : '#888'; c.fillText(o.marks(v, i), x + (i + 0.5) * sw, y + h + 6); });
+      }
+    };
+    // a smooth line from a function f(u) → value in [-1, 1]
+    const trace = (c, x, y, w, h, f, color, lw = 5) => {
+      c.strokeStyle = color; c.lineWidth = lw; c.lineJoin = 'round'; c.beginPath();
+      for (let i = 0; i <= 180; i++) { const u = i / 180, X = x + u * w, Y = y + h / 2 - f(u) * h * 0.42; if (i) c.lineTo(X, Y); else c.moveTo(X, Y); }
+      c.stroke();
+    };
+    return { guides, stepWave, trace };
+  })();
+
   // ---------- disposal ----------
   K.dispose = obj => {
     obj.traverse(o => {
+      if (o.isLight && o.dispose) o.dispose(); // frees a shadow-casting light's shadow map
       if (o.geometry && !o.geometry.userData.shared) o.geometry.dispose();
       const ms = o.material ? (Array.isArray(o.material) ? o.material : [o.material]) : [];
       ms.forEach(m => {
