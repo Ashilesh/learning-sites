@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Nunito:wght@400;600;700;800&family=Patrick+Hand&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=5">
+<link rel="stylesheet" href="assets/style.css?v=7">
 <script>
   // Apply saved theme before paint (avoids a flash).
   try { var t = localStorage.getItem("theme"); if (t) document.documentElement.setAttribute("data-theme", t); } catch (e) {}
@@ -43,8 +43,12 @@
       <ol id="featured"></ol>
     </aside>
     <figure class="case-wrap">
-      <div class="case" id="case" role="group" aria-label="Bookshelf: every explainer, one book each">
-        <div class="shelf" id="shelf"></div>
+      <div class="case-box">
+        <div class="case" id="case" role="group" aria-label="Bookshelf: every explainer, one book each">
+          <div class="shelf" id="shelf"></div>
+        </div>
+        <button class="shelf-nav prev" id="shelfPrev" type="button" aria-label="Scroll the shelf left" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button class="shelf-nav next" id="shelfNext" type="button" aria-label="Scroll the shelf right" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
       </div>
       <div class="peek" id="peek" aria-hidden="true" hidden></div>
       <figcaption class="case-cap" id="stats"></figcaption>
@@ -73,7 +77,7 @@
 <noscript><p class="wrap">This page needs JavaScript to list the sites. You can still browse the folders directly: <a href="PQC/quantum-safe-locks.html">PQC</a>, <a href="QUIC/index.html">QUIC</a>, <a href="QUIC/animation.html">QUIC animation</a>, <a href="wasm/index.html">Wasm</a>, <a href="wasm/animation.html">Wasm animation</a>, <a href="PQC-v2/index.html">PQC sketchbook</a>, <a href="Cryptography/dist/index.html">Cryptography</a>, <a href="Cryptography/dist/animation.html">Cryptography animation</a>, <a href="quantum-computing/index.html">Quantum computing</a>, <a href="helm-k8/index.html">Kubernetes &amp; Helm</a>, <a href="shaders/index.html">Shaders</a>, <a href="eBPF/index.html">eBPF</a>, <a href="Cybersecurity/index.html">Cybersecurity</a>, <a href="System%20Design/index.html">System Design</a>, <a href="helm-visualizer/dist/index.html">Helm Topology</a>, <a href="OS/index.html">Operating Systems</a>, <a href="GPU/index.html">GPU</a>, <a href="Networking/index.html">Networking</a>, <a href="IOT/index.html">IoT</a>, <a href="AI/index.html">AI</a>, <a href="AWS/index.html">AWS</a>.</p></noscript>
 
 <!-- Data first, then the renderer. To add a site, edit assets/sites.js only. -->
-<script src="assets/sites.js?v=5"></script>
-<script src="assets/app.js?v=5"></script>
+<script src="assets/sites.js?v=7"></script>
+<script src="assets/app.js?v=7"></script>
 </body>
 </html>

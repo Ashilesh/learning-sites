@@ -12,6 +12,8 @@
  *
  * Paths are RELATIVE (no leading "/") so the site works both at
  * https://<user>.github.io/ and at https://<user>.github.io/<repo>/.
+ * ids (sites and categories): lowercase letters, digits and hyphens only.
+ * What else to change where, and a checklist: "Home page" section of CLAUDE.md.
  * ===================================================================== */
 
 window.SITE_CONFIG = {

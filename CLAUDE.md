@@ -61,9 +61,11 @@ AWS/                Cloud Sketchbook, about AWS (single page, hash-routed; chapt
    the title minus "The", "Sketchbook", "in Two Minutes", ", Explained").
    Pages sharing one folder share a `topic` (e.g. both PQC pages have `topic: "PQC"`).
 3. Category: reuse an existing `window.CATEGORIES` id if it fits. If not, add a new
-   category object there (and ideally a `--c-<id>` color on `:root` in `assets/style.css`: one
-   light pastel, it is a fill under dark ink in both themes; and an icon key in `ICONS` in
-   `assets/app.js`). Empty categories are hidden, so pre-creating them is harmless.
+   category object there. A `--c-<id>` color on `:root` in `assets/style.css` is optional (one
+   light pastel; it is a fill under dark ink in both themes): without it app.js picks a pastel
+   from the id, which may look close to an existing one, so add a token if it does. For the icon
+   use a key of `ICONS` in `assets/app.js` (add one there if needed; unknown keys draw `code`).
+   Empty categories are hidden, so pre-creating them is harmless.
 4. Give every new page a link back home: `<a class="home-link" href="../index.html">← All explainers</a>`
    at the start of its top nav/header, styled to match that page (see the existing pages:
    PQC uses a pill / small text link, QUIC uses a dashed `.home-tab` before the tabs).
@@ -71,11 +73,61 @@ AWS/                Cloud Sketchbook, about AWS (single page, hash-routed; chapt
 5. Update the `<noscript>` fallback links in `index.html` if you want the new folder listed there.
 6. Verify: open `index.html` locally (works over `file://`, no server needed) — the card
    should appear under its category and its book on the shelf; search should find it by its
-   tags (and fade the other books on the shelf).
+   tags (and fade the other books on the shelf). After any change to the home page itself, run
+   the full checklist in "Home page: where to change what" below.
 
 Do NOT hardcode cards into `index.html`; everything is generated from `sites.js`.
 Use relative paths only (no leading `/`) so it works at both `user.github.io/` and
 `user.github.io/<repo>/`.
+
+## Home page: where to change what (and what not to break)
+
+The home page is built from `assets/sites.js` and is meant to grow: adding sites or categories
+never needs a change to `index.html`, `assets/app.js` or `assets/style.css`.
+
+| To change | Edit | Notes |
+|---|---|---|
+| Add, remove or reword a site | `sites.js` → `SITES` | The only file a new site needs. |
+| A new subject area | `sites.js` → `CATEGORIES` | Colour and icon: see step 3 above. Order there = order on the page. |
+| Book thickness, flipbook, spine text | the site's `minutes`, `format`, `spine` | No `minutes`: drawn as 45 min, no time shown. |
+| "New here? Start with" note | `featured: true` (keep ≤4) | No featured sites: the note hides itself. |
+| "new!" badge and yellow flag | `added`, `SITE_CONFIG.newBadgeDays` | |
+| Tagline, site title | `SITE_CONFIG` in `sites.js` | The headline (h1) is in `index.html`. |
+| Colours, fonts, sizes | `:root` tokens in `style.css` | One `light-dark()` value per colour. |
+| Shelf count and shelf heights | `layoutShelf()` in `app.js` | `MAX_SHELVES` (4), the 1.25 squeeze limit, `rowH`. |
+
+How the bookcase grows: it uses the fewest shelves (up to 4) on which no book shrinks below
+80% of its size, and shelves get shorter as there are more of them. Every book stays visible
+up to about 100 sites on a laptop, 70 in a 720px pane and 38 on a phone. Past that the case
+scrolls sideways: arrow buttons and an edge fade appear, the caption says to swipe, and a
+search scrolls the first match into view. The top of the page never grows past 4 shelves.
+The list of cards below just gets longer (see "Possible future work").
+
+Don't break:
+- `app.js` looks these ids up in `index.html`; keep them: `themeBtn`, `startNote`, `featured`,
+  `case`, `shelf`, `shelfPrev`, `shelfNext`, `peek`, `stats`, `q`, `chips`, `sections`,
+  `empty`, `updated`, and the `data-config` elements. `#case` and the two arrow buttons stay
+  inside `.case-box` (fades), inside `figure.case-wrap` (the peek note is positioned in it).
+- Site and category ids: lowercase letters, digits and hyphens only. They become CSS variable
+  names (`--c-<id>`), `#cat=<id>` links and `data-id` attributes.
+- After changing `style.css`, `sites.js` or `app.js`, bump `?v=N` on all three in `index.html`.
+  GitHub Pages caches them for ~10 minutes, and an old `app.js` with new HTML throws errors.
+- Everything from `sites.js` goes through `esc()` before it becomes HTML; keep that for new fields.
+- Shelf row height comes from `--row`, set by `layoutShelf()`; don't hardcode it in CSS.
+  Spine labels are measured in Caveat (`fitLabels()`), so keep Caveat in the font link.
+- `index.html?stress=N` is a test hook (copies of the real sites up to N, every 7th in a made-up
+  "Stress test" category with no colour). Normal URLs never trigger it; leave it in.
+
+Checklist after any home-page change:
+1. Serve the repo root (`python3 -m http.server 8767`; the `site` launch config's port 8765 is
+   often taken already) or open `index.html` over `file://`.
+2. Look at 1280px, 720px and 375px wide, in dark and in light (the toggle).
+3. Search "tls": its cards show and the other books fade. `index.html#cat=cloud` selects that
+   chip (scrolled into view) and fades the other books.
+4. `index.html?stress=100` at 1280px: 4 shelves, nothing hidden, and the "Stress test" section
+   has its own pastel, not grey. `?stress=60` at 375px: arrows and fade show, the caption says
+   to swipe, and the page itself never scrolls sideways.
+5. No errors in the console.
 
 ## Existing categories (ids)
 
@@ -92,9 +144,10 @@ reading text (the same family of fonts the sub-sites use). Light = paper, dark =
 night; the system setting decides until the toggle stores `theme` in localStorage. Each
 category has its own pastel (`--c-<id>`) used for its book spines, the card binding, topic
 sticker, chip dot and section squiggle, always with dark ink (`--on-cat`) on top.
-The hero shelf splits the books over 1-3 shelves to fill them evenly (app.js `layoutShelf`).
+The hero shelf splits the books over 1-4 shelves to fill them evenly (app.js `layoutShelf`).
 
 ## Possible future work
 
-- If the catalog grows past ~50 entries, consider splitting `sites.js` per category or adding
-  pagination; search/filter already handles moderate sizes fine.
+- If the catalog grows past ~50 entries, consider splitting `sites.js` per category, or showing
+  only a few cards per category with a "show all" button; search, filter and the shelf already
+  handle 100+ sites (try `index.html?stress=150`).

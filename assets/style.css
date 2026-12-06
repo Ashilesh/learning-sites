@@ -113,12 +113,21 @@ a { color: inherit; }
 .dot { width: 13px; height: 13px; border-radius: 50%; background: var(--cat); border: 2px solid var(--stroke); flex: none; }
 
 .case-wrap { grid-area: case; position: relative; margin: 0; }
+.case-box { position: relative; }
+/* Shown by app.js only while the shelf can scroll that way (more books than 4 shelves hold). */
+.case-box.can-prev::before, .case-box.can-next::after { content: ""; position: absolute; z-index: 2; top: 3px; bottom: 3px; width: 76px; pointer-events: none; }
+.case-box.can-prev::before { left: 3px; border-radius: 9px 0 0 3px; background: linear-gradient(270deg, transparent, var(--back) 70%); }
+.case-box.can-next::after { right: 3px; border-radius: 0 9px 3px 0; background: linear-gradient(90deg, transparent, var(--back) 70%); }
+.shelf-nav { position: absolute; z-index: 3; top: 50%; display: grid; place-items: center; width: 44px; height: 44px; margin-top: -22px; padding: 0; border-radius: 50%; border: 2.5px solid var(--stroke); background: var(--note); color: var(--note-ink); box-shadow: 3px 3px 0 var(--shadow); cursor: pointer; }
+.shelf-nav:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--shadow); }
+.shelf-nav svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.shelf-nav.prev { left: 12px; }
+.shelf-nav.next { right: 12px; }
 .case { position: relative; background-color: var(--back); background-image: repeating-linear-gradient(90deg, transparent 0 118px, var(--plank) 118px 121px); border: 3px solid var(--stroke); border-radius: 12px 12px 6px 6px; box-shadow: 6px 6px 0 var(--shadow); padding-top: 16px; overflow-x: auto; overflow-y: hidden; scrollbar-width: thin; }
 .shelf { min-width: 100%; }
-.row { position: relative; display: flex; align-items: flex-end; gap: 3px; height: 214px; padding: 0 14px 16px; }
+.row { position: relative; display: flex; align-items: flex-end; gap: 3px; height: var(--row, 214px); padding: 0 14px 16px; } /* --row is set by app.js layoutShelf */
 .row + .row { margin-top: 14px; }
 .row::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 16px; background: var(--wood); border-block: 2.5px solid var(--stroke); }
-.case.small .row { height: 166px; }
 
 .spine { position: relative; flex: var(--w) 1 calc(var(--w) * 1px); min-width: 22px; height: var(--h); display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 6px; padding: 16px 0 8px; background-color: var(--cat); background-image: linear-gradient(rgba(0, 0, 0, .2), rgba(0, 0, 0, .2)), linear-gradient(rgba(0, 0, 0, .2), rgba(0, 0, 0, .2)), linear-gradient(rgba(0, 0, 0, .2), rgba(0, 0, 0, .2)); background-size: 100% 2px; background-position: 0 6px, 0 10px, 0 calc(100% - 26px); background-repeat: no-repeat; border: 2.5px solid var(--stroke); border-radius: 5px 5px 2px 2px; box-shadow: inset -6px 0 0 rgba(0, 0, 0, .08), inset 4px 0 0 rgba(255, 255, 255, .28); color: var(--on-cat); text-decoration: none; transition: transform .18s ease, opacity .2s, filter .2s; }
 .spine:hover, .spine:focus-visible { transform: translateY(-12px); }

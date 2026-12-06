@@ -39,6 +39,23 @@
     '<path d="M38 66l6-36 6-8 2 10-4 34z" fill="#ff8b7b"/><path d="M44 30l6-8 2 10z" fill="#f4d7ae"/>' +
     '<path d="M5 62h46l-4 54H9z" fill="var(--cup)"/><path d="M7 76h42" fill="none"/></g></svg>';
 
+  // Test hook: index.html?stress=100 pads the catalog with copies of the real sites up to
+  // 100 books (every 7th copy in a made-up category with no colour), to check the home page
+  // still works for a big catalog. Only that URL is affected; normal visits never are.
+  var stress = /[?&]stress=(\d+)/.exec(location.search);
+  if (stress && SITES.length) {
+    var originals = SITES.slice(), want = Math.min(+stress[1], 500);
+    CATS.push({ id: "stress-test", name: "Stress test", icon: "code", blurb: "Made-up category from ?stress, to check the automatic colour." });
+    for (var n = 0; SITES.length < want; n++) {
+      var copy = {}, o = originals[n % originals.length];
+      for (var key in o) copy[key] = o[key];
+      copy.id = o.id + "-copy" + n;
+      copy.featured = false;
+      if (n % 7 === 3) copy.category = "stress-test";
+      SITES.push(copy);
+    }
+  }
+
   var catById = {};
   CATS.forEach(function (c) { catById[c.id] = c; });
   // Sites whose category is missing still show up, under "Other".
@@ -58,7 +75,18 @@
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch];
     });
   };
-  var catVar = function (id) { return "--cat: var(--c-" + id + ", var(--c-default))"; };
+  // Stable 0..1 number per string, so each book keeps its height between visits.
+  var seed = function (str) {
+    var h = 2166136261;
+    for (var i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
+    return (h >>> 0) / 4294967296;
+  };
+  // Category colour: --c-<id> from style.css if it exists, else a pastel picked from the id,
+  // so a new category never turns grey. "other" (sites with an unknown category) stays grey.
+  var catVar = function (id) {
+    var auto = id === "other" ? "var(--c-default)" : "hsl(" + Math.round(seed("cat:" + id) * 360) + ", 85%, 76%)";
+    return "--cat: var(--c-" + id + ", " + auto + ")";
+  };
   var icon = function (key) { return '<svg viewBox="0 0 24 24" aria-hidden="true">' + (ICONS[key] || ICONS.code) + "</svg>"; };
   var isNew = function (s) {
     if (!s.added) return false;
@@ -78,12 +106,6 @@
   var spineLabel = function (s) {
     return s.spine || s.title.replace(/^The /, "").replace(/ Sketchbook$| in Two Minutes$|, Explained$/, "");
   };
-  // Stable 0..1 number per id, so each book keeps its height between visits.
-  var seed = function (str) {
-    var h = 2166136261;
-    for (var i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
-    return (h >>> 0) / 4294967296;
-  };
 
   /* ---------- static bits ---------- */
   document.querySelectorAll("[data-config]").forEach(function (el) {
@@ -97,8 +119,9 @@
   if (latest) $("updated").textContent = "Last updated " + fmtDate(latest) + ".";
 
   var totalMin = SITES.reduce(function (t, s) { return t + (s.minutes || 0); }, 0);
-  $("stats").textContent = SITES.length + " books on " + usedCats.length + " subjects, about " +
+  var caption = SITES.length + " books on " + usedCats.length + " subjects, about " +
     Math.round(totalMin / 60) + " hours of reading. A thicker spine is a longer read, yellow flags are new.";
+  $("stats").textContent = caption;
 
   /* ---------- "start here" note ---------- */
   var featured = SITES.filter(function (s) { return s.featured; });
@@ -139,20 +162,26 @@
   }
 
   var caseEl = $("case"), shelfEl = $("shelf"), peek = $("peek"), shelfKey = "", matchIds = null;
+  var boxEl = caseEl.parentNode, prevBtn = $("shelfPrev"), nextBtn = $("shelfNext");
 
-  // Split the books over 1-3 shelves so every shelf is about equally full, then let
-  // flexbox stretch or squeeze the spines to fill each one. If even 3 shelves would
-  // squeeze them too thin (phones, a big catalog), the case scrolls sideways instead.
+  // How the bookcase grows (see "Home page: growing without breaking" in CLAUDE.md):
+  // use the fewest shelves (1 to MAX_SHELVES) on which no book is squeezed below 80% of its
+  // size, split the books so the shelves are about equally full, and let flexbox stretch or
+  // squeeze the spines to fill each one. Shelves get shorter as there are more of them.
+  // Past MAX_SHELVES the case scrolls sideways, with arrow buttons and a fade.
+  var MAX_SHELVES = 4;
   function layoutShelf() {
     var outer = caseEl.clientWidth;
     if (!outer) return;
-    var small = outer < 560, k = small ? 0.8 : 1, GAP = 3, CUPW = 58, avail = outer - 28;
+    var small = outer < 560, k = small ? 0.75 : 1, GAP = 3, CUPW = 58, avail = outer - 28;
     var total = books.reduce(function (t, s) { return t + s._w * k + GAP; }, CUPW);
-    var rows = total <= avail * 1.3 ? 1 : total <= avail * 2.6 ? 2 : 3;
+    var rows = 1;
+    while (rows < MAX_SHELVES && total / rows > avail * 1.25) rows++;
     var per = total / rows;
-    var width = per * 0.8 > avail ? Math.ceil(per * 0.85) + 28 : 0;
-    var key = rows + "|" + small + "|" + width;
-    if (key === shelfKey) return;
+    var width = per > avail * 1.25 ? Math.ceil(per * 0.85) + 28 : 0;
+    var rowH = small ? (rows >= 4 ? 150 : 166) : (rows >= 4 ? 170 : rows === 3 ? 184 : 214);
+    var key = rows + "|" + k + "|" + width + "|" + rowH;
+    if (key === shelfKey) { updateNav(); return; }
     shelfKey = key;
 
     var lines = [];
@@ -163,14 +192,34 @@
       lines[Math.min(rows - 1, Math.floor((cum + w / 2) / per))].push(s);
       cum += w;
     });
-    caseEl.classList.toggle("small", small);
+    caseEl.style.setProperty("--row", rowH + "px");
     shelfEl.style.width = width ? width + "px" : "";
     shelfEl.innerHTML = lines.map(function (ln, i) {
       return '<div class="row">' + ln.map(spine).join("") + (i === rows - 1 ? CUP : "") + "</div>";
     }).join("");
+    $("stats").textContent = caption + (width ? " Swipe the shelf or use the arrows to see them all." : "");
     fitLabels();
     dimShelf();
+    updateNav();
   }
+
+  // Arrow buttons and edge fades, shown only on a side the shelf can still scroll to.
+  function updateNav() {
+    var max = caseEl.scrollWidth - caseEl.clientWidth;
+    var canPrev = caseEl.scrollLeft > 4, canNext = caseEl.scrollLeft < max - 4;
+    prevBtn.hidden = !canPrev;
+    nextBtn.hidden = !canNext;
+    boxEl.classList.toggle("can-prev", canPrev);
+    boxEl.classList.toggle("can-next", canNext);
+  }
+  var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function scrollShelf(left) {
+    if (caseEl.scrollTo) caseEl.scrollTo({ left: left, behavior: reduceMotion ? "auto" : "smooth" });
+    else caseEl.scrollLeft = left;
+  }
+  prevBtn.addEventListener("click", function () { scrollShelf(caseEl.scrollLeft - caseEl.clientWidth * 0.8); });
+  nextBtn.addEventListener("click", function () { scrollShelf(caseEl.scrollLeft + caseEl.clientWidth * 0.8); });
+  caseEl.addEventListener("scroll", updateNav, { passive: true });
 
   // Shrink a spine's lettering until its whole label fits (down to 12px, then "…").
   // The label's natural length is measured on a hidden meter at 100px, because an
@@ -193,9 +242,17 @@
   }
 
   function dimShelf() {
+    var first = null;
     shelfEl.querySelectorAll(".spine").forEach(function (a) {
-      a.classList.toggle("dim", !!matchIds && !matchIds[a.getAttribute("data-id")]);
+      var dim = !!matchIds && !matchIds[a.getAttribute("data-id")];
+      a.classList.toggle("dim", dim);
+      if (matchIds && !dim && (!first || a.offsetLeft < first.offsetLeft)) first = a;
     });
+    // On a shelf that scrolls, bring the leftmost match into view if it is hidden.
+    if (first && caseEl.scrollWidth > caseEl.clientWidth &&
+        (first.offsetLeft < caseEl.scrollLeft || first.offsetLeft + first.offsetWidth > caseEl.scrollLeft + caseEl.clientWidth)) {
+      scrollShelf(Math.max(0, first.offsetLeft - 60));
+    }
   }
 
   function showPeek(a) {
