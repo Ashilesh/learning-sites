@@ -37,6 +37,9 @@ OS/                 OS Sketchbook (index + 12 chapter pages + css/ + js/, three.
                     are built by js/core.js (CHAPTERS): the dashed .home-link lives there, not in each page.
 IOT/                IoT Sketchbook (single page + css/ + js/, three.js r128 from a CDN). Chapters register via IOT.add()
                     in js/ch*.js; IOT.boot (js/core.js) builds them and the #toc. Home link is a dashed .home-link first in .topbar.
+AI/                 The AI Sketchbook (single page + css/ + js/, 21 chapters). Home link is a dashed .home-link first in header.top.
+AWS/                Cloud Sketchbook, about AWS (single page, hash-routed; chapters live in js/content-*.js as CHAPTERS).
+                    Home link is a dashed .home-link first in .top-in.
 <TOPIC>/            ← new sub-sites go in their own top-level folder
 ```
 
@@ -69,7 +72,7 @@ Use relative paths only (no leading `/`) so it works at both `user.github.io/` a
 ## Existing categories (ids)
 
 security, networking, systems, iot, web, data, ai, cloud, architecture, algorithms, quantum, graphics
-(Only `security`, `networking`, `systems`, `iot`, `web`, `cloud`, `architecture`, `quantum` and `graphics` currently have sites.
+(Only `security`, `networking`, `systems`, `iot`, `web`, `ai`, `cloud`, `architecture`, `quantum` and `graphics` currently have sites.
 `architecture` is shown as "System Design"; `iot` as "IoT & Electronics".)
 
 ## Theme

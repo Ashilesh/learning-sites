@@ -377,5 +377,35 @@ window.SITES = [
     minutes: 300,
   },
 
+  {
+    id: "ai-sketchbook",
+    title: "The AI Sketchbook",
+    path: "AI/index.html",
+    category: "ai",
+    topic: "AI",
+    format: "Interactive guide · 21 chapters",
+    description:
+      "How AI really works, from zero to agents, drawn and explained in plain words: how machines learn, neural networks, matrix math, tokens, " +
+      "embeddings, transformers, how LLMs write and are trained, thinking models, prompting, RAG, agents, MCP and skills. A 3D model in every chapter, 20+ toys and a final quiz.",
+    tags: ["ai", "artificial intelligence", "machine learning", "ml", "beginners", "neural networks", "deep learning", "matrix", "linear algebra", "tokens", "tokenizer", "embeddings", "transformers", "attention", "llm", "large language models", "gpt", "claude", "training", "fine-tuning", "rlhf", "reasoning", "thinking models", "multimodal", "diffusion", "prompting", "prompt engineering", "rag", "vector search", "agents", "tools", "mcp", "skills", "inference", "safety", "glossary", "3d"],
+    added: "2026-12-06",
+    minutes: 240,
+  },
+
+  {
+    id: "cloud-sketchbook",
+    title: "Cloud Sketchbook",
+    path: "AWS/index.html",
+    category: "cloud",
+    topic: "AWS",
+    format: "Interactive guide · 20 chapters",
+    description:
+      "Amazon Web Services, hand-drawn, from \"what is the cloud?\" to production architectures: regions, EC2, containers and Lambda, S3, databases, VPC, " +
+      "scaling, IAM, messaging, serverless, CI/CD, monitoring, data, AI, cost and Well-Architected. A 3D lab in every chapter, a service sticker album and quizzes.",
+    tags: ["aws", "amazon web services", "cloud", "beginners", "regions", "availability zones", "ec2", "containers", "ecs", "eks", "lambda", "s3", "ebs", "efs", "glacier", "storage", "rds", "aurora", "dynamodb", "databases", "vpc", "route 53", "cloudfront", "networking", "load balancer", "auto scaling", "iam", "security", "sqs", "sns", "eventbridge", "messaging", "serverless", "devops", "ci/cd", "cloudformation", "cdk", "terraform", "infrastructure as code", "cloudwatch", "monitoring", "analytics", "sagemaker", "bedrock", "iot", "cost", "pricing", "well-architected", "migration", "hybrid cloud", "architecture", "3d"],
+    added: "2026-12-06",
+    minutes: 230,
+  },
+
   // ↓↓↓ ADD NEW SITES HERE ↓↓↓
 ];
