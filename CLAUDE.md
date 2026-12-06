@@ -8,8 +8,12 @@ The root `index.html` is a catalog/home page; every other folder is a standalone
 ```
 index.html          Home page shell. Rarely needs editing.
 assets/sites.js     ★ THE CATALOG. Site list, categories, home-page title/tagline.
-assets/app.js       Renders the catalog (search, category chips, cards, theme toggle).
-assets/style.css    Home page theme. Colors are tokens on :root (light + 2 dark blocks).
+assets/app.js       Renders the home page: the bookcase (one spine per site), the "start here" note,
+                    search, category chips, cards, theme toggle.
+assets/style.css    Home page theme. Colors are light-dark() tokens on :root; category colors are
+                    single values used in both themes.
+                    index.html loads these three with ?v=N: bump N when you change them, so
+                    GitHub Pages visitors don't get a stale cached copy.
 PQC/                Post-quantum cryptography pages (2 pages)
 QUIC/               QUIC protocol sketchbook (index + animation.html)
 helm-k8/             The K8s Sketchbook (single-file app, 37 chapters + 3 appendices). Home link is a dashed .home-link in .topnav.
@@ -52,18 +56,22 @@ AWS/                Cloud Sketchbook, about AWS (single page, hash-routed; chapt
    `// ↓↓↓ ADD NEW SITES HERE ↓↓↓` marker. Required fields: `id`, `title`, `path`,
    `category`, `description`, `added` (YYYY-MM-DD = today). Recommended: `topic`, `format`,
    `tags`, `minutes`. Set `featured: true` only for a flagship page (keep "Start here" to ≤4).
+   `minutes` sets the book's spine thickness on the home-page shelf; a `format` containing
+   "Animation" makes it a short flipbook. Optional `spine` overrides the spine text (default:
+   the title minus "The", "Sketchbook", "in Two Minutes", ", Explained").
    Pages sharing one folder share a `topic` (e.g. both PQC pages have `topic: "PQC"`).
 3. Category: reuse an existing `window.CATEGORIES` id if it fits. If not, add a new
-   category object there (and ideally a `--c-<id>` color in `assets/style.css` in all three
-   token blocks, and an icon key in `ICONS` in `assets/app.js`). Empty categories are hidden,
-   so pre-creating them is harmless.
+   category object there (and ideally a `--c-<id>` color on `:root` in `assets/style.css`: one
+   light pastel, it is a fill under dark ink in both themes; and an icon key in `ICONS` in
+   `assets/app.js`). Empty categories are hidden, so pre-creating them is harmless.
 4. Give every new page a link back home: `<a class="home-link" href="../index.html">← All explainers</a>`
    at the start of its top nav/header, styled to match that page (see the existing pages:
    PQC uses a pill / small text link, QUIC uses a dashed `.home-tab` before the tabs).
    In QUIC the home link is deliberately NOT class `.tab`, so the scroll-spy script ignores it.
 5. Update the `<noscript>` fallback links in `index.html` if you want the new folder listed there.
 6. Verify: open `index.html` locally (works over `file://`, no server needed) — the card
-   should appear under its category, search should find it by its tags.
+   should appear under its category and its book on the shelf; search should find it by its
+   tags (and fade the other books on the shelf).
 
 Do NOT hardcode cards into `index.html`; everything is generated from `sites.js`.
 Use relative paths only (no leading `/`) so it works at both `user.github.io/` and
@@ -77,10 +85,14 @@ security, networking, systems, iot, web, data, ai, cloud, architecture, algorith
 
 ## Theme
 
-"Terminal at night": dark navy with faint grid, terminal-green accent (`--accent`),
-Inter for text, JetBrains Mono for labels. Dark is the system default; the toggle stores
-`theme` in localStorage. Each category has its own hue (`--c-<id>`) used for the card's top
-stripe, topic badge and icon.
+"The sketchbook shelf": the sub-sites are hand-drawn sketchbooks, so the home page is the
+bookcase they stand on. Dotted paper ground, ink outlines, hard offset shadows, wobbly corners;
+Caveat for titles and spine labels, Patrick Hand for small hand-lettered labels, Nunito for
+reading text (the same family of fonts the sub-sites use). Light = paper, dark = the desk at
+night; the system setting decides until the toggle stores `theme` in localStorage. Each
+category has its own pastel (`--c-<id>`) used for its book spines, the card binding, topic
+sticker, chip dot and section squiggle, always with dark ink (`--on-cat`) on top.
+The hero shelf splits the books over 1-3 shelves to fill them evenly (app.js `layoutShelf`).
 
 ## Possible future work
 

@@ -1,8 +1,13 @@
 /* Home page renderer. Reads window.SITE_CONFIG / CATEGORIES / SITES from
  * assets/sites.js. You should not need to edit this file to add a site.
  * To add a category icon: add an SVG path string to ICONS, then use its key
- * as `icon` in CATEGORIES. To add a category color: add --c-<id> in style.css
- * (light AND both dark blocks); otherwise --c-default is used. */
+ * as `icon` in CATEGORIES. To add a category colour: add --c-<id> on :root in
+ * style.css (one value, used in both themes); otherwise --c-default is used.
+ *
+ * The hero bookcase draws every site as a book spine: thickness grows with
+ * `minutes`, animations are short flipbooks, NEW sites carry a yellow flag.
+ * Spine text is `spine` if a site sets it, else its title minus "The",
+ * "Sketchbook", "in Two Minutes" and ", Explained". */
 (function () {
   "use strict";
 
@@ -27,6 +32,13 @@
     blocks: '<rect x="3" y="3" width="7" height="6" rx="1.5"/><rect x="14" y="3" width="7" height="6" rx="1.5"/><rect x="8.5" y="15" width="7" height="6" rx="1.5"/><path d="M6.5 9v3h11V9M12 12v3"/>',
   };
 
+  // Pencil cup that stands at the end of the bottom shelf.
+  var CUP = '<svg class="cup" viewBox="0 0 56 120" aria-hidden="true"><g stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">' +
+    '<path d="M27 66V6h10v60" fill="#8fd3ff"/><path d="M27 14h4M27 22h6M27 30h4M27 38h6M27 46h4M27 54h6" fill="none"/>' +
+    '<path d="M12 66L8 27l5-12 5 11 4 40z" fill="#ffd24d"/><path d="M8 27l5-12 5 11z" fill="#f4d7ae"/><path d="M11.4 19.2L13 15l1.8 4z" fill="currentColor"/>' +
+    '<path d="M38 66l6-36 6-8 2 10-4 34z" fill="#ff8b7b"/><path d="M44 30l6-8 2 10z" fill="#f4d7ae"/>' +
+    '<path d="M5 62h46l-4 54H9z" fill="var(--cup)"/><path d="M7 76h42" fill="none"/></g></svg>';
+
   var catById = {};
   CATS.forEach(function (c) { catById[c.id] = c; });
   // Sites whose category is missing still show up, under "Other".
@@ -37,6 +49,8 @@
     }
   });
   SITES.sort(function (a, b) { return (b.added || "").localeCompare(a.added || "") || a.title.localeCompare(b.title); });
+  var siteById = {};
+  SITES.forEach(function (s) { siteById[s.id] = s; });
 
   var $ = function (id) { return document.getElementById(id); };
   var esc = function (s) {
@@ -51,9 +65,24 @@
     var days = (Date.now() - new Date(s.added + "T00:00:00").getTime()) / 864e5;
     return days >= 0 && days <= (CONFIG.newBadgeDays || 14);
   };
+  var isAnim = function (s) { return /animation/i.test(s.format || ""); };
   var fmtDate = function (d) {
     try { return new Date(d + "T00:00:00").toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" }); }
     catch (e) { return d; }
+  };
+  // 25 -> "~25 min", 256 -> "~4.5 h"
+  var fmtLen = function (m) {
+    if (!m) return "";
+    return m < 90 ? "~" + m + " min" : "~" + Math.round(m / 30) / 2 + " h";
+  };
+  var spineLabel = function (s) {
+    return s.spine || s.title.replace(/^The /, "").replace(/ Sketchbook$| in Two Minutes$|, Explained$/, "");
+  };
+  // Stable 0..1 number per id, so each book keeps its height between visits.
+  var seed = function (str) {
+    var h = 2166136261;
+    for (var i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
+    return (h >>> 0) / 4294967296;
   };
 
   /* ---------- static bits ---------- */
@@ -64,28 +93,138 @@
   if (CONFIG.title) document.title = CONFIG.title;
 
   var usedCats = CATS.filter(function (c) { return SITES.some(function (s) { return s.category === c.id; }); });
-  var topics = {};
-  SITES.forEach(function (s) { if (s.topic) topics[s.topic] = 1; });
   var latest = SITES.reduce(function (m, s) { return s.added > m ? s.added : m; }, "");
-
-  $("stats").innerHTML = [
-    ["pages", SITES.length],
-    ["topics", Object.keys(topics).length],
-    ["categories", usedCats.length],
-    ["updated", latest ? fmtDate(latest) : "—"],
-  ].map(function (p) { return "<div><dt>" + p[0] + "</dt><dd>" + esc(p[1]) + "</dd></div>"; }).join("");
   if (latest) $("updated").textContent = "Last updated " + fmtDate(latest) + ".";
 
+  var totalMin = SITES.reduce(function (t, s) { return t + (s.minutes || 0); }, 0);
+  $("stats").textContent = SITES.length + " books on " + usedCats.length + " subjects, about " +
+    Math.round(totalMin / 60) + " hours of reading. A thicker spine is a longer read, yellow flags are new.";
+
+  /* ---------- "start here" note ---------- */
   var featured = SITES.filter(function (s) { return s.featured; });
   if (featured.length) {
-    $("featuredWrap").hidden = false;
+    $("startNote").hidden = false;
     $("featured").innerHTML = featured.map(function (s) {
-      var c = catById[s.category];
-      return '<a class="feat" href="' + esc(s.path) + '" style="' + catVar(c.id) + '">' +
-        '<span class="glyph">' + icon(c.icon) + "</span>" +
-        "<span><h3>" + esc(s.title) + "</h3><p>" + esc(s.topic ? s.topic + " · " : "") + esc(s.format || "") +
-        (s.minutes ? " · ~" + s.minutes + " min" : "") + "</p></span></a>";
+      return '<li><a href="' + esc(s.path) + '" style="' + catVar(s.category) + '">' +
+        '<span class="dot" aria-hidden="true"></span><span class="ft">' + esc(s.title) + "</span>" +
+        '<span class="fm">' + esc(fmtLen(s.minutes)) + "</span></a></li>";
     }).join("");
+  } else {
+    document.querySelector(".hero").classList.add("no-note");
+  }
+
+  /* ---------- bookcase ---------- */
+  var catIndex = {};
+  CATS.forEach(function (c, i) { catIndex[c.id] = i; });
+  // Shelf order: by category (so colours cluster), then topic, guides before flipbooks.
+  var books = SITES.slice().sort(function (a, b) {
+    return catIndex[a.category] - catIndex[b.category] ||
+      (a.topic || "").localeCompare(b.topic || "") ||
+      isAnim(a) - isAnim(b) || (a.added || "").localeCompare(b.added || "");
+  });
+  books.forEach(function (s) {
+    var r = seed(s.id);
+    s._w = 24 + 2.7 * Math.sqrt(s.minutes || 45);           // base thickness, px
+    s._h = isAnim(s) ? 66 + r * 6 : /tool/i.test(s.format || "") ? 76 : 80 + r * 18; // % of shelf height
+  });
+
+  function spine(s) {
+    var c = catById[s.category];
+    var meta = [s.format, fmtLen(s.minutes)].filter(Boolean).join(", ");
+    return '<a class="spine' + (isAnim(s) ? " flip" : "") + (isNew(s) ? " fresh" : "") + '" href="' + esc(s.path) +
+      '" data-id="' + esc(s.id) + '" aria-label="' + esc(s.title + (meta ? ", " + meta : "")) +
+      '" style="' + catVar(c.id) + ";--w:" + s._w.toFixed(1) + ";--h:" + s._h.toFixed(1) + '%">' +
+      '<span class="sp-t" aria-hidden="true">' + esc(spineLabel(s)) + "</span>" +
+      '<span class="sp-mark" aria-hidden="true">' + (isAnim(s) ? "&#9654;" : icon(c.icon)) + "</span></a>";
+  }
+
+  var caseEl = $("case"), shelfEl = $("shelf"), peek = $("peek"), shelfKey = "", matchIds = null;
+
+  // Split the books over 1-3 shelves so every shelf is about equally full, then let
+  // flexbox stretch or squeeze the spines to fill each one. If even 3 shelves would
+  // squeeze them too thin (phones, a big catalog), the case scrolls sideways instead.
+  function layoutShelf() {
+    var outer = caseEl.clientWidth;
+    if (!outer) return;
+    var small = outer < 560, k = small ? 0.8 : 1, GAP = 3, CUPW = 58, avail = outer - 28;
+    var total = books.reduce(function (t, s) { return t + s._w * k + GAP; }, CUPW);
+    var rows = total <= avail * 1.3 ? 1 : total <= avail * 2.6 ? 2 : 3;
+    var per = total / rows;
+    var width = per * 0.8 > avail ? Math.ceil(per * 0.85) + 28 : 0;
+    var key = rows + "|" + small + "|" + width;
+    if (key === shelfKey) return;
+    shelfKey = key;
+
+    var lines = [];
+    for (var r = 0; r < rows; r++) lines.push([]);
+    var cum = 0;
+    books.forEach(function (s) {
+      var w = s._w * k + GAP;
+      lines[Math.min(rows - 1, Math.floor((cum + w / 2) / per))].push(s);
+      cum += w;
+    });
+    caseEl.classList.toggle("small", small);
+    shelfEl.style.width = width ? width + "px" : "";
+    shelfEl.innerHTML = lines.map(function (ln, i) {
+      return '<div class="row">' + ln.map(spine).join("") + (i === rows - 1 ? CUP : "") + "</div>";
+    }).join("");
+    fitLabels();
+    dimShelf();
+  }
+
+  // Shrink a spine's lettering until its whole label fits (down to 12px, then "…").
+  // The label's natural length is measured on a hidden meter at 100px, because an
+  // ellipsis hides the overflow from scrollHeight.
+  var meter = document.createElement("span");
+  meter.setAttribute("aria-hidden", "true");
+  meter.style.cssText = "position:absolute;left:-9999px;top:0;visibility:hidden;white-space:nowrap;font-size:100px";
+  document.body.appendChild(meter);
+  function fitLabels() {
+    shelfEl.querySelectorAll(".sp-t").forEach(function (t) {
+      t.style.fontSize = "";
+      var cs = getComputedStyle(t);
+      meter.style.fontFamily = cs.fontFamily;
+      meter.style.fontWeight = cs.fontWeight;
+      meter.textContent = t.textContent;
+      var room = t.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - 2;
+      var fit = Math.floor(room / meter.offsetWidth * 100);
+      if (fit < parseFloat(cs.fontSize)) t.style.fontSize = Math.max(12, fit) + "px";
+    });
+  }
+
+  function dimShelf() {
+    shelfEl.querySelectorAll(".spine").forEach(function (a) {
+      a.classList.toggle("dim", !!matchIds && !matchIds[a.getAttribute("data-id")]);
+    });
+  }
+
+  function showPeek(a) {
+    var s = siteById[a.getAttribute("data-id")];
+    if (!s) return;
+    var line = [s.format, fmtLen(s.minutes)].filter(Boolean).join(", ") + (isNew(s) ? " (new)" : "");
+    peek.innerHTML = "<b>" + esc(s.title) + "</b>" + esc(line);
+    peek.hidden = false;
+    var wrap = peek.parentNode.getBoundingClientRect(), r = a.getBoundingClientRect();
+    var x = r.left - wrap.left + r.width / 2, half = peek.offsetWidth / 2;
+    var left = Math.max(half + 2, Math.min(wrap.width - half - 2, x));
+    peek.style.left = left + "px";
+    peek.style.top = (r.top - wrap.top) + "px";
+    peek.style.setProperty("--ax", (x - left + half) + "px");
+  }
+  var hidePeek = function () { peek.hidden = true; };
+  shelfEl.addEventListener("pointerover", function (e) { var a = e.target.closest(".spine"); if (a) showPeek(a); });
+  shelfEl.addEventListener("pointerleave", hidePeek);
+  shelfEl.addEventListener("focusin", function (e) { var a = e.target.closest(".spine"); if (a) showPeek(a); });
+  shelfEl.addEventListener("focusout", hidePeek);
+  caseEl.addEventListener("scroll", hidePeek, { passive: true });
+
+  layoutShelf();
+  if (window.ResizeObserver) new ResizeObserver(layoutShelf).observe(caseEl);
+  else window.addEventListener("resize", layoutShelf);
+  // Caveat may arrive after the first layout: refit the spine labels when it does.
+  if (document.fonts && document.fonts.load) {
+    document.fonts.load('700 20px "Caveat"').then(fitLabels, function () {});
+    document.fonts.addEventListener("loadingdone", fitLabels);
   }
 
   /* ---------- filter state ---------- */
@@ -100,9 +239,16 @@
       return { id: c.id, name: c.name, n: SITES.filter(function (s) { return s.category === c.id; }).length };
     }));
     $("chips").innerHTML = all.map(function (c) {
-      return '<button class="chip" role="tab" type="button" data-cat="' + c.id + '" aria-selected="' + (state.cat === c.id) + '">' +
+      return '<button class="chip" role="tab" type="button" data-cat="' + c.id + '" aria-selected="' + (state.cat === c.id) + '"' +
+        (c.id === "all" ? "" : ' style="' + catVar(c.id) + '"') + ">" +
+        (c.id === "all" ? "" : '<span class="dot" aria-hidden="true"></span>') +
         esc(c.name) + ' <span class="n">' + c.n + "</span></button>";
     }).join("");
+    // Keep the selected chip visible in the sideways-scrolling strip (e.g. after a #cat= link).
+    var strip = $("chips"), sel = strip.querySelector('[aria-selected="true"]');
+    if (sel && sel.offsetLeft - strip.offsetLeft + sel.offsetWidth > strip.clientWidth) {
+      strip.scrollLeft = sel.offsetLeft - strip.offsetLeft - 8;
+    }
   }
 
   function hl(text, q) {
@@ -121,18 +267,17 @@
 
   function card(s, q) {
     var c = catById[s.category];
-    var meta = [s.minutes ? "~" + s.minutes + " min" : "", s.added ? fmtDate(s.added) : ""].filter(Boolean).join(" · ");
     return '<article class="card" style="' + catVar(c.id) + '">' +
       '<div class="card-top">' +
         (s.topic ? '<span class="topic">' + esc(s.topic) + "</span>" : "") +
         '<span class="format">' + esc(s.format || "") + "</span>" +
-        (isNew(s) ? '<span class="new">NEW</span>' : "") +
+        (isNew(s) ? '<span class="new">new!</span>' : "") +
       "</div>" +
       '<h3><a href="' + esc(s.path) + '">' + hl(s.title, q) + "</a></h3>" +
       "<p>" + hl(s.description, q) + "</p>" +
       '<div class="card-foot">' +
-        '<div class="tags">' + (s.tags || []).slice(0, 4).map(function (t) { return '<span class="tag">#' + hl(t, q) + "</span>"; }).join("") + "</div>" +
-        '<span class="meta">' + esc(meta) + ' <span class="go" aria-hidden="true">→</span></span>' +
+        '<div class="tags">' + (s.tags || []).slice(0, 4).map(function (t) { return "<span>#" + hl(t, q) + "</span>"; }).join("") + "</div>" +
+        '<span class="meta">' + esc(fmtLen(s.minutes)) + '<span class="go" aria-hidden="true">&rarr;</span></span>' +
       "</div></article>";
   }
 
@@ -140,21 +285,24 @@
     var q = state.q.trim().toLowerCase();
     var html = "";
     var shown = 0;
+    var ids = {};
     usedCats.forEach(function (c) {
       if (state.cat !== "all" && state.cat !== c.id) return;
       var list = SITES.filter(function (s) { return s.category === c.id && matches(s, q); });
       if (!list.length) return;
       shown += list.length;
+      list.forEach(function (s) { ids[s.id] = 1; });
       html += '<section class="cat" id="cat-' + c.id + '" style="' + catVar(c.id) + '">' +
         '<div class="cat-head"><span class="glyph">' + icon(c.icon) + "</span>" +
         "<div><h2>" + esc(c.name) + "</h2>" + (c.blurb ? "<p>" + esc(c.blurb) + "</p>" : "") + "</div>" +
-        '<span class="count">' + list.length + (list.length === 1 ? " page" : " pages") + "</span></div>" +
+        '<span class="count">' + list.length + (list.length === 1 ? " book" : " books") + "</span></div>" +
         '<div class="grid">' + list.map(function (s) { return card(s, q); }).join("") + "</div></section>";
     });
     $("sections").innerHTML = html;
     $("empty").hidden = shown > 0;
-    // Hide "Start here" while the user is filtering.
-    if (featured.length) $("featuredWrap").hidden = !!q || state.cat !== "all";
+    // While filtering, books that don't match fade back on the shelf.
+    matchIds = q || state.cat !== "all" ? ids : null;
+    dimShelf();
   }
 
   /* ---------- events ---------- */

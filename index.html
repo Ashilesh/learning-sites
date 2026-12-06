@@ -9,8 +9,8 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b1020'/%3E%3Cpath d='M8 11l6 5-6 5' stroke='%2334e0a1' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M16 22h8' stroke='%2334e0a1' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Nunito:wght@400;600;700;800&family=Patrick+Hand&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css?v=5">
 <script>
   // Apply saved theme before paint (avoids a flash).
   try { var t = localStorage.getItem("theme"); if (t) document.documentElement.setAttribute("data-theme", t); } catch (e) {}
@@ -34,15 +34,21 @@
 
 <main>
   <section class="hero wrap">
-    <p class="prompt"><span class="ps1" data-config="prompt">~/explainers</span> <span class="cmd">ls --by-category</span><span class="caret" aria-hidden="true"></span></p>
-    <h1>How computers <em>really</em> work, one hands-on page at a time.</h1>
-    <p class="tagline" data-config="tagline"></p>
-    <dl class="stats" id="stats"></dl>
-  </section>
-
-  <section class="wrap featured-wrap" id="featuredWrap" hidden>
-    <h2 class="section-label">Start here</h2>
-    <div class="featured" id="featured"></div>
+    <div class="hero-title">
+      <h1>How computers <span class="hl">really</span> work, one sketchbook at a time.</h1>
+      <p class="tagline" data-config="tagline"></p>
+    </div>
+    <aside class="note" id="startNote" aria-labelledby="startTitle" hidden>
+      <h2 id="startTitle">New here? Start with</h2>
+      <ol id="featured"></ol>
+    </aside>
+    <figure class="case-wrap">
+      <div class="case" id="case" role="group" aria-label="Bookshelf: every explainer, one book each">
+        <div class="shelf" id="shelf"></div>
+      </div>
+      <div class="peek" id="peek" aria-hidden="true" hidden></div>
+      <figcaption class="case-cap" id="stats"></figcaption>
+    </figure>
   </section>
 
   <section class="wrap" id="catalog" aria-label="All sites">
@@ -56,7 +62,7 @@
     </div>
 
     <div id="sections"></div>
-    <p class="empty" id="empty" hidden>No sites match that. Try a different word or clear the filter.</p>
+    <p class="empty" id="empty" hidden>No book on the shelf matches that. Try another word or pick "All".</p>
   </section>
 </main>
 
@@ -67,7 +73,7 @@
 <noscript><p class="wrap">This page needs JavaScript to list the sites. You can still browse the folders directly: <a href="PQC/quantum-safe-locks.html">PQC</a>, <a href="QUIC/index.html">QUIC</a>, <a href="QUIC/animation.html">QUIC animation</a>, <a href="wasm/index.html">Wasm</a>, <a href="wasm/animation.html">Wasm animation</a>, <a href="PQC-v2/index.html">PQC sketchbook</a>, <a href="Cryptography/dist/index.html">Cryptography</a>, <a href="Cryptography/dist/animation.html">Cryptography animation</a>, <a href="quantum-computing/index.html">Quantum computing</a>, <a href="helm-k8/index.html">Kubernetes &amp; Helm</a>, <a href="shaders/index.html">Shaders</a>, <a href="eBPF/index.html">eBPF</a>, <a href="Cybersecurity/index.html">Cybersecurity</a>, <a href="System%20Design/index.html">System Design</a>, <a href="helm-visualizer/dist/index.html">Helm Topology</a>, <a href="OS/index.html">Operating Systems</a>, <a href="GPU/index.html">GPU</a>, <a href="Networking/index.html">Networking</a>, <a href="IOT/index.html">IoT</a>, <a href="AI/index.html">AI</a>, <a href="AWS/index.html">AWS</a>.</p></noscript>
 
 <!-- Data first, then the renderer. To add a site, edit assets/sites.js only. -->
-<script src="assets/sites.js"></script>
-<script src="assets/app.js"></script>
+<script src="assets/sites.js?v=5"></script>
+<script src="assets/app.js?v=5"></script>
 </body>
 </html>

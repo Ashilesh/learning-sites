@@ -16,10 +16,9 @@
 
 window.SITE_CONFIG = {
   title: "Tech Explainers",
-  prompt: "~/explainers",
   tagline:
-    "Hands-on, visual guides to how computers and the internet really work. " +
-    "Every page has a toy you can poke at.",
+    "Hand-drawn, hands-on guides in plain words. Every book on the shelf has " +
+    "drawings, 3D models and toys you can poke at.",
   // Sites added within this many days get a "NEW" badge.
   newBadgeDays: 14,
 };
@@ -59,7 +58,9 @@ window.CATEGORIES = [
  *   tags        : lowercase search keywords
  *   added       : "YYYY-MM-DD" (drives sorting and the NEW badge)
  *   minutes     : optional rough time to read/watch
- *   featured    : optional true — pinned to the "Start here" strip
+ *   featured    : optional true — listed on the "New here? Start with" note
+ *   spine       : optional short text for the book spine on the home-page shelf
+ *                 (default: title minus "The", "Sketchbook", "in Two Minutes", ", Explained")
  * ------------------------------------------------------------------- */
 window.SITES = [
   {
