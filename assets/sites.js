@@ -43,6 +43,7 @@ window.CATEGORIES = [
   { id: "ai",         name: "AI & Machine Learning",   icon: "spark",   blurb: "Models, training and inference, minus the hype." },
   { id: "cloud",      name: "Cloud & DevOps",          icon: "cloud",   blurb: "Containers, deployment pipelines and running things at scale." },
   { id: "architecture", name: "System Design",         icon: "blocks",  blurb: "Servers, caches, queues and databases wired together so big apps don't fall over." },
+  { id: "supply-chain", name: "Supply Chain & Manufacturing", icon: "clipboard", blurb: "What things are made of: parts lists, factories, SBOMs and knowing what's inside." },
   { id: "algorithms", name: "Algorithms & Data Structures", icon: "tree", blurb: "The ideas underneath every fast program." },
   { id: "quantum",    name: "Quantum Computing",       icon: "atom",    blurb: "Qubits, entanglement and the machines being built from them." },
   { id: "graphics",   name: "Graphics & GPUs",         icon: "prism",   blurb: "Shaders, pixels and how the GPU paints every frame." },
@@ -296,11 +297,12 @@ window.SITES = [
     path: "System%20Design/index.html",
     category: "architecture",
     topic: "System Design",
-    format: "Interactive guide · 15 chapters",
+    format: "Interactive guide · 16 chapters",
     description:
       "System design, doodled: from \"what is a server?\" to load balancers, caching, sharding, CAP, queues, consensus and p99 latency, " +
-      "with a pizza-restaurant analogy, a 3D data center, 12 real-world designs, AI systems, a design-doc template and a quiz.",
-    tags: ["system design", "architecture", "distributed systems", "scalability", "load balancer", "caching", "cdn", "database", "sharding", "replication", "cap theorem", "queues", "pub/sub", "microservices", "consensus", "latency", "p99", "reliability", "rate limiting", "rag", "vector search", "interview"],
+      "with a pizza-restaurant analogy, a 3D data center, 12 real-world designs, 18 retellings in 3D of how Discord, Netflix, Slack, Stripe and others " +
+      "really built theirs (and how AWS, GitHub, Cloudflare, Facebook, Roblox and CrowdStrike broke), AI systems, a design-doc template and a quiz.",
+    tags: ["system design", "architecture", "distributed systems", "scalability", "load balancer", "caching", "cdn", "database", "sharding", "replication", "cap theorem", "queues", "pub/sub", "microservices", "consensus", "latency", "p99", "reliability", "rate limiting", "rag", "vector search", "interview", "tech blogs", "case studies", "discord", "netflix", "uber", "twitter", "memcache", "figma", "h3", "snowflake", "dropbox", "stripe", "outages", "post-mortem", "github", "cloudflare", "aws s3", "facebook outage", "bgp", "slack", "shopify", "kafka", "linkedin", "roblox", "crowdstrike", "dynamodb", "consul"],
     added: "2026-11-27",
     minutes: 180,
   },
@@ -424,6 +426,22 @@ window.SITES = [
     added: "2026-12-06",
     minutes: 240,
     spine: "DevOps",
+  },
+
+  {
+    id: "bom-sketchbook",
+    title: "The BOM Sketchbook",
+    path: "BOM/index.html",
+    category: "supply-chain",
+    topic: "BOM",
+    format: "Interactive guide · 20 chapters",
+    description:
+      "Bills of Materials from a sandwich recipe to production: BOM lines, levels, roll-ups, where-used, EBOM vs MBOM, 150% BOMs, ECR/ECO, MRP, " +
+      "then SBOM, VEX, HBOM, CBOM, AI-BOM, CycloneDX inside out (1.0 to 1.7 and the announced 2.0), SPDX, SBOM pipelines, laws and best practices. A 3D model in every chapter.",
+    tags: ["bom", "bill of materials", "manufacturing", "supply chain", "ebom", "mbom", "service bom", "configurable bom", "150% bom", "mrp", "erp", "plm", "eco", "ecr", "where-used", "sbom", "software bill of materials", "vex", "vdr", "cbom", "hbom", "aibom", "ml-bom", "saasbom", "obom", "cyclonedx", "cyclonedx 1.7", "cyclonedx 2.0", "ecma-424", "spdx", "purl", "cve", "log4shell", "post-quantum", "cra", "security", "3d"],
+    added: "2026-12-09",
+    minutes: 200,
+    spine: "BOM",
   },
 
   // ↓↓↓ ADD NEW SITES HERE ↓↓↓

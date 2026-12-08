@@ -32,6 +32,8 @@ Cybersecurity/      Cyber Sketchbook (single page + styles.css/app.js/labs.js). 
 System Design/      System Design Sketchbook (index + 14 chapter pages + css/ + js/). Folder name has a space, so
                     links use System%20Design/. Top bar + chapter menu are built by js/app.js (SD.CHAPTERS):
                     the dashed .home-link lives there, not in each page.
+                    blogs.html ("Tech Blog Stories") retells real engineering posts as 3D tabletop scenes:
+                    js/diorama.js is the small three.js engine, js/blogs.js holds the stories (steps + source links).
 helm-visualizer/    Helm Topology (interactive tool: real Helm compiled to WebAssembly renders a chart in the browser,
                     then the resource graph is drawn). Only dist/ is in the repo (built elsewhere), so edit dist/ directly.
                     Needs http(s): ES modules + a Web Worker + fetch of helm/helm.wasm.gz (~14 MB) do NOT work over file://.
@@ -45,6 +47,11 @@ AI/                 The AI Sketchbook (single page + css/ + js/, 21 chapters). H
 AWS/                Cloud Sketchbook, about AWS (single page, hash-routed; chapters live in js/content-*.js as CHAPTERS).
                     Home link is a dashed .home-link first in .top-in.
 Devops/             DevOps Doodle Book (single page + css/ + js/, 20 chapters + bonus, three.js r128 from a CDN).
+                    Home link is a dashed .home-link first in .topbar-in.
+BOM/                The BOM Sketchbook (single page + css/ + js/, 20 chapters + bonus, three.js r128 from a CDN).
+                    js/kit.js is the small 3D engine (scenes mount only near the viewport; `x.fit = W` keeps a scene
+                    W units wide in view on narrow stages); scenes live in js/scenes-1.js (ch 1-9) and js/scenes-2.js
+                    (ch 10-20). index.html loads its own css/js with ?v=N: bump N when you change them.
                     Home link is a dashed .home-link first in .topbar-in.
 <TOPIC>/            ← new sub-sites go in their own top-level folder
 ```
@@ -133,9 +140,9 @@ Checklist after any home-page change:
 
 ## Existing categories (ids)
 
-security, networking, systems, iot, web, data, ai, cloud, architecture, algorithms, quantum, graphics
-(Only `security`, `networking`, `systems`, `iot`, `web`, `ai`, `cloud`, `architecture`, `quantum` and `graphics` currently have sites.
-`architecture` is shown as "System Design"; `iot` as "IoT & Electronics".)
+security, networking, systems, iot, web, data, ai, cloud, architecture, supply-chain, algorithms, quantum, graphics
+(Only `security`, `networking`, `systems`, `iot`, `web`, `ai`, `cloud`, `architecture`, `supply-chain`, `quantum` and `graphics` currently have sites.
+`architecture` is shown as "System Design"; `iot` as "IoT & Electronics"; `supply-chain` as "Supply Chain & Manufacturing".)
 
 ## Theme
 

@@ -1,0 +1,1410 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The BOM Sketchbook</title>
+<meta name="description" content="A fun, visual sketchbook guide to Bills of Materials: from a sandwich recipe to factory BOMs, SBOM, CBOM, VEX and CycloneDX 1.7 / 2.0, with a 3D model in every chapter.">
+<script>
+  (function () {
+    try {
+      var t = localStorage.getItem("bom-theme");
+      if (!t) t = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fira+Code:wght@400;500&family=Nunito:wght@400;700;800&family=Patrick+Hand&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=5">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="rough"><feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="3"/></filter>
+  <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--ink)"/></marker>
+</svg>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="home-link" href="../index.html">← <span>All explainers</span></a>
+    <a class="logo" href="#top"><span class="ico">🧾</span><span>BOM <span class="long">Sketchbook</span></span></a>
+    <span class="spacer"></span>
+    <button class="icon-btn" id="themeBtn" type="button" aria-label="Toggle night mode"><span id="themeIco">🌙</span><span class="lbl" id="themeLbl">Night</span></button>
+    <button class="icon-btn" id="menuBtn" type="button" aria-label="Open chapters"><span>📚</span><span class="lbl">Chapters</span></button>
+  </div>
+  <div class="progress" id="progress"></div>
+</header>
+
+<div class="backdrop" id="backdrop"></div>
+<nav class="drawer" id="drawer" aria-label="Chapters">
+  <h3>📚 Chapters <button class="icon-btn" id="closeDrawer" type="button" aria-label="Close">✖</button></h3>
+  <p class="muted" id="doneCount">⭐ 0 chapters done</p>
+  <ul class="toc" id="toc"></ul>
+</nav>
+
+<main id="top">
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <p class="kid">a sketchbook guide for absolutely everyone ✏️</p>
+        <h1><span class="w w1">The</span> <span class="w w2">BOM</span> <span class="w w3">Sketchbook</span></h1>
+        <p class="sub">Everything is made of <b>things</b>. A <span class="hl">Bill of Materials</span> is the list of those things. Learn it from a sandwich 🥪 all the way to <b>SBOM</b>, <b>CBOM</b>, <b>VEX</b> and <b>CycloneDX 1.7 &amp; 2.0</b>.</p>
+        <div class="badges">
+          <span class="badge" style="background:var(--n-green)">🧒 Kid-friendly</span>
+          <span class="badge" style="background:var(--n-yellow)">🎮 21 interactive 3D models</span>
+          <span class="badge" style="background:var(--n-pink)">🏭 Factory + 💾 software</span>
+          <span class="badge" style="background:var(--n-blue)">🚀 Basics → expert</span>
+        </div>
+        <div class="cta-row">
+          <a class="btn pink" href="#ch1">Start Chapter 1 →</a>
+          <a class="btn ghost" href="#map">🗺️ See the map</a>
+        </div>
+      </div>
+      <div class="stage" data-scene="hero">
+        <div class="stage-view"><span class="stage-tag">3D · Bolty the robot</span><span class="stage-hint">↔ drag to spin</span><div class="loading">✏️ sketching in 3D…</div><div class="stage-caption"></div></div>
+        <div class="stage-ui"></div>
+      </div>
+    </div>
+
+    <div class="grid g2 block">
+      <div class="note reveal">
+        <h4>💡 BOM in one sentence</h4>
+        <p style="font-size:1.12em">A <b>Bill of Materials (BOM)</b> is a complete, structured list of every part, ingredient or component needed to make a product, <b>how many</b> of each, and <b>how they fit together</b>.</p>
+      </div>
+      <div class="note pink reveal">
+        <h4>🧒 Explain it like I'm 5</h4>
+        <p style="font-size:1.12em">When you bake cookies 🍪, the recipe says “2 eggs, 1 cup of sugar, 1 bag of chocolate chips”. A BOM is a <b>recipe for making anything</b>: a bike, a phone, an aeroplane, or even an app.</p>
+      </div>
+    </div>
+
+    <!-- learning map -->
+    <div class="block" id="map">
+      <h3 class="block-title">🗺️ Your learning map</h3>
+      <div class="map">
+        <a href="#ch1" style="background:var(--n-pink)"><b>Part 1 · Basics</b><span>What a BOM is, BOM lines, trees, maths, where-used (Ch 1-5)</span></a>
+        <a href="#ch6" style="background:var(--n-orange)"><b>Part 2 · Factory</b><span>EBOM, MBOM, configurable BOMs, changes, MRP (Ch 6-9)</span></a>
+        <a href="#ch10" style="background:var(--n-blue)"><b>Part 3 · Software</b><span>SBOM, making SBOMs, VEX, the xBOM family, CBOM (Ch 10-14)</span></a>
+        <a href="#ch15" style="background:var(--n-purple)"><b>Part 4 · Standards</b><span>CycloneDX inside out, 1.0 → 1.7 → 2.0, SPDX (Ch 15-17)</span></a>
+        <a href="#ch18" style="background:var(--n-green)"><b>Part 5 · Production</b><span>Pipelines, rules, best practices, the capstone (Ch 18-20)</span></a>
+        <a href="#bonus" style="background:var(--n-yellow)"><b>🎁 Bonus</b><span>Cheat sheet, glossary and the big quiz</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PART 1 ================= -->
+<div class="part-banner wrap reveal">
+  <span class="pill">Part 1</span>
+  <h2 class="c-pink">The basics</h2>
+  <p>No jargon yet. Sandwiches, robots and bicycles. By the end of Part 1 you'll read any BOM like a pro.</p>
+</div>
+
+<!-- CH1 -->
+<section class="chapter" id="ch1" data-num="1" data-short="What is a BOM?" data-part="Part 1 · Basics" data-color="var(--pink)">
+  <div class="wrap">
+    <header class="ch-head">
+      <div class="ch-num" style="background:var(--pink)">1</div>
+      <div><div class="kicker">Part 1 · The basics <span class="lvl lvl-1">Beginner</span></div><h2>What is a BOM?</h2><p class="tag">A shopping list + a recipe + a family tree, for things.</p></div>
+    </header>
+
+    <div class="split">
+      <div class="stage" data-scene="sandwich">
+        <div class="stage-view"><span class="stage-tag">3D · Build a sandwich</span><span class="stage-hint">↔ drag to spin</span><div class="loading">✏️ sketching in 3D…</div><div class="stage-caption"></div></div>
+        <div class="stage-ui"></div>
+      </div>
+      <div>
+        <p>Every product in the world is made from smaller things. A sandwich is made of bread, cheese and tomato. A bike is made of a frame, wheels and a chain. An app is made of code libraries.</p>
+        <p>A <b>Bill of Materials</b> (say “B-O-M” or “bomb”) writes all of those things down in one list so that <b>anyone</b> can:</p>
+        <ul>
+          <li>🛒 <b>buy</b> the right parts,</li>
+          <li>🔧 <b>build</b> the product the same way every time,</li>
+          <li>💰 <b>price</b> it,</li>
+          <li>🩺 <b>fix</b> it when something breaks.</li>
+        </ul>
+        <div class="note green tilt-r"><h4>🔤 The name</h4><p>“Bill” is an old word for a written list (like a restaurant bill). “Materials” are the stuff. So: <b>the written list of stuff</b>.</p></div>
+      </div>
+    </div>
+
+    <div class="block">
+      <h3 class="block-title">✏️ A recipe card is a BOM</h3>
+      <figure class="sketch-box scroll-x">
+        <svg class="sketch" viewBox="0 0 900 330" role="img" aria-label="A cookie recipe card next to a toy car BOM card: same shape of information">
+          <g class="rough">
+            <rect x="20" y="20" width="360" height="290" rx="14" class="ink f-nyellow"/>
+            <line x1="20" y1="70" x2="380" y2="70" class="thin"/>
+            <rect x="520" y="20" width="360" height="290" rx="14" class="ink f-nblue"/>
+            <line x1="520" y1="70" x2="880" y2="70" class="thin"/>
+            <path d="M400 165 C 440 130, 470 130, 500 165" class="ink" marker-end="url(#arr)"/>
+            <circle cx="330" cy="250" r="34" class="ink f-orange"/><circle cx="320" cy="240" r="5" class="f-paper"/><circle cx="342" cy="258" r="5" class="f-paper"/>
+            <rect x="760" y="225" width="90" height="34" rx="8" class="ink f-red"/><circle cx="780" cy="265" r="12" class="ink f-card"/><circle cx="830" cy="265" r="12" class="ink f-card"/>
+          </g>
+          <text x="40" y="55" class="big dark">🍪 Cookies</text>
+          <text x="40" y="105" class="dark">2 × egg</text><text x="40" y="135" class="dark">1 × cup of sugar</text><text x="40" y="165" class="dark">250 g × butter</text><text x="40" y="195" class="dark">1 × bag of choc chips</text><text x="40" y="225" class="dark">Steps: mix, scoop, bake</text>
+          <text x="450" y="125" class="mid">same idea!</text>
+          <text x="540" y="55" class="big dark">🚗 Toy car</text>
+          <text x="540" y="105" class="dark">1 × body (red)</text><text x="540" y="135" class="dark">4 × wheel</text><text x="540" y="165" class="dark">2 × axle</text><text x="540" y="195" class="dark">8 × screw M2</text><text x="540" y="225" class="dark">Steps: routing (Ch 9)</text>
+        </svg>
+        <figcaption>What + how many (+ how to put it together). Cooks call it a recipe; engineers call it a BOM.</figcaption>
+      </figure>
+    </div>
+
+    <div class="block">
+      <h3 class="block-title">🌍 BOMs are everywhere</h3>
+      <div class="tiles">
+        <div class="tile"><span class="e">🍕</span><b>Pizza</b><span>~8 ingredients</span></div>
+        <div class="tile"><span class="e">🚲</span><b>Bicycle</b><span>a few hundred parts</span></div>
+        <div class="tile"><span class="e">🚗</span><b>Car</b><span>~30,000 parts</span></div>
+        <div class="tile"><span class="e">✈️</span><b>Jumbo jet</b><span>millions of parts</span></div>
+        <div class="tile"><span class="e">📱</span><b>App</b><span>hundreds of code libraries</span></div>
+        <div class="tile"><span class="e">🤖</span><b>AI model</b><span>data + model + code</span></div>
+      </div>
+    </div>
+
+    <div class="block">
+      <h3 class="block-title">❓ The 5 questions a BOM answers</h3>
+      <div class="steps">
+        <div class="step"><h4>What?</h4><p>Which parts: names and part numbers.</p></div>
+        <div class="step"><h4>How many?</h4><p>Quantity of each, with a unit (pieces, grams, metres).</p></div>
+        <div class="step"><h4>How do they fit?</h4><p>Which parts go into which bigger part (the tree).</p></div>
+        <div class="step"><h4>From where?</h4><p>Who makes or sells each part.</p></div>
+        <div class="step"><h4>How much?</h4><p>Cost of every part, added up to the cost of the product.</p></div>
+      </div>
+    </div>
+
+    <div class="block">
+      <h3 class="block-title">👥 Who reads the BOM?</h3>
+      <div class="tiles">
+        <div class="tile"><span class="e">📐</span><b>Designers</b><span>“what did we design?”</span></div>
+        <div class="tile"><span class="e">🛒</span><b>Buyers</b><span>“what must we order?”</span></div>
+        <div class="tile"><span class="e">🏭</span><b>Factory</b><span>“what do we build today?”</span></div>
+        <div class="tile"><span class="e">💰</span><b>Finance</b><span>“what does it cost?”</span></div>
+        <div class="tile"><span class="e">🔧</span><b>Repair</b><span>“which spare fits?”</span></div>
+        <div class="tile"><span class="e">🛡️</span><b>Security</b><span>“is anything inside unsafe?”</span></div>
+      </div>
+    </div>
+
+    <p class="big-quote reveal">“If it's not on the BOM, <span class="c-pink">it doesn't exist</span>.” <br><span class="hand muted" style="font-size:.6em">— every factory, ever</span></p>
+    <button class="btn mark-done" type="button" data-ch="ch1">⭐ Mark chapter as done</button>
+  </div>
+</section>
+
+<!-- CH2 -->
+<section class="chapter" id="ch2" data-num="2" data-short="Anatomy of a BOM line" data-part="Part 1 · Basics" data-color="var(--orange)">
+  <div class="wrap">
+    <header class="ch-head">
+      <div class="ch-num" style="background:var(--orange)">2</div>
+      <div><div class="kicker">Part 1 · The basics <span class="lvl lvl-1">Beginner</span></div><h2>Anatomy of a BOM line</h2><p class="tag">Every row is a little ID card for one part.</p></div>
+    </header>
+
+    <div class="split">
+      <div class="stage" data-scene="bins">
+        <div class="stage-view"><span class="stage-tag">3D · The parts shelf</span><span class="stage-hint">tap a bin</span><div class="loading">✏️ sketching in 3D…</div><div class="stage-caption"></div></div>
+        <div class="stage-ui"></div>
+      </div>
+      <div>
+        <p>A BOM is usually a <b>table</b>. Each <b>row</b> (a “BOM line”) is one part. Each <b>column</b> tells you one fact about it.</p>
+        <p>Here is the real BOM for <b>Bolty</b>, the robot from the top of the page:</p>
+        <div class="note blue"><h4>🧠 Key idea</h4><p>The <b>part number</b> is the part's name tag. Two parts that look the same but have different numbers are <b>different parts</b>. Two different-looking rows with the same number are the <b>same part</b>.</p></div>
+      </div>
+    </div>
+
+    <div class="block tbl-wrap">
+      <table class="bom">
+        <thead><tr><th>Level</th><th>Part #</th><th>Rev</th><th>Description</th><th>Qty</th><th>UoM</th><th>Make / Buy</th><th>Supplier</th><th>Unit cost</th></tr></thead>
+        <tbody>
+          <tr><td><span class="lv lv0">0</span></td><td class="pn">RB-1000</td><td>C</td><td><b>Bolty robot</b> (finished)</td><td class="num">1</td><td>each</td><td>Make</td><td>us!</td><td class="num">—</td></tr>
+          <tr><td><span class="lv lv1">1</span></td><td class="pn">100-001</td><td>A</td><td class="ind1">M3 screw, 8 mm</td><td class="num">12</td><td>each</td><td>Buy</td><td>BoltBros</td><td class="num">$0.02</td></tr>
+          <tr><td><span class="lv lv1">1</span></td><td class="pn">100-002</td><td>B</td><td class="ind1">Wheel, 40 mm</td><td class="num">2</td><td>each</td><td>Buy</td><td>RollerCo</td><td class="num">$1.20</td></tr>
+          <tr><td><span class="lv lv1">1</span></td><td class="pn">200-010</td><td>A</td><td class="ind1">Battery, AA</td><td class="num">2</td><td>each</td><td>Buy</td><td>ZapCell</td><td class="num">$0.40</td></tr>
+          <tr><td><span class="lv lv1">1</span></td><td class="pn">200-020</td><td>A</td><td class="ind1">Mini motor, 3 V</td><td class="num">2</td><td>each</td><td>Buy</td><td>SpinWorks</td><td class="num">$2.10</td></tr>
+          <tr><td><span class="lv lv1">1</span></td><td class="pn">300-001</td><td>D</td><td class="ind1">Brain board (with firmware)</td><td class="num">1</td><td>each</td><td>Make</td><td>us!</td><td class="num">$3.50</td></tr>
+          <tr><td><span class="lv lv1">1</span></td><td class="pn">400-001</td><td>A</td><td class="ind1">Paint, pink</td><td class="num">0.05</td><td>litre</td><td>Buy</td><td>ColorPop</td><td class="num">$9.00 /L</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="block">
+      <h3 class="block-title">🃏 Flip the column cards</h3>
+      <div class="grid g4">
+        <div class="flip"><div class="flip-in"><div class="face" style="background:var(--n-pink)"><span class="e">🏷️</span><h4>Part number</h4><small>tap to flip</small></div><div class="face back"><p>A unique ID for the part, like a passport number. Never reuse one for something different.</p></div></div></div>
+        <div class="flip"><div class="flip-in"><div class="face" style="background:var(--n-orange)"><span class="e">🔁</span><h4>Revision</h4><small>tap to flip</small></div><div class="face back"><p>Which version of the design: A, B, C… A small fix that still fits the same way bumps the revision (Ch 8).</p></div></div></div>
+        <div class="flip"><div class="flip-in"><div class="face" style="background:var(--n-yellow)"><span class="e">🔢</span><h4>Quantity</h4><small>tap to flip</small></div><div class="face back"><p>How many go into <b>one</b> of the parent (“quantity per”). Not the total for an order: that's maths (Ch 4).</p></div></div></div>
+        <div class="flip"><div class="flip-in"><div class="face" style="background:var(--n-green)"><span class="e">📏</span><h4>Unit of measure</h4><small>tap to flip</small></div><div class="face back"><p>Each, metre, litre, gram, roll… “0.05” only makes sense next to “litre”. Missing units cause real disasters.</p></div></div></div>
+        <div class="flip"><div class="flip-in"><div class="face" style="background:var(--n-blue)"><span class="e">🪜</span><h4>Level</h4><small>tap to flip</small></div><div class="face back"><p>How deep in the tree the part sits. 0 is the finished product, 1 is its direct parts, and so on (Ch 3).</p></div></div></div>
+        <div class="flip"><div class="flip-in"><div class="face" style="background:var(--n-purple)"><span class="e">🏭</span><h4>Make / Buy</h4><small>tap to flip</small></div><div class="face back"><p>Do we build this ourselves (it gets its own BOM) or buy it ready-made from a supplier?</p></div></div></div>
+        <div class="flip"><div class="flip-in"><div class="face" style="background:var(--n-pink)"><span class="e">📍</span><h4>Reference designator</h4><small>tap to flip</small></div><div class="face back"><p>Electronics only: <b>where</b> on the circuit board a part goes. “R1, R2, R7” = three identical resistors in three spots.</p></div></div></div>
+        <div class="flip"><div class="flip-in"><div class="face" style="background:var(--n-orange)"><span class="e">🧑‍🏭</span><h4>Manufacturer + MPN</h4><small>tap to flip</small></div><div class="face back"><p>Who actually makes the part and <b>their</b> part number (MPN). Your PN 200-010 might be “ZapCell ZC-AA-15”.</p></div></div></div>
+      </div>
+    </div>
+
+    <div class="grid g2 block">
+      <div class="card"><h4>📋 Other common columns</h4><p>Lifecycle status (prototype / active / obsolete), lead time, weight, material, RoHS/REACH compliance flags, drawing link, notes, alternate parts.</p></div>
+      <div class="card alt"><h4>💾 The software twin</h4><p>An SBOM line has the same spirit: <b>name</b>, <b>version</b> (≈ revision), <b>supplier</b>, a unique ID called a <b>purl</b> (≈ part number), a <b>hash</b> (a fingerprint) and a <b>licence</b>. You'll meet it in Ch 10.</p></div>
+    </div>
+    <button class="btn mark-done" type="button" data-ch="ch2">⭐ Mark chapter as done</button>
+  </div>
+</section>
+
+<!-- CH3 -->
+<section class="chapter" id="ch3" data-num="3" data-short="Levels & trees" data-part="Part 1 · Basics" data-color="var(--yellow)">
+  <div class="wrap">
+    <header class="ch-head">
+      <div class="ch-num" style="background:var(--yellow)">3</div>
+      <div><div class="kicker">Part 1 · The basics <span class="lvl lvl-1">Beginner</span></div><h2>Levels &amp; trees</h2><p class="tag">Parts inside parts inside parts. Like Russian dolls 🪆.</p></div>
+    </header>
+    <div class="stage" data-scene="tree">
+      <div class="stage-view"><span class="stage-tag">3D · A bicycle's BOM tree</span><span class="stage-hint">↔ drag to spin</span><div class="loading">✏️ sketching in 3D…</div><div class="stage-caption"></div></div>
+      <div class="stage-ui"></div>
+    </div>
+
+    <div class="grid g2 block">
+      <div>
+        <p>A bike isn't made by throwing 300 parts in a box. First you build <b>wheels</b> (rim + spokes + tire + hub). Then you put the wheels on the <b>frame</b>. That's why a BOM is a <b>tree</b>:</p>
+        <ul>
+          <li><b>Parent</b>: the thing being made (wheel).</li>
+          <li><b>Child</b>: a part that goes into it (spoke).</li>
+          <li><b>Assembly / sub-assembly</b>: a parent that is itself a child of something bigger (the wheel, inside the bike).</li>
+          <li><b>Component / raw material</b>: a leaf at the bottom, bought or cut from stock.</li>
+        </ul>
+      </div>
+      <div class="note"><h4>🪆 The golden rule</h4><p>Quantities are always <b>per one parent</b>. “Spoke ×32” lives on the <b>wheel's</b> BOM. The bike needs 2 wheels, so the bike needs 2 × 32 = <b>64 spokes</b>. The tree does the multiplying for you.</p></div>
+    </div>
+
+    <div class="block widget">
+      <h4>🌳 Three ways to show the same BOM</h4>
+      <div class="chips" style="margin-bottom:12px">
+        <button class="chip on" type="button" data-treeview="#bikeTree">🌳 Tree (click to fold)</button>
+        <button class="chip" type="button" data-treeview="#bikeIndented">📑 Indented (multi-level)</button>
+        <button class="chip" type="button" data-treeview="#bikeSummary">🧮 Summarized (flat)</button>
+      </div>
+      <div class="tv-pane"><ul class="tree" id="bikeTree"></ul></div>
+      <div class="tv-pane tbl-wrap" hidden><div id="bikeIndented"></div></div>
+      <div class="tv-pane tbl-wrap" hidden><div id="bikeSummary"></div></div>
+    </div>
+
+    <div class="grid g3 block">
+      <div class="card"><h4>1️⃣ Single-level</h4><p>Only the direct children of one item. Each sub-assembly has its own little single-level BOM. This is how most systems <b>store</b> BOMs.</p></div>
+      <div class="card alt"><h4>📑 Multi-level (indented)</h4><p>The whole tree in one table, indented by level. How people <b>read</b> and review a product.</p></div>
+      <div class="card"><h4>🧮 Summarized</h4><p>Tree flattened, quantities added up. How buyers <b>shop</b>. You lose the “what goes into what”.</p></div>
+    </div>
+
+    <div class="block grid g2">
+      <div class="card"><h4>👻 Phantom assemblies</h4><p>Sometimes a sub-assembly is built and <b>immediately</b> used on the line, never put on a shelf (e.g. a handlebar with grips pushed on). Mark it <b>phantom</b>: planning “looks through” it to its children, so nobody creates a work order or stock for it.</p></div>
+      <div class="card alt"><h4>📐 How deep should a tree be?</h4><p>Make a level only where something real happens: it's <b>stocked</b>, <b>tested</b>, <b>sold as a spare</b> or <b>built in another place</b>. Too flat = no control. Too deep = paperwork for nothing.</p></div>
+    </div>
+    <button class="btn mark-done" type="button" data-ch="ch3">⭐ Mark chapter as done</button>
+  </div>
+</section>
+
+<!-- CH4 -->
+<section class="chapter" id="ch4" data-num="4" data-short="BOM maths: quantities & cost" data-part="Part 1 · Basics" data-color="var(--lime)">
+  <div class="wrap">
+    <header class="ch-head">
+      <div class="ch-num" style="background:var(--lime)">4</div>
+      <div><div class="kicker">Part 1 · The basics <span class="lvl lvl-2">Intermediate</span></div><h2>BOM maths: quantities &amp; cost</h2><p class="tag">Multiply down the tree, add up the money.</p></div>
+    </header>
+    <div class="split">
+      <div class="stage" data-scene="rollup">
+        <div class="stage-view"><span class="stage-tag">3D · Roll it up</span><span class="stage-hint">↔ drag to spin</span><div class="loading">✏️ sketching in 3D…</div><div class="stage-caption"></div></div>
+        <div class="stage-ui"></div>
+      </div>
+      <div>
+        <figure class="sketch-box">
+          <svg class="sketch" viewBox="0 0 420 260" role="img" aria-label="Extended quantity formula">
+            <g class="rough">
+              <rect x="10" y="20" width="110" height="60" rx="12" class="ink f-npink"/>
+              <rect x="155" y="20" width="110" height="60" rx="12" class="ink f-nyellow"/>
+              <rect x="300" y="20" width="110" height="60" rx="12" class="ink f-nblue"/>
+              <rect x="80" y="160" width="260" height="70" rx="14" class="ink f-ngreen"/>
+              <path d="M210 90 L210 150" class="ink" marker-end="url(#arr)"/>
+            </g>
+            <text x="65" y="57" class="mid dark">32 spokes</text><text x="137" y="58" class="mid big">×</text>
+            <text x="210" y="57" class="mid dark">2 wheels</text><text x="282" y="58" class="mid big">×</text>
+            <text x="355" y="57" class="mid dark">10 bikes</text>
+            <text x="65" y="105" class="mid sm">per wheel</text><text x="355" y="105" class="mid sm">the order</text>
+            <text x="210" y="205" class="mid big dark">= 640 spokes</text>
+          </svg>
+          <figcaption>“Extended quantity” = multiply every quantity on the path from the top.</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div class="block widget" id="rollCalc">
+      <h4>🧮 Cost roll-up calculator</h4>
+      <div class="controls">
+        <label>🚲 Bikes <input type="range" id="rcN" min="1" max="100" value="10"> <b id="rcNv">10</b></label>
+        <label>🗑️ Scrap allowance <input type="range" id="rcScrap" min="0" max="20" value="0"> <b id="rcSv">0%</b></label>
+      </div>
+      <div class="tbl-wrap" id="rcTable"></div>
+      <div class="stat-row">
+        <div class="stat"><small>material cost per bike</small><span class="big-num" id="rcPer">$0</span></div>
+        <div class="stat"><small>spokes to order</small><span class="big-num c-blue" id="rcSpokes">0</span></div>
+      </div>
+    </div>
+
+    <div class="grid g3 block">
+      <div class="card"><h4>🗑️ Scrap &amp; yield</h4><p>Some parts break or get cut wrong. A <b>scrap factor</b> (say 5%) tells planning to order a bit extra. A <b>yield</b> of 95% means the same thing the other way round.</p></div>
+      <div class="card alt"><h4>💰 Cost roll-up</h4><p>Product cost = sum of (extended qty × unit cost) for all parts, <b>plus</b> labour and overhead from each build step. Change one screw's price and the whole tree updates.</p></div>
+      <div class="card"><h4>📦 Lot sizes</h4><p>The BOM says you need 640 spokes. The supplier sells boxes of 500. So you buy 1,000. BOM maths gives the <b>need</b>; buying rules turn it into an <b>order</b>.</p></div>
+    </div>
+    <div class="note orange block"><h4>⚠️ Classic mistake</h4><p>Typing the <b>total</b> (64 spokes) into the bike's BOM instead of 32 on the wheel's BOM. Then someone builds wheels as spare parts and orders 64 spokes per wheel. Always quantity <b>per parent</b>!</p></div>
+    <button class="btn mark-done" type="button" data-ch="ch4">⭐ Mark chapter as done</button>
+  </div>
+</section>
+
+<!-- CH5 -->
+<section class="chapter" id="ch5" data-num="5" data-short="Where-used & reuse" data-part="Part 1 · Basics" data-color="var(--teal)">
+  <div class="wrap">
+    <header class="ch-head">
+      <div class="ch-num" style="background:var(--teal)">5</div>
+      <div><div class="kicker">Part 1 · The basics <span class="lvl lvl-2">Intermediate</span></div><h2>Where-used, reuse &amp; alternates</h2><p class="tag">Reading the tree upside down.</p></div>
+    </header>
+    <div class="split">
+      <div class="stage" data-scene="whereused">
+        <div class="stage-view"><span class="stage-tag">3D · One bolt, three products</span><span class="stage-hint">↔ drag to spin</span><div class="loading">✏️ sketching in 3D…</div><div class="stage-caption"></div></div>
+        <div class="stage-ui"></div>
+      </div>
+      <div>
+        <figure class="sketch-box">
+          <svg class="sketch" viewBox="0 0 400 300" role="img" aria-label="Explosion goes down from product to parts; where-used goes up from a part to products">
+            <g class="rough">
+              <rect x="140" y="15" width="120" height="44" rx="10" class="ink f-npink"/>
+              <rect x="40" y="120" width="110" height="44" rx="10" class="ink f-norange"/>
+              <rect x="250" y="120" width="110" height="44" rx="10" class="ink f-norange"/>
+              <rect x="140" y="230" width="120" height="44" rx="10" class="ink f-nyellow"/>
+              <path d="M180 60 L110 118" class="thin"/><path d="M220 60 L300 118" class="thin"/>
+              <path d="M95 165 L175 228" class="thin"/><path d="M305 165 L225 228" class="thin"/>
+              <path d="M20 40 L20 250" class="ink" stroke="var(--blue)" marker-end="url(#arr)"/>
+              <path d="M380 250 L380 40" class="ink" marker-end="url(#arr)"/>
+            </g>
+            <text x="200" y="43" class="mid dark">Bike</text><text x="95" y="148" class="mid dark">Wheel</text><text x="305" y="148" class="mid dark">Brake</text><text x="200" y="258" class="mid dark">M5 bolt</text>
+            <text x="30" y="150" class="sm" transform="rotate(-90 30 150)">explode ↓</text>
+            <text x="372" y="190" class="sm" transform="rotate(-90 372 190)">where-used ↑</text>
+          </svg>
+          <figcaption>Explosion: top → down. Where-used: bottom → up.</figcaption>
+        </figure>
+      </div>
+    </div>
+    <div class="grid g2 block">
+      <div class="card"><h4>🔍 Where-used</h4><p>“Which products contain part X?” You need it when a part gets more expensive, a supplier closes, a batch is faulty (recall!), or a part goes <b>end-of-life</b>. In software it's the same question: “which apps contain log4j?”</p></div>
+      <div class="card alt"><h4>♻️ Reuse is a superpower</h4><p>Using the <b>same</b> M5 bolt in 50 products means bigger orders (cheaper), less stock, fewer drawings. Good designers search the parts library <b>before</b> creating a new part number.</p></div>
+      <div class="card"><h4>🔁 Alternates vs substitutes</h4><p><b>Alternate</b>: interchangeable everywhere (same bolt from another maker). <b>Substitute</b>: allowed only in one specific BOM (a longer bolt is OK in the wagon, not the bike).</p></div>
+      <div class="card alt"><h4>📒 AML / AVL</h4><p>The <b>Approved Manufacturer List</b> says which makers' parts are allowed for one internal part number. Electronics BOMs live and die by it: chips go out of stock all the time.</p></div>
+    </div>
+    <button class="btn mark-done" type="button" data-ch="ch5">⭐ Mark chapter as done</button>
+  </div>
+</section>
+
+<!-- ================= PART 2 ================= -->
+<div class="part-banner wrap reveal">
+  <span class="pill">Part 2</span>
+  <h2 class="c-orange">BOMs in the factory</h2>
+  <p>One product, many BOMs. How a design turns into real things on a production line, and how to change it without chaos.</p>
+</div>
+
+<!-- CH6 -->
+<section class="chapter" id="ch6" data-num="6" data-short="EBOM, MBOM & friends" data-part="Part 2 · Factory" data-color="var(--orange)">
+  <div class="wrap">
+    <header class="ch-head">
+      <div class="ch-num" style="background:var(--orange)">6</div>
+      <div><div class="kicker">Part 2 · The factory <span class="lvl lvl-2">Intermediate</span></div><h2>EBOM, MBOM &amp; friends</h2><p class="tag">Same lamp, different glasses 👓.</p></div>
+    </header>
+    <div class="stage" data-scene="views">
+      <div class="stage-view"><span class="stage-tag">3D · One lamp, four BOMs</span><span class="stage-hint">↔ drag to spin</span><div class="loading">✏️ sketching in 3D…</div><div class="stage-caption"></div></div>
+      <div class="stage-ui"></div>
+    </div>
+
+    <div class="block">
+      <p>Different teams ask different questions about the same product, so a company keeps several <b>views</b> of the BOM. They must stay <b>linked</b>: change the design and every view knows.</p>
+      <div class="tbl-wrap">
+        <table class="bom">
+          <thead><tr><th>BOM type</th><th>Question it answers</th><th>Owned by</th><th>Lives in</th><th>Example extras</th></tr></thead>
+          <tbody>
+            <tr><td><b>📐 EBOM</b> engineering</td><td>What did we <b>design</b>?</td><td>Engineering</td><td>CAD / PLM</td><td>Functional groups, drawings, specs</td></tr>
+            <tr><td><b>🏭 MBOM</b> manufacturing</td><td>How do we <b>build</b> it, here, in this order?</td><td>Manufacturing engineering</td><td>ERP / MES</td><td>Glue, packaging, labels, jigs, phantoms, plant-specific parts</td></tr>
+            <tr><td><b>🔧 Service BOM</b></td><td>What can be <b>repaired / replaced</b>?</td><td>After-sales</td><td>Service system</td><td>Spare-part kits, exploded diagrams</td></tr>
+            <tr><td><b>🛒 Sales BOM</b></td><td>What does the customer <b>buy</b> in one go?</td><td>Sales</td><td>ERP / shop</td><td>Bundles, gift sets, “lamp + spare bulb”</td></tr>
+            <tr><td><b>🧰 Kit BOM</b></td><td>What goes in the <b>box</b> to be picked together?</td><td>Logistics</td><td>WMS / ERP</td><td>Parts shipped loose, assembled by the customer</td></tr>
+            <tr><td><b>🗺️ Planning BOM</b></td><td>Roughly what will we <b>need</b> next quarter?</td><td>Planning</td><td>ERP</td><td>“60% of bikes get sport wheels”: forecast percentages</td></tr>
+            <tr><td><b>📜 As-built / as-maintained</b></td><td>What is <b>actually inside</b> serial #1234?</td><td>Quality / service</td><td>MES / service</td><td>Real lot and serial numbers, repairs done since</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <figure class="sketch-box block scroll-x">
+      <svg class="sketch" viewBox="0 0 900 250" role="img" aria-label="EBOM groups parts by function; MBOM regroups them by build step and adds glue and packaging">
+        <g class="rough">
+          <rect x="20" y="20" width="360" height="210" rx="16" class="ink f-nblue"/>
+          <rect x="520" y="20" width="360" height="210" rx="16" class="ink f-norange"/>
+          <path d="M395 125 L505 125" class="ink" marker-end="url(#arr)"/>
+        </g>
+        <text x="200" y="55" class="mid big dark">📐 EBOM</text>
+        <text x="45" y="95" class="dark">Lamp</text>
+        <text x="70" y="125" class="dark">├ Light unit: bulb, shade, socket</text>
+        <text x="70" y="155" class="dark">├ Structure: base, arm</text>
+        <text x="70" y="185" class="dark">└ Electrics: cord, switch</text>
+        <text x="450" y="112" class="mid">restructure</text>
+        <text x="700" y="55" class="mid big dark">🏭 MBOM</text>
+        <text x="545" y="95" class="dark">Boxed lamp</text>
+        <text x="570" y="125" class="dark">├ Step 1 base kit: base, switch, cord, 3 screws</text>
+        <text x="570" y="155" class="dark">├ Step 2 head: arm, socket, shade, glue</text>
+        <text x="570" y="185" class="dark">└ Step 3 pack: box, manual, label, bulb</text>
+      </svg>
+      <figcaption>Same parts, regrouped from “what it does” to “in which order we build it”, plus the extras nobody draws.</figcaption>
+    </figure>
+
+    <div class="block widget quiz">
+      <h4>🎯 Which BOM would you open?</h4>
+      <div class="q"><p>A repair shop needs to order a new switch for a 3-year-old lamp.</p><div class="opts"><button type="button">EBOM</button><button type="button" data-ok>Service BOM / as-maintained</button><button type="button">Sales BOM</button></div><p class="why">Service BOMs list what can be replaced; the as-maintained record says which switch revision that exact lamp has.</p></div>
+      <div class="q"><p>The factory wants to know how much glue to buy.</p><div class="opts"><button type="button" data-ok>MBOM</button><button type="button">EBOM</button><button type="button">Planning BOM</button></div><p class="why">Glue is a manufacturing detail. It usually isn't in the design (EBOM) at all.</p></div>
+      <div class="q"><p>An engineer wants to review what the “light unit” is made of.</p><div class="opts"><button type="button">Kit BOM</button><button type="button" data-ok>EBOM</button><button type="button">Sales BOM</button></div><p class="why">The EBOM is organised by design function, straight from CAD/PLM.</p></div>
+    </div>
+    <div class="note pink"><h4>⚠️ Name clash alert</h4><p>In factories, “<b>SBOM</b>” sometimes means <b>Service BOM</b>. In software and security, SBOM means <b>Software BOM</b> (Part 3). Always check which one people mean!</p></div>
+    <button class="btn mark-done" type="button" data-ch="ch6">⭐ Mark chapter as done</button>
+  </div>
+</section>
+
+<!-- CH7 -->
+<section class="chapter" id="ch7" data-num="7" data-short="Configurable (150%) BOMs" data-part="Part 2 · Factory" data-color="var(--purple)">
+  <div class="wrap">
+    <header class="ch-head">
+      <div class="ch-num" style="background:var(--purple);color:#fff">7</div>
+      <div><div class="kicker">Part 2 · The factory <span class="lvl lvl-3">Advanced</span></div><h2>Options, variants &amp; the 150% BOM</h2><p class="tag">One BOM to rule a million combinations.</p></div>
+    </header>
+    <div class="stage" data-scene="config">
+      <div class="stage-view"><span class="stage-tag">3D · Car configurator</span><span class="stage-hint">↔ drag to spin</span><div class="loading">✏️ sketching in 3D…</div><div class="stage-caption"></div></div>
+      <div class="stage-ui"></div>
+    </div>
+    <div class="grid g2 block">
+      <div>
+        <p>3 colours × 2 wheels × sunroof yes/no × spoiler yes/no = <b>24 cars</b>. Add engines, seats, radios… and a real car has <b>millions</b> of possible versions. Writing 1 million separate BOMs is impossible.</p>
+        <p>So we write <b>one big BOM with every option in it</b> (the “150% BOM” or super BOM) plus <b>rules</b>. When an order arrives, the rules pick the exact 100% BOM for that car.</p>
+      </div>
+      <figure class="sketch-box">
+        <svg class="sketch" viewBox="0 0 420 240" role="img" aria-label="150 percent BOM plus choices and rules gives a 100 percent BOM">
+          <g class="rough">
+            <rect x="10" y="20" width="150" height="200" rx="14" class="ink f-npurple"/>
+            <rect x="260" y="60" width="150" height="130" rx="14" class="ink f-ngreen"/>
+            <path d="M170 120 L250 120" class="ink" marker-end="url(#arr)"/>
+            <circle cx="210" cy="70" r="26" class="ink f-nyellow"/>
+          </g>
+          <text x="85" y="50" class="mid dark">150% BOM</text>
+          <text x="25" y="85" class="sm dark">body RED | BLUE | YEL</text><text x="25" y="110" class="sm dark">wheel STD | SPORT</text><text x="25" y="135" class="sm dark">sunroof (option)</text><text x="25" y="160" class="sm dark">spoiler (option)</text><text x="25" y="185" class="sm dark">engine A | B | EV</text>
+          <text x="210" y="77" class="mid sm dark">rules</text>
+          <text x="335" y="90" class="mid dark">100% BOM</text><text x="335" y="120" class="mid sm dark">body BLUE</text><text x="335" y="142" class="mid sm dark">wheel SPORT ×4</text><text x="335" y="164" class="mid sm dark">spoiler</text>
+        </svg>
+        <figcaption>Order choices + rules filter the super BOM.</figcaption>
+      </figure>
+    </div>
+    <div class="grid g3 block">
+      <div class="card"><h4>📏 Rules</h4><p><b>Requires</b>: sunroof → reinforced roof. <b>Excludes</b>: spoiler ✗ standard wheels. <b>Defaults</b>: no choice → black seats. Rules live next to the BOM in a configurator.</p></div>
+      <div class="card alt"><h4>🧩 Modular BOM</h4><p>Instead of one giant list, build products from <b>modules</b> with clean interfaces (engine module, seat module). Each module has its own BOM; the product picks modules.</p></div>
+      <div class="card"><h4>💸 CPQ</h4><p><b>Configure-Price-Quote</b> tools let a salesperson click options; the same rules produce a price, a valid order and later the 100% BOM for the factory.</p></div>
+    </div>
+    <div class="note blue"><h4>🧠 When is 150% worth it?</h4><p>Few variants (2-5)? Separate BOMs are simpler and safer. Many combinations? A configurable BOM saves you, but only if someone <b>owns the rules</b> and tests them, because one wrong rule can build thousands of impossible cars.</p></div>
+    <button class="btn mark-done" type="button" data-ch="ch7">⭐ Mark chapter as done</button>
+  </div>
+</section>
+
+<!-- CH8 -->
+<section class="chapter" id="ch8" data-num="8" data-short="Changing a BOM safely" data-part="Part 2 · Factory" data-color="var(--blue)">
+  <div class="wrap">
+    <header class="ch-head">
+      <div class="ch-num" style="background:var(--blue);color:#fff">8</div>
+      <div><div class="kicker">Part 2 · The factory <span class="lvl lvl-3">Advanced</span></div><h2>Changing a BOM safely</h2><p class="tag">Revisions, ECR → ECO → ECN, and effectivity.</p></div>
+    </header>
+    <div class="stage" data-scene="change">
+      <div class="stage-view"><span class="stage-tag">3D · The gear that cracked</span><span class="stage-hint">↔ drag to spin</span><div class="loading">✏️ sketching in 3D…</div><div class="stage-caption"></div></div>
+      <div class="stage-ui"></div>
+    </div>
+    <div class="block steps">
+      <div class="step"><h4>ECR</h4><p><b>Engineering Change Request</b>: “this gear cracks, can we fix it?” Problem, idea, urgency.</p></div>
+      <div class="step"><h4>Impact check</h4><p>Where-used, stock on hand, open orders, cost, tests, regulations.</p></div>
+      <div class="step"><h4>ECO</h4><p><b>Engineering Change Order</b>: the approved, exact edits: which BOM lines, new revision, effective date.</p></div>
+      <div class="step"><h4>ECN</h4><p><b>Engineering Change Notice</b>: tell everyone (factory, buyers, suppliers, service) that it's happening.</p></div>
+    </div>
+    <div class="grid g2 block">
+      <div class="card"><h4>🔁 New revision or new part number?</h4><p>Use the <b>form-fit-function</b> (FFF) test. If the new part still <b>fits</b> the same holes, <b>looks</b> the same from outside, and <b>works</b> the same, it's just a new <b>revision</b> (Rev A → Rev B). If either one could not replace the other everywhere, give it a <b>new part number</b>.</p></div>
+      <div class="card alt"><h4>📅 Effectivity</h4><p>A change starts at a moment: a <b>date</b> (“from 1 Jan”), a <b>serial number</b> (“from bike #5000”), or a <b>lot</b>. Often you “use up” old stock first, so the switch date depends on inventory.</p></div>
+    </div>
+    <figure class="sketch-box block scroll-x">
+      <svg class="sketch" viewBox="0 0 900 200" role="img" aria-label="Rev A until the effective date, then Rev B">
+        <g class="rough">
+          <line x1="40" y1="120" x2="860" y2="120" class="ink" marker-end="url(#arr)"/>
+          <rect x="60" y="70" width="380" height="40" rx="10" class="ink f-norange"/>
+          <rect x="470" y="70" width="370" height="40" rx="10" class="ink f-ngreen"/>
+          <line x1="455" y1="40" x2="455" y2="150" class="dash"/>
+        </g>
+        <text x="250" y="97" class="mid dark">Gear Rev A (use up stock)</text>
+        <text x="655" y="97" class="mid dark">Gear Rev B</text>
+        <text x="455" y="30" class="mid">effective 2027-01-01</text>
+        <text x="455" y="175" class="mid sm">BOM history keeps both: you can always ask “what did bike #4999 have?”</text>
+      </svg>
+    </figure>
+    <div class="note"><h4>🏆 The single source of truth</h4><p>Changes must flow <b>one way</b>: from the master (usually PLM) to everything downstream (ERP, MES, suppliers). If people edit the BOM in three places, you soon have three different truths, and a factory building the wrong thing.</p></div>
+    <button class="btn mark-done" type="button" data-ch="ch8">⭐ Mark chapter as done</button>
+  </div>
+</section>
+
+<!-- CH9 -->
+<section class="chapter" id="ch9" data-num="9" data-short="BOMs on the production floor" data-part="Part 2 · Factory" data-color="var(--green)">
+  <div class="wrap">
+    <header class="ch-head">
+      <div class="ch-num" style="background:var(--green)">9</div>
+      <div><div class="kicker">Part 2 · The factory <span class="lvl lvl-3">Advanced</span></div><h2>BOMs on the production floor</h2><p class="tag">MRP, routings, kitting, backflush and traceability.</p></div>
+    </header>
+    <div class="stage" data-scene="mrp">
+      <div class="stage-view"><span class="stage-tag">3D · A tiny factory</span><span class="stage-hint">↔ drag to spin</span><div class="loading">✏️ sketching in 3D…</div><div class="stage-caption"></div></div>
+      <div class="stage-ui"></div>
+    </div>
+
+    <figure class="sketch-box block scroll-x">
+      <svg class="sketch" viewBox="0 0 900 220" role="img" aria-label="PLM sends the BOM to ERP, ERP sends work orders to MES, MES sends as-built data back">
+        <g class="rough">
+          <rect x="20" y="50" width="220" height="110" rx="16" class="ink f-nblue"/>
+          <rect x="340" y="50" width="220" height="110" rx="16" class="ink f-norange"/>
+          <rect x="660" y="50" width="220" height="110" rx="16" class="ink f-ngreen"/>
+          <path d="M245 90 L335 90" class="ink" marker-end="url(#arr)"/>
+          <path d="M565 90 L655 90" class="ink" marker-end="url(#arr)"/>
+          <path d="M655 135 C 560 200, 330 200, 245 135" class="dash" marker-end="url(#arr)"/>
+        </g>
+        <text x="130" y="95" class="mid big dark">PLM</text><text x="130" y="130" class="mid sm dark">design: EBOM, changes</text>
+        <text x="450" y="95" class="mid big dark">ERP</text><text x="450" y="130" class="mid sm dark">MBOM, MRP, buying, cost</text>
+        <text x="770" y="95" class="mid big dark">MES</text><text x="770" y="130" class="mid sm dark">shop floor: build, record</text>
+        <text x="290" y="80" class="mid sm">BOM</text><text x="610" y="80" class="mid sm">work orders</text>
+        <text x="450" y="210" class="mid sm">as-built data (lots, serials) flows back</text>
+      </svg>
+    </figure>
+
+    <div class="block">
+      <h3 class="block-title">🧠 MRP in one table</h3>
+      <p>Material Requirements Planning takes <b>demand</b>, <b>explodes the BOM</b>, subtracts <b>stock</b> and plans orders early enough for the <b>lead time</b>.</p>
+      <div class="tbl-wrap">
+        <table class="bom">
+          <thead><tr><th>Part</th><th>Qty / bike</th><th>Gross need (50 bikes)</th><th>In stock</th><th>Already ordered</th><th>Net need</th><th>Lead time</th><th>Action</th></tr></thead>
+          <tbody>
+            <tr><td>Wheel assembly (make)</td><td class="num">2</td><td class="num">100</td><td class="num">30</td><td class="num">0</td><td class="num">70</td><td>2 days</td><td>Work order: build 70 wheels</td></tr>
+            <tr><td>↳ Spoke (buy)</td><td class="num">32 / wheel</td><td class="num">2,240</td><td class="num">1,000</td><td class="num">500</td><td class="num">740</td><td>10 days</td><td>Buy 1,000 (box of 500 ×2)</td></tr>
+            <tr><td>↳ Rim (buy)</td><td class="num">1 / wheel</td><td class="num">70</td><td class="num">80</td><td class="num">0</td><td class="num">0</td><td>7 days</td><td>Nothing to do ✅</td></tr>
+            <tr><td>Frame (buy)</td><td class="num">1</td><td class="num">50</td><td class="num">12</td><td class="num">20</td><td class="num">18</td><td>21 days</td><td>Buy 18, order <b>today</b>!</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="muted" style="margin-top:8px">Notice: spokes are needed only for the 70 wheels we must <b>build</b>, not all 100. Net need of the parent drives the gross need of the child.</p>
+    </div>
+
+    <div class="grid g3 block">
+      <div class="card"><h4>🛤️ BOM + routing</h4><p>The BOM says <b>what</b>. The <b>routing</b> says <b>how</b>: steps, machines, minutes per step. Together they make a work order, a schedule and a cost.</p></div>
+      <div class="card alt"><h4>🧺 Kitting</h4><p>Before building, a picker collects all parts for one order into a kit, straight from the BOM. Missing part? You find out <b>before</b> the line stops.</p></div>
+      <div class="card"><h4>↩️ Backflush</h4><p>When 50 bikes are reported finished, the system subtracts 50 × BOM quantities from stock automatically. A wrong BOM = wrong stock = wrong MRP. It snowballs.</p></div>
+      <div class="card alt"><h4>🔎 Traceability</h4><p>Record which <b>lot</b> or <b>serial</b> of each part went into each product (the as-built BOM, or “genealogy”). If a batch of brakes is bad, recall only the 312 bikes that got it.</p></div>
+      <div class="card"><h4>🎯 BOM accuracy</h4><p>Planning only works if BOMs are right. Many plants aim for <b>98-99%+</b> accuracy and audit BOMs against what is really on the line.</p></div>
+      <div class="card alt"><h4>🌱 Compliance &amp; carbon</h4><p>Because the BOM lists every material, it is also how companies prove RoHS/REACH compliance and estimate a product's <b>carbon footprint</b>.</p></div>
+    </div>
+    <button class="btn mark-done" type="button" data-ch="ch9">⭐ Mark chapter as done</button>
+  </div>
+</section>
+
+<!-- ================= PART 3 ================= -->
+<div class="part-banner wrap reveal">
+  <span class="pill">Part 3</span>
+  <h2 class="c-blue">Software &amp; digital BOMs</h2>
+  <p>Apps, firmware, AI models and cloud services are built from parts too. Their BOMs keep the internet safe.</p>
+</div>
+
+<!-- CH10 -->
+<section class="chapter" id="ch10" data-num="10" data-short="SBOM: software has parts too" data-part="Part 3 · Software" data-color="var(--blue)">
+  <div class="wrap">
+    <header class="ch-head">
+      <div class="ch-num" style="background:var(--blue);color:#fff">10</div>
+      <div><div class="kicker">Part 3 · Software <span class="lvl lvl-1">Beginner</span></div><h2>SBOM: software has parts too</h2><p class="tag">The ingredients label for an app.</p></div>
+    </header>
+    <div class="stage" data-scene="tower">
+      <div class="stage-view"><span class="stage-tag">3D · The Log4Shell tower</span><span class="stage-hint">↔ drag to spin</span><div class="loading">✏️ sketching in 3D…</div><div class="stage-caption"></div></div>
+      <div class="stage-ui"></div>
+    </div>
+    <div class="grid g2 block">
+      <figure class="sketch-box">
+        <svg class="sketch" viewBox="0 0 420 300" role="img" aria-label="Iceberg: your code is the small tip, open-source dependencies are the big part under water">
+          <rect x="0" y="110" width="420" height="190" class="f-sky" opacity=".45"/>
+          <g class="rough">
+            <path d="M160 110 L200 50 L235 80 L260 110 Z" class="ink f-card"/>
+            <path d="M120 110 L300 110 L360 200 L300 280 L120 285 L60 200 Z" class="ink f-nblue"/>
+            <line x1="0" y1="110" x2="420" y2="110" class="dash"/>
+          </g>
+          <text x="210" y="100" class="mid sm">your code</text>
+          <text x="210" y="160" class="mid dark">libraries you picked</text>
+          <text x="210" y="195" class="mid dark">their libraries (transitive)</text>
+          <text x="210" y="230" class="mid dark">runtime, OS packages</text>
+          <text x="210" y="265" class="mid sm dark">…often 70-90% of the code!</text>
+        </svg>
+        <figcaption>Most of any modern app is code you didn't write.</figcaption>
+      </figure>
+      <div>
+        <p>A <b>Software Bill of Materials (SBOM)</b> lists every software component inside a product: libraries, frameworks, packages, the OS layer, with their <b>versions</b>, <b>suppliers</b>, <b>licences</b> and <b>fingerprints</b>.</p>
+        <div class="note pink"><h4>🧒 Like I'm 5</h4><p>Cereal boxes have an <b>ingredients list</b>. If you're allergic to peanuts, you read it before eating. An SBOM is the ingredients list for an app, so you can check it for “allergies” like security holes or forbidden licences.</p></div>
+        <div class="card" style="margin-top:20px"><h4>🔥 The day everyone wanted an SBOM</h4><p>On <b>9 December 2021</b> a critical hole in the Java logging library <b>log4j</b> (CVE-2021-44228, “Log4Shell”) went public. log4j was hidden deep inside thousands of products. Companies without SBOMs spent weeks just <b>finding</b> where it was.</p></div>
+      </div>
+    </div>
+
+    <div class="block">
+      <h3 class="block-title">🔗 Direct vs transitive</h3>
+      <figure class="sketch-box scroll-x">
+        <svg class="sketch" viewBox="0 0 900 230" role="img" aria-label="Your app depends on web framework, which depends on a logging library, which depends on another library">
+          <g class="rough">
+            <rect x="20" y="85" width="150" height="56" rx="12" class="ink f-npink"/>
+            <rect x="250" y="85" width="170" height="56" rx="12" class="ink f-nblue"/>
+            <rect x="500" y="30" width="170" height="56" rx="12" class="ink f-ngreen"/>
+            <rect x="500" y="140" width="170" height="56" rx="12" class="ink f-ngreen"/>
+            <rect x="740" y="140" width="150" height="56" rx="12" class="ink f-red"/>
+            <path d="M172 113 L245 113" class="ink" marker-end="url(#arr)"/>
+            <path d="M422 105 L495 62" class="ink" marker-end="url(#arr)"/>
+            <path d="M422 122 L495 165" class="ink" marker-end="url(#arr)"/>
+            <path d="M672 168 L735 168" class="ink" marker-end="url(#arr)"/>
+          </g>
+          <text x="95" y="119" class="mid dark">your app</text><text x="335" y="119" class="mid dark">web-framework</text>
+          <text x="585" y="64" class="mid dark">json-lib</text><text x="585" y="174" class="mid dark">logging-lib</text><text x="815" y="174" class="mid dark">😱 vuln-lib</text>
+          <text x="335" y="70" class="mid sm">direct (you chose it)</text><text x="815" y="125" class="mid sm">transitive (you never saw it)</text>
+        </svg>
+      </figure>
+    </div>
+
+    <div class="block grid g2">
+      <div>
+        <h3 class="block-title">🪪 How do you name a software part?</h3>
+        <p>Names clash (“utils”, anyone?). SBOMs use precise IDs:</p>
+        <ul>
+          <li><b>purl</b> (Package URL), the favourite: <code>pkg:maven/org.apache.logging.log4j/log4j-core@2.14.1</code> = type / namespace / name @ version.</li>
+          <li><b>CPE</b>: the naming scheme used by the US vulnerability database (NVD).</li>
+          <li><b>SWID</b> tags: ISO standard tags, common for installed commercial software.</li>
+          <li><b>Hashes</b> (SHA-256): a fingerprint of the exact file. Same hash = same bytes.</li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="block-title">🎁 What an SBOM unlocks</h3>
+        <div class="tiles">
+          <div class="tile"><span class="e">🛡️</span><b>Security</b><span>find vulnerable parts fast</span></div>
+          <div class="tile"><span class="e">⚖️</span><b>Licences</b><span>spot GPL in a closed product</span></div>
+          <div class="tile"><span class="e">🧓</span><b>Health</b><span>outdated / abandoned libs</span></div>
+          <div class="tile"><span class="e">📜</span><b>Compliance</b><span>laws now ask for it</span></div>
+          <div class="tile"><span class="e">🤝</span><b>Trust</b><span>customers see what's inside</span></div>
+          <div class="tile"><span class="e">🚑</span><b>Incidents</b><span>where-used in minutes</span></div>
+        </div>
+      </div>
+    </div>
+    <button class="btn mark-done" type="button" data-ch="ch10">⭐ Mark chapter as done</button>
+  </div>
+</section>
+
+<!-- CH11 -->
+<section class="chapter" id="ch11" data-num="11" data-short="Making a good SBOM" data-part="Part 3 · Software" data-color="var(--teal)">
+  <div class="wrap">
+    <header class="ch-head">
+      <div class="ch-num" style="background:var(--teal)">11</div>
+      <div><div class="kicker">Part 3 · Software <span class="lvl lvl-2">Intermediate</span></div><h2>Making a good SBOM</h2><p class="tag">When, where and how to generate one, and what must be in it.</p></div>
+    </header>
+    <div class="stage" data-scene="scanner">
+      <div class="stage-view"><span class="stage-tag">3D · Scanning a container</span><span class="stage-hint">↔ drag to spin</span><div class="loading">✏️ sketching in 3D…</div><div class="stage-caption"></div></div>
+      <div class="stage-ui"></div>
+    </div>
+
+    <div class="block">
+      <h3 class="block-title">⏳ The 6 SBOM types (CISA)</h3>
+      <p>The US agency CISA names SBOMs by <b>when in the life of the software</b> they are made. Each one sees different things.</p>
+      <div class="steps">
+        <div class="step"><h4>Design</h4><p>Planned parts, before code exists. A wish list.</p></div>
+        <div class="step"><h4>Source</h4><p>From the source tree and lockfiles. Misses what the build adds.</p></div>
+        <div class="step"><h4>Build</h4><p>Made during the build: exact versions and hashes. Usually the most accurate.</p></div>
+        <div class="step"><h4>Analyzed</h4><p>From scanning a finished binary or image. Catches OS packages; can guess wrong.</p></div>
+        <div class="step"><h4>Deployed</h4><p>What's installed on a system, including config and other software around it.</p></div>
+        <div class="step"><h4>Runtime</h4><p>What is actually <b>loaded and running</b> in memory. Great for “is it really used?”.</p></div>
+      </div>
+    </div>
+
+    <div class="grid g2 block">
+      <div class="widget">
+        <h4>✅ NTIA minimum elements: does your SBOM have them?</h4>
+        <p class="muted">Tap each one you'd include. (US NTIA, 2021: the baseline most rules point to.) Score: <b id="ntiaOut">0 / 7</b></p>
+        <ul class="check" data-out="#ntiaOut">
+          <li><span><b>Supplier name</b>: who makes the component</span></li>
+          <li><span><b>Component name</b></span></li>
+          <li><span><b>Version</b> of the component</span></li>
+          <li><span><b>Other unique IDs</b>: purl, CPE, SWID…</span></li>
+          <li><span><b>Dependency relationship</b>: X is included in Y</span></li>
+          <li><span><b>Author of SBOM data</b>: who wrote this SBOM</span></li>
+          <li><span><b>Timestamp</b>: when it was made</span></li>
+        </ul>
+        <p class="muted" style="margin-top:10px;font-size:.92rem">CISA's 2025 draft update proposes adding things like component <b>hash</b>, <b>licence</b>, <b>tool name</b> and <b>generation context</b>. Good SBOMs include them already.</p>
+      </div>
+      <div>
+        <h3 class="block-title">🛠️ Generating one (it's one line)</h3>
+        <span class="code-title">terminal</span>
+<pre class="code"><span class="c"># a container image, with Syft</span>
+syft my-shop:1.4.0 -o cyclonedx-json &gt; sbom.cdx.json
+
+<span class="c"># the same with Trivy</span>
+trivy image --format cyclonedx --output sbom.cdx.json my-shop:1.4.0
+
+<span class="c"># a source folder (many languages), with cdxgen</span>
+cdxgen -o bom.json .
+
+<span class="c"># built into package managers</span>
+npm sbom --sbom-format cyclonedx &gt; bom.json
+mvn org.cyclonedx:cyclonedx-maven-plugin:makeAggregateBom</pre>
+        <div class="note green" style="margin-top:22px"><h4>🤖 Rule #1</h4><p>Never write an SBOM by hand. Generate it <b>automatically, on every build</b>, from the real artifact.</p></div>
+      </div>
+    </div>
+
+    <div class="grid g3 block">
+      <div class="card"><h4>📏 Depth</h4><p>Top-level only, or every transitive dependency? Aim for <b>all of them</b>; at minimum say clearly where you stopped.</p></div>
+      <div class="card alt"><h4>🤷 Known unknowns</h4><p>If a part couldn't be analysed, <b>say so</b> (CycloneDX “compositions”: complete / incomplete / unknown). An honest gap beats a silent one.</p></div>
+      <div class="card"><h4>🔄 Frequency</h4><p>A new SBOM for <b>every release</b> and every change to a component. Old SBOMs are kept, versioned, with their release.</p></div>
+    </div>
+    <button class="btn mark-done" type="button" data-ch="ch11">⭐ Mark chapter as done</button>
+  </div>
+</section>
+
+<!-- CH12 -->
+<section class="chapter" id="ch12" data-num="12" data-short="Vulnerabilities & VEX" data-part="Part 3 · Software" data-color="var(--red)">
+  <div class="wrap">
+    <header class="ch-head">
+      <div class="ch-num" style="background:var(--red);color:#fff">12</div>
+      <div><div class="kicker">Part 3 · Software <span class="lvl lvl-3">Advanced</span></div><h2>Vulnerabilities &amp; VEX</h2><p class="tag">From 500 scary alerts to the 3 that matter.</p></div>
+    </header>
+    <div class="stage" data-scene="vex">
+      <div class="stage-view"><span class="stage-tag">3D · Dependency graph</span><span class="stage-hint">↔ drag to spin</span><div class="loading">✏️ sketching in 3D…</div><div class="stage-caption"></div></div>
+      <div class="stage-ui"></div>
+    </div>
+
+    <figure class="sketch-box block scroll-x">
+      <svg class="sketch" viewBox="0 0 900 210" role="img" aria-label="SBOM plus vulnerability database gives alerts; VEX filters them to real risks">
+        <g class="rough">
+          <rect x="15" y="20" width="160" height="70" rx="12" class="ink f-nblue"/>
+          <rect x="15" y="120" width="160" height="70" rx="12" class="ink f-npurple"/>
+          <rect x="260" y="65" width="170" height="80" rx="12" class="ink f-npink"/>
+          <rect x="510" y="65" width="150" height="80" rx="12" class="ink f-nyellow"/>
+          <rect x="740" y="65" width="150" height="80" rx="12" class="ink f-ngreen"/>
+          <path d="M178 55 L255 90" class="ink" marker-end="url(#arr)"/><path d="M178 155 L255 120" class="ink" marker-end="url(#arr)"/>
+          <path d="M433 105 L505 105" class="ink" marker-end="url(#arr)"/><path d="M663 105 L735 105" class="ink" marker-end="url(#arr)"/>
+        </g>
+        <text x="95" y="60" class="mid dark">SBOM</text><text x="95" y="152" class="mid sm dark">vuln databases</text><text x="95" y="172" class="mid sm dark">NVD · OSV · GHSA</text>
+        <text x="345" y="100" class="mid dark">matcher</text><text x="345" y="125" class="mid sm dark">500 alerts 😱</text>
+        <text x="585" y="100" class="mid dark">+ VEX</text><text x="585" y="125" class="mid sm dark">not affected?</text>
+        <text x="815" y="100" class="mid dark">3 real</text><text x="815" y="125" class="mid sm dark">fix these 🎯</text>
+      </svg>
+    </figure>
+
+    <div class="grid g2 block">
+      <div>
+        <p>A <b>CVE</b> is a public ID for a known security hole (like <code>CVE-2021-44228</code>). Scanners compare your SBOM to vulnerability databases and shout about every match.</p>
+        <p>But a match doesn't mean danger. Maybe the bad function is never called, or the feature is switched off. <b>VEX</b> (Vulnerability Exploitability eXchange) lets the supplier say so, <b>in a machine-readable way</b>, so customers' scanners can calm down.</p>
+        <div class="tiles">
+          <div class="tile" style="background:var(--n-green);color:var(--n-ink)"><span class="e">😌</span><b>not_affected</b><span style="color:var(--n-ink)">present, but can't be exploited here (must say why)</span></div>
+          <div class="tile" style="background:var(--n-red, var(--n-pink));color:var(--n-ink)"><span class="e">🚨</span><b>affected</b><span style="color:var(--n-ink)">yes, act now (and here's how)</span></div>
+          <div class="tile" style="background:var(--n-blue);color:var(--n-ink)"><span class="e">🩹</span><b>fixed</b><span style="color:var(--n-ink)">this version has the fix</span></div>
+          <div class="tile" style="background:var(--n-yellow);color:var(--n-ink)"><span class="e">🔬</span><b>under_investigation</b><span style="color:var(--n-ink)">we're checking</span></div>
+        </div>
+      </div>
+      <div>
+        <div class="card"><h4>🧾 “Not affected” needs a reason</h4><p>Standard justifications include: component not present · vulnerable code not present · vulnerable code not in execute path · can't be controlled by an attacker · inline mitigations already exist. CycloneDX has its own list (e.g. <code>code_not_reachable</code>, <code>requires_configuration</code>, <code>protected_at_runtime</code>).</p></div>
+        <div class="card alt" style="margin-top:20px"><h4>📄 VEX vs VDR</h4><p><b>VEX</b>: “is my product affected by CVE-X?” <b>VDR</b> (vulnerability disclosure report): “here is the full list of known vulnerabilities in my product and their status”. Formats: CycloneDX, CSAF VEX, OpenVEX.</p></div>
+        <div class="card" style="margin-top:20px"><h4>🎯 Prioritise the rest</h4><p>Use <b>CISA KEV</b> (known exploited in the wild), <b>EPSS</b> (probability of exploitation) and <b>reachability</b> analysis, not just CVSS scores.</p></div>
+      </div>
+    </div>
+
+    <div class="block widget quiz">
+      <h4>🎮 You're the security team: pick the VEX status</h4>
+      <div class="q"><p>The scanner flags a bug in an XML library. Your app includes the library but never parses XML (the code is never called).</p><div class="opts"><button type="button" data-ok>not_affected: vulnerable code not in execute path</button><button type="button">affected</button><button type="button">fixed</button></div><p class="why">Present but unreachable → not_affected, with the justification. Re-check if the app starts parsing XML later!</p></div>
+      <div class="q"><p>Your web server uses the vulnerable function to handle user uploads.</p><div class="opts"><button type="button">not_affected</button><button type="button" data-ok>affected</button><button type="button">under_investigation</button></div><p class="why">Reachable by attacker input → affected. Publish an action: upgrade to the fixed version.</p></div>
+      <div class="q"><p>A brand-new CVE dropped an hour ago. Nobody has looked yet.</p><div class="opts"><button type="button">not_affected</button><button type="button">fixed</button><button type="button" data-ok>under_investigation</button></div><p class="why">Honest and useful: customers know you're on it.</p></div>
+    </div>
+    <button class="btn mark-done" type="button" data-ch="ch12">⭐ Mark chapter as done</button>
+  </div>
+</section>
+
+<!-- CH13 -->
+<section class="chapter" id="ch13" data-num="13" data-short="The xBOM family" data-part="Part 3 · Software" data-color="var(--pink)">
+  <div class="wrap">
+    <header class="ch-head">
+      <div class="ch-num" style="background:var(--pink);color:#fff">13</div>
+      <div><div class="kicker">Part 3 · Software <span class="lvl lvl-2">Intermediate</span></div><h2>The xBOM family</h2><p class="tag">SBOM, HBOM, CBOM, AI-BOM, SaaSBOM, OBOM, MBOM… meet the cousins.</p></div>
+    </header>
+    <div class="stage" data-scene="family">
+      <div class="stage-view"><span class="stage-tag">3D · The BOM carousel</span><span class="stage-hint">tap an item</span><div class="loading">✏️ sketching in 3D…</div><div class="stage-caption"></div></div>
+      <div class="stage-ui"></div>
+    </div>
+    <p class="block">The trick that made SBOM useful (“an honest, machine-readable list of what's inside”) works for <b>anything</b>. CycloneDX supports all of these in one format, so they can point at each other.</p>
+    <div class="grid g4 block">
+      <div class="flip"><div class="flip-in"><div class="face" style="background:var(--n-blue)"><span class="e">💾</span><h4>SBOM</h4><small>Software</small></div><div class="face back"><p>Libraries, packages, frameworks, OS packages, versions, licences, hashes. <b>Q:</b> “what code is inside?”</p></div></div></div>
+      <div class="flip"><div class="flip-in"><div class="face" style="background:var(--n-green)"><span class="e">🔩</span><h4>HBOM</h4><small>Hardware</small></div><div class="face back"><p>Chips, boards, sensors, their makers and part numbers. <b>Q:</b> “which physical parts, from whom?” Key for supply-chain and counterfeit risk.</p></div></div></div>
+      <div class="flip"><div class="flip-in"><div class="face" style="background:var(--n-yellow)"><span class="e">🔐</span><h4>CBOM</h4><small>Cryptography</small></div><div class="face back"><p>Algorithms, keys, certificates, protocols and where they're used. <b>Q:</b> “what crypto do we rely on, and is it quantum-safe?” (Ch 14)</p></div></div></div>
+      <div class="flip"><div class="flip-in"><div class="face" style="background:var(--n-pink)"><span class="e">🧠</span><h4>AI / ML-BOM</h4><small>AI models</small></div><div class="face back"><p>Model, version, architecture, training datasets, licences, intended use, limits (model cards). <b>Q:</b> “where did this AI come from?”</p></div></div></div>
+      <div class="flip"><div class="flip-in"><div class="face" style="background:var(--n-blue)"><span class="e">☁️</span><h4>SaaSBOM</h4><small>Services</small></div><div class="face back"><p>Cloud services and APIs the product uses, endpoints, data flows, trust boundaries. <b>Q:</b> “what outside services touch our data?”</p></div></div></div>
+      <div class="flip"><div class="flip-in"><div class="face" style="background:var(--n-purple)"><span class="e">🖥️</span><h4>OBOM</h4><small>Operations</small></div><div class="face back"><p>The runtime setup: OS, configuration, infrastructure, deployed services. <b>Q:</b> “what does production really look like?”</p></div></div></div>
+      <div class="flip"><div class="flip-in"><div class="face" style="background:var(--n-orange)"><span class="e">🏭</span><h4>MBOM</h4><small>Manufacturing</small></div><div class="face back"><p>In CycloneDX: <b>how</b> something was made (CycloneDX “formulation”: build steps, tools, environment). Same idea as the factory MBOM, for software and hardware.</p></div></div></div>
+      <div class="flip"><div class="flip-in"><div class="face" style="background:var(--n-pink)"><span class="e">🛡️</span><h4>VEX / VDR</h4><small>Vulnerabilities</small></div><div class="face back"><p>Not a BOM of parts, but a companion: which known vulnerabilities apply, and their status. (Ch 12)</p></div></div></div>
+    </div>
+    <div class="note blue"><h4>🧭 You'll also hear…</h4><p><b>KBOM</b> (Kubernetes), <b>DBOM</b> (data), <b>attestations / CDXA</b> (claims + evidence, CycloneDX 1.6). The names are less important than the idea: <b>a structured, linkable inventory you can check automatically</b>.</p></div>
+    <button class="btn mark-done" type="button" data-ch="ch13">⭐ Mark chapter as done</button>
+  </div>
+</section>
+
+<!-- CH14 -->
+<section class="chapter" id="ch14" data-num="14" data-short="CBOM: the crypto inventory" data-part="Part 3 · Software" data-color="var(--yellow)">
+  <div class="wrap">
+    <header class="ch-head">
+      <div class="ch-num" style="background:var(--yellow)">14</div>
+      <div><div class="kicker">Part 3 · Software <span class="lvl lvl-4">Expert</span></div><h2>CBOM: the crypto inventory</h2><p class="tag">Know every lock before quantum computers learn to pick them.</p></div>
+    </header>
+    <div class="stage" data-scene="cbom">
+      <div class="stage-view"><span class="stage-tag">3D · Locks on every wire</span><span class="stage-hint">↔ drag to spin</span><div class="loading">✏️ sketching in 3D…</div><div class="stage-caption"></div></div>
+      <div class="stage-ui"></div>
+    </div>
+    <div class="grid g2 block">
+      <div>
+        <p>Every login, payment and update is protected by <b>cryptography</b>. Big companies use thousands of crypto “locks” and usually <b>nobody has the full list</b>.</p>
+        <p>A <b>Cryptographic Bill of Materials (CBOM)</b>, added in CycloneDX 1.6, is that list: which algorithms, keys, certificates and protocols are used, by which component, how strong they are.</p>
+        <div class="note"><h4>⚛️ Why now?</h4><p>Future quantum computers could break <b>RSA</b> and <b>elliptic-curve</b> crypto. Attackers can <b>record</b> encrypted traffic today and decrypt it later (“harvest now, decrypt later”). US NIST plans to deprecate these algorithms after 2030 and disallow them by 2035. You can't replace locks you can't find.</p></div>
+      </div>
+      <div class="tbl-wrap">
+        <table class="bom" style="min-width:420px">
+          <thead><tr><th>Crypto asset</th><th>Used for</th><th>Quantum-safe?</th></tr></thead>
+          <tbody>
+            <tr><td>RSA-2048</td><td>certificates, signatures</td><td class="no">✗ replace</td></tr>
+            <tr><td>ECDHE / ECDSA</td><td>TLS key exchange, signatures</td><td class="no">✗ replace</td></tr>
+            <tr><td>SHA-1</td><td>old signatures</td><td class="no">✗ already broken</td></tr>
+            <tr><td>AES-128</td><td>encrypting data</td><td class="meh">~ prefer AES-256</td></tr>
+            <tr><td>AES-256, SHA-256/384</td><td>data, hashing</td><td class="yes">✓ fine</td></tr>
+            <tr><td>ML-KEM (FIPS 203)</td><td>key exchange</td><td class="yes">✓ post-quantum</td></tr>
+            <tr><td>ML-DSA (FIPS 204)</td><td>signatures</td><td class="yes">✓ post-quantum</td></tr>
+            <tr><td>SLH-DSA (FIPS 205)</td><td>signatures (hash-based)</td><td class="yes">✓ post-quantum</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="block">
+      <h3 class="block-title">🔐 The 4 kinds of crypto asset in a CBOM</h3>
+      <div class="tiles">
+        <div class="tile"><span class="e">🧮</span><b>algorithm</b><span>ML-KEM-768, AES-256-GCM, SHA-256…</span></div>
+        <div class="tile"><span class="e">📜</span><b>certificate</b><span>subject, issuer, validity, signature algorithm</span></div>
+        <div class="tile"><span class="e">🤝</span><b>protocol</b><span>TLS 1.3, SSH, IPsec + their cipher suites</span></div>
+        <div class="tile"><span class="e">🗝️</span><b>related material</b><span>keys, secrets, tokens, salts (never the secret value itself!)</span></div>
+      </div>
+    </div>
+
+    <div class="grid g2 block">
+      <div>
+        <span class="code-title">one CBOM component (CycloneDX JSON)</span>
+<pre class="code">{
+  <span class="k">"type"</span>: <span class="s">"cryptographic-asset"</span>,
+  <span class="k">"bom-ref"</span>: <span class="s">"crypto/algorithm/ml-kem-768"</span>,
+  <span class="k">"name"</span>: <span class="s">"ML-KEM-768"</span>,
+  <span class="k">"cryptoProperties"</span>: {
+    <span class="k">"assetType"</span>: <span class="s">"algorithm"</span>,
+    <span class="k">"algorithmProperties"</span>: {
+      <span class="k">"primitive"</span>: <span class="s">"kem"</span>,
+      <span class="k">"parameterSetIdentifier"</span>: <span class="s">"768"</span>,
+      <span class="k">"executionEnvironment"</span>: <span class="s">"software-plain-ram"</span>,
+      <span class="k">"cryptoFunctions"</span>: [<span class="s">"keygen"</span>, <span class="s">"encapsulate"</span>, <span class="s">"decapsulate"</span>],
+      <span class="k">"nistQuantumSecurityLevel"</span>: <span class="n">3</span>
+    },
+    <span class="k">"oid"</span>: <span class="s">"2.16.840.1.101.3.4.4.2"</span>
+  }
+}</pre>
+      </div>
+      <div>
+        <div class="card"><h4>🔎 How to find the crypto</h4><p><b>Scan source code</b> for crypto API calls, <b>scan binaries</b> and libraries (OpenSSL, BoringSSL…), <b>scan the network</b> for TLS/SSH settings, and <b>pull certificate inventories</b>. Open-source tools exist (e.g. IBM's CBOMkit; cdxgen can add crypto findings).</p></div>
+        <div class="card alt" style="margin-top:20px"><h4>🔀 Crypto agility</h4><p>The real goal: be able to <b>swap</b> an algorithm with a config change, not a rewrite. The CBOM shows where you're <b>hard-coded</b>. CycloneDX 1.7 adds a standard registry of algorithm family names and elliptic curves so CBOMs from different tools say the same thing the same way.</p></div>
+      </div>
+    </div>
+    <button class="btn mark-done" type="button" data-ch="ch14">⭐ Mark chapter as done</button>
+  </div>
+</section>
+
+<!-- ================= PART 4 ================= -->
+<div class="part-banner wrap reveal">
+  <span class="pill">Part 4</span>
+  <h2 class="c-purple">Standards: CycloneDX &amp; friends</h2>
+  <p>A BOM only helps if machines can read it. Standards make every tool speak the same language.</p>
+</div>
+
+<!-- CH15 -->
+<section class="chapter" id="ch15" data-num="15" data-short="CycloneDX inside out" data-part="Part 4 · Standards" data-color="var(--purple)">
+  <div class="wrap">
+    <header class="ch-head">
+      <div class="ch-num" style="background:var(--purple);color:#fff">15</div>
+      <div><div class="kicker">Part 4 · Standards <span class="lvl lvl-3">Advanced</span></div><h2>CycloneDX inside out</h2><p class="tag">The cabinet, the drawers, and what goes in each.</p></div>
+    </header>
+    <div class="split">
+      <div class="stage" data-scene="drawers">
+        <div class="stage-view"><span class="stage-tag">3D · The CycloneDX cabinet</span><span class="stage-hint">tap a drawer</span><div class="loading">✏️ sketching in 3D…</div><div class="stage-caption"></div></div>
+        <div class="stage-ui"></div>
+      </div>
+      <div>
+        <p><b>CycloneDX</b> is an open standard for BOMs, started in 2017 by the OWASP community for security. Since 2024 it is also an official international standard: <b>ECMA-424</b>, maintained by Ecma's technical committee <b>TC54</b>.</p>
+        <p>One CycloneDX file can describe software, hardware, services, crypto, AI models, how things were built, and their vulnerabilities. It can be written as <b>JSON</b>, <b>XML</b> or <b>Protocol Buffers</b>.</p>
+        <div class="note purple"><h4>🔗 Everything has a bom-ref</h4><p>Every item gets a <code>bom-ref</code>: a local ID that other sections point to. Dependencies, vulnerabilities and citations all say “this applies to <i>that</i> bom-ref”. Across files, <b>BOM-Link</b> (<code>urn:cdx:serial/version#bom-ref</code>) lets one BOM point into another.</p></div>
+      </div>
+    </div>
+
+    <div class="block widget json-explorer">
+      <h4>🔦 Explore a real-shaped CycloneDX BOM (Bolty's firmware)</h4>
+      <div class="json-tabs">
+        <button class="btn ghost on" type="button" data-sec="head" data-explain="<b>Header</b>: the format, the spec version, a <b>serialNumber</b> (a UUID that names this BOM forever) and a <b>version</b> (bump it when you re-issue the same BOM with fixes).">header</button>
+        <button class="btn ghost" type="button" data-sec="meta" data-explain="<b>metadata</b>: when it was made, by which tool, who supplies the product, and the <b>component this BOM is about</b> (the firmware itself).">metadata</button>
+        <button class="btn ghost" type="button" data-sec="comp" data-explain="<b>components</b>: the parts list. Each has a type (library, firmware, file, container, device, machine-learning-model, data, cryptographic-asset…), name, version, purl, licences and hashes.">components</button>
+        <button class="btn ghost" type="button" data-sec="svc" data-explain="<b>services</b>: things the product talks to rather than contains: APIs and cloud endpoints, whether they need login, what data flows, and if data crosses a trust boundary. This is what makes a <b>SaaSBOM</b>.">services</button>
+        <button class="btn ghost" type="button" data-sec="dep" data-explain="<b>dependencies</b>: the tree, written as links: this bom-ref dependsOn those bom-refs. Without it you have a bag of parts, not a BOM.">dependencies</button>
+        <button class="btn ghost" type="button" data-sec="cmp" data-explain="<b>compositions</b>: how complete the inventory is. “complete” = we promise nothing is missing; “incomplete” or “unknown” = honest gaps.">compositions</button>
+        <button class="btn ghost" type="button" data-sec="vul" data-explain="<b>vulnerabilities</b>: known issues and their <b>analysis</b>. Here: not_affected because the vulnerable IPv6 code is switched off. That's VEX inside the BOM (often it lives in a separate file instead).">vulnerabilities</button>
+        <button class="btn ghost" type="button" data-sec="cit" data-explain="<b>citations</b> (new in 1.7): where a piece of data came from, who asserted it and when. Here: the licence came from the package metadata, found by the scanner. <i>Simplified shape; check the 1.7 schema for exact fields.</i>">citations (1.7)</button>
+      </div>
+      <p class="json-explain">Tap a button to light up that part of the file.</p>
+<pre class="code" style="max-height:440px"><span class="sec" data-sec="head">{
+  <span class="k">"bomFormat"</span>: <span class="s">"CycloneDX"</span>,
+  <span class="k">"specVersion"</span>: <span class="s">"1.7"</span>,
+  <span class="k">"serialNumber"</span>: <span class="s">"urn:uuid:3e671687-395b-41f5-a30f-a58921a69b79"</span>,
+  <span class="k">"version"</span>: <span class="n">1</span>,</span>
+<span class="sec" data-sec="meta">  <span class="k">"metadata"</span>: {
+    <span class="k">"timestamp"</span>: <span class="s">"2026-12-09T10:00:00Z"</span>,
+    <span class="k">"tools"</span>: { <span class="k">"components"</span>: [ { <span class="k">"type"</span>: <span class="s">"application"</span>, <span class="k">"bom-ref"</span>: <span class="s">"tool-scanner"</span>, <span class="k">"name"</span>: <span class="s">"cdxgen"</span> } ] },
+    <span class="k">"supplier"</span>: { <span class="k">"name"</span>: <span class="s">"Bolty Toys"</span> },
+    <span class="k">"component"</span>: {
+      <span class="k">"type"</span>: <span class="s">"firmware"</span>, <span class="k">"bom-ref"</span>: <span class="s">"bolty-fw"</span>,
+      <span class="k">"name"</span>: <span class="s">"bolty-firmware"</span>, <span class="k">"version"</span>: <span class="s">"2.3.1"</span>
+    }
+  },</span>
+<span class="sec" data-sec="comp">  <span class="k">"components"</span>: [
+    {
+      <span class="k">"type"</span>: <span class="s">"library"</span>, <span class="k">"bom-ref"</span>: <span class="s">"lwip"</span>,
+      <span class="k">"name"</span>: <span class="s">"lwip"</span>, <span class="k">"version"</span>: <span class="s">"2.2.0"</span>,
+      <span class="k">"purl"</span>: <span class="s">"pkg:generic/lwip@2.2.0"</span>,
+      <span class="k">"licenses"</span>: [ { <span class="k">"license"</span>: { <span class="k">"id"</span>: <span class="s">"BSD-3-Clause"</span> } } ],
+      <span class="k">"hashes"</span>: [ { <span class="k">"alg"</span>: <span class="s">"SHA-256"</span>, <span class="k">"content"</span>: <span class="s">"9f86d081884c7d65…"</span> } ]
+    },
+    {
+      <span class="k">"type"</span>: <span class="s">"library"</span>, <span class="k">"bom-ref"</span>: <span class="s">"mbedtls"</span>,
+      <span class="k">"name"</span>: <span class="s">"mbedtls"</span>, <span class="k">"version"</span>: <span class="s">"3.6.2"</span>,
+      <span class="k">"purl"</span>: <span class="s">"pkg:github/Mbed-TLS/mbedtls@v3.6.2"</span>,
+      <span class="k">"licenses"</span>: [ { <span class="k">"license"</span>: { <span class="k">"id"</span>: <span class="s">"Apache-2.0"</span> } } ]
+    }
+  ],</span>
+<span class="sec" data-sec="svc">  <span class="k">"services"</span>: [
+    {
+      <span class="k">"bom-ref"</span>: <span class="s">"cloud-api"</span>, <span class="k">"name"</span>: <span class="s">"bolty-cloud-api"</span>,
+      <span class="k">"endpoints"</span>: [ <span class="s">"https://api.bolty.example/v1"</span> ],
+      <span class="k">"authenticated"</span>: <span class="n">true</span>, <span class="k">"x-trust-boundary"</span>: <span class="n">true</span>,
+      <span class="k">"data"</span>: [ { <span class="k">"flow"</span>: <span class="s">"bi-directional"</span>, <span class="k">"classification"</span>: <span class="s">"telemetry"</span> } ]
+    }
+  ],</span>
+<span class="sec" data-sec="dep">  <span class="k">"dependencies"</span>: [
+    { <span class="k">"ref"</span>: <span class="s">"bolty-fw"</span>, <span class="k">"dependsOn"</span>: [ <span class="s">"lwip"</span>, <span class="s">"mbedtls"</span> ] },
+    { <span class="k">"ref"</span>: <span class="s">"lwip"</span>, <span class="k">"dependsOn"</span>: [] },
+    { <span class="k">"ref"</span>: <span class="s">"mbedtls"</span>, <span class="k">"dependsOn"</span>: [] }
+  ],</span>
+<span class="sec" data-sec="cmp">  <span class="k">"compositions"</span>: [ { <span class="k">"aggregate"</span>: <span class="s">"complete"</span>, <span class="k">"assemblies"</span>: [ <span class="s">"bolty-fw"</span> ] } ],</span>
+<span class="sec" data-sec="vul">  <span class="k">"vulnerabilities"</span>: [
+    {
+      <span class="k">"id"</span>: <span class="s">"CVE-2027-0042"</span>, <span class="c">// made-up example</span>
+      <span class="k">"affects"</span>: [ { <span class="k">"ref"</span>: <span class="s">"lwip"</span> } ],
+      <span class="k">"analysis"</span>: {
+        <span class="k">"state"</span>: <span class="s">"not_affected"</span>,
+        <span class="k">"justification"</span>: <span class="s">"requires_configuration"</span>,
+        <span class="k">"detail"</span>: <span class="s">"IPv6 is disabled in this firmware build"</span>
+      }
+    }
+  ],</span>
+<span class="sec" data-sec="cit">  <span class="k">"citations"</span>: [
+    {
+      <span class="k">"pointers"</span>: [ <span class="s">"/components/0/licenses"</span> ],
+      <span class="k">"attributedTo"</span>: <span class="s">"tool-scanner"</span>,
+      <span class="k">"timestamp"</span>: <span class="s">"2026-12-09T10:00:00Z"</span>,
+      <span class="k">"note"</span>: <span class="s">"Licence read from package metadata"</span>
+    }
+  ]
+}</span></pre>
+    </div>
+
+    <div class="grid g3 block">
+      <div class="card"><h4>🏷️ Component types</h4><div class="pill-list"><span>application</span><span>framework</span><span>library</span><span>container</span><span>platform</span><span>operating-system</span><span>device</span><span>device-driver</span><span>firmware</span><span>file</span><span>machine-learning-model</span><span>data</span><span>cryptographic-asset</span></div></div>
+      <div class="card alt"><h4>🧬 Pedigree &amp; evidence</h4><p><b>pedigree</b>: ancestors and patches (we forked lwip and patched it). <b>evidence</b>: <i>how</i> the tool knows (found this file at this path, with this confidence).</p></div>
+      <div class="card"><h4>✅ Validate it</h4><p>Check files against the official JSON schema, e.g. <code>cyclonedx validate --input-file bom.json</code> (CycloneDX CLI). Broken BOMs silently break every tool downstream.</p></div>
+    </div>
+    <button class="btn mark-done" type="button" data-ch="ch15">⭐ Mark chapter as done</button>
+  </div>
+</section>
+
+<!-- CH16 -->
+<section class="chapter" id="ch16" data-num="16" data-short="CycloneDX 1.0 → 1.7 → 2.0" data-part="Part 4 · Standards" data-color="var(--teal)">
+  <div class="wrap">
+    <header class="ch-head">
+      <div class="ch-num" style="background:var(--teal)">16</div>
+      <div><div class="kicker">Part 4 · Standards <span class="lvl lvl-4">Expert</span></div><h2>CycloneDX 1.0 → 1.7 → 2.0</h2><p class="tag">Climb the staircase: what each version added.</p></div>
+    </header>
+    <div class="stage" data-scene="stairs">
+      <div class="stage-view"><span class="stage-tag">3D · The version staircase</span><span class="stage-hint">↔ drag to spin</span><div class="loading">✏️ sketching in 3D…</div><div class="stage-caption"></div></div>
+      <div class="stage-ui"></div>
+    </div>
+
+    <div class="grid g2 block">
+      <div class="timeline">
+        <div class="tl" style="--c:var(--pink)"><span class="v">1.0</span><span class="d">2018</span><p>First release: components for software and hardware, with <b>purl</b> IDs.</p></div>
+        <div class="tl" style="--c:var(--orange)"><span class="v">1.1</span><span class="d">2019</span><p><b>Pedigree</b>: where a component came from and how it was modified.</p></div>
+        <div class="tl" style="--c:var(--yellow)"><span class="v">1.2</span><span class="d">2020</span><p><b>Services</b> (the start of SaaSBOM) and SWID tags. JSON became first-class.</p></div>
+        <div class="tl" style="--c:var(--lime)"><span class="v">1.3</span><span class="d">2021</span><p><b>Compositions</b>: say how complete the BOM is (“known unknowns”).</p></div>
+        <div class="tl" style="--c:var(--green)"><span class="v">1.4</span><span class="d">2022</span><p><b>Vulnerabilities</b>: VEX and VDR inside CycloneDX.</p></div>
+        <div class="tl" style="--c:var(--teal)"><span class="v">1.5</span><span class="d">2023</span><p><b>ML-BOM</b> (AI models, datasets), <b>formulation</b> (how it was built: MBOM), data and config components, OBOM, annotations.</p></div>
+        <div class="tl" style="--c:var(--blue)"><span class="v">1.6</span><span class="d">April 2024</span><p><b>CBOM</b> (crypto assets) and <b>attestations</b> (CDXA: claims + evidence for standards). Ratified as <b>ECMA-424, 1st edition</b> (June 2024).</p></div>
+        <div class="tl" style="--c:var(--purple)"><span class="v">1.7</span><span class="d">October 2025</span><p><b>Citations</b>, <b>patents</b> and patent families, a <b>cryptography registry</b> (standard algorithm families and elliptic curves), distribution markings. Basis for ECMA-424 2nd edition.</p></div>
+        <div class="tl future" style="--c:var(--red)"><span class="v">2.0</span><span class="d">announced Aug 2026</span><p>A file <b>and</b> an API form, provenance on every finding, modular companion documents. Details below.</p></div>
+      </div>
+      <div>
+        <div class="card"><h4>🔒 Backwards-friendly</h4><p>The 1.x series added features <b>without breaking</b> older BOMs: a 1.6 reader simply ignores 1.7-only fields like citations. That's why most tools let you choose the output version.</p></div>
+        <div class="note green" style="margin-top:24px"><h4>🧭 Which version should I produce?</h4><p>The newest one <b>your consumers' tools can read</b>. Many teams standardise on <b>1.5 or 1.6</b> as a safe baseline (some regulators name 1.5+), and move to 1.7 when their scanners and SBOM platforms support it. Always put the exact <code>specVersion</code> in the file.</p></div>
+      </div>
+    </div>
+
+    <div class="block">
+      <h3 class="block-title">🆕 CycloneDX 1.7 up close</h3>
+      <div class="grid g2">
+        <div class="card"><h4>📚 Citations</h4><p>Any fact in the BOM can say <b>where it came from</b>: which tool, person or process asserted it, when, and with which evidence. If the scanner and the supplier disagree about a licence, you can see <b>who said what</b>. This makes BOMs auditable, and helps when AI tools help write them.</p></div>
+        <div class="card alt"><h4>📜 Patents &amp; patent families</h4><p>First-class fields for patents that cover a component, kept <b>separate from licences</b>. Useful for legal reviews, standards work and hardware, without mixing patent risk into copyright licence data.</p></div>
+        <div class="card"><h4>🔐 Crypto registry</h4><p>Standard names for algorithm families and a list of elliptic curves. Two scanners now call the same thing the same name, which makes CBOMs comparable for post-quantum planning. The lists can be used outside CycloneDX too.</p></div>
+        <div class="card alt"><h4>🚦 Distribution control</h4><p>Markings for <b>who may see</b> a BOM, using Traffic Light Protocol style labels (CLEAR, GREEN, AMBER, RED). Handy because SBOMs can reveal sensitive details about your product.</p></div>
+      </div>
+      <p class="muted" style="margin-top:10px">Alongside 1.7 the project also published updated guides: SBOM (3rd ed.), CBOM (2nd ed.) and a first MBOM guide.</p>
+    </div>
+
+    <div class="block">
+      <h3 class="block-title">🔮 CycloneDX 2.0 (announced)</h3>
+      <div class="note orange"><h4>⚠️ Status check</h4><p>CycloneDX 2.0 was <b>announced in August 2026</b> as “coming this fall”, with Ecma approval expected around <b>December 2026</b>. This chapter follows that announcement. Check <a href="https://cyclonedx.org/" rel="noopener">cyclonedx.org</a> for the final, released text.</p></div>
+      <div class="grid g3" style="margin-top:22px">
+        <div class="card"><h4>📄 + 🔌 Two forms</h4><p>A <b>file</b> (validate, sign, archive, pass through pipelines) and an <b>API format</b> that answers one question at a time: “what's this product's licence position?”, “is it affected by CVE-X?”.</p></div>
+        <div class="card alt"><h4>🚚 Works with TEA</h4><p>The <b>Transparency Exchange API</b> (also Ecma TC54) is how BOMs, VEX and attestations are <b>found and fetched</b> from suppliers. 2.0's API form is the answer format for TEA queries.</p></div>
+        <div class="card"><h4>🔎 Provenance on every finding</h4><p>Each determination records the technique, tool, confidence, where the evidence is, the time and who asserts it. Conflicting claims (supplier vs auditor) can sit side by side, each attributed.</p></div>
+        <div class="card alt"><h4>🧩 Modular documents</h4><p>Threat models, risk registers, privacy “data profiles”, control inventories and attestations can each be their own CycloneDX document, sharing one vocabulary, anchored to an inventory.</p></div>
+        <div class="card"><h4>🤖 Verified intentions</h4><p>For AI coding agents: link business goals → use cases → requirements, declare what an agent may do and where a human must approve, then record what it actually did.</p></div>
+        <div class="card alt"><h4>➕ More</h4><p>Post-quantum migration planning per crypto asset, material origin for hardware, a commercial licence portfolio, and a finer-grained exploitability scale for VEX. Announced as <b>additive</b>: minimal 2.0 documents stay small and existing SBOMs keep working.</p></div>
+      </div>
+    </div>
+    <button class="btn mark-done" type="button" data-ch="ch16">⭐ Mark chapter as done</button>
+  </div>
+</section>
+
+<!-- CH17 -->
+<section class="chapter" id="ch17" data-num="17" data-short="SPDX, SWID & choosing a format" data-part="Part 4 · Standards" data-color="var(--lime)">
+  <div class="wrap">
+    <header class="ch-head">
+      <div class="ch-num" style="background:var(--lime)">17</div>
+      <div><div class="kicker">Part 4 · Standards <span class="lvl lvl-3">Advanced</span></div><h2>SPDX, SWID &amp; choosing a format</h2><p class="tag">Two big languages, one small one, and how to pick.</p></div>
+    </header>
+    <div class="stage" data-scene="convert">
+      <div class="stage-view"><span class="stage-tag">3D · Lost in translation</span><span class="stage-hint">↔ drag to spin</span><div class="loading">✏️ sketching in 3D…</div><div class="stage-caption"></div></div>
+      <div class="stage-ui"></div>
+    </div>
+    <div class="block tbl-wrap">
+      <table class="bom">
+        <thead><tr><th></th><th>CycloneDX</th><th>SPDX</th><th>SWID tags</th></tr></thead>
+        <tbody>
+          <tr><td><b>Home</b></td><td>OWASP Foundation; Ecma TC54 (ECMA-424)</td><td>Linux Foundation; ISO/IEC 5962:2021</td><td>ISO/IEC 19770-2</td></tr>
+          <tr><td><b>Born for</b></td><td>Security and supply-chain risk (2017)</td><td>Licence compliance (2010)</td><td>Identifying installed software</td></tr>
+          <tr><td><b>Latest</b></td><td>1.7 (2025); 2.0 announced</td><td>3.0 (2024)</td><td>2015 edition</td></tr>
+          <tr><td><b>File formats</b></td><td>JSON, XML, Protobuf</td><td>2.x: tag-value, JSON, YAML, RDF…; 3.0: JSON-LD</td><td>XML</td></tr>
+          <tr><td><b>Shines at</b></td><td>VEX/VDR, services, CBOM, ML-BOM, formulation, attestations</td><td>Licences, file-level detail, ISO status; 3.0 profiles: Security, AI, Dataset, Build</td><td>Software asset management</td></tr>
+          <tr><td><b>Full dependency tree?</b></td><td class="yes">Yes</td><td class="yes">Yes</td><td class="no">Not really</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="grid g3 block">
+      <div class="card"><h4>🤔 Pick CycloneDX if…</h4><p>…your main job is security: vulnerabilities, VEX, crypto, services, AI, and you want one format for many xBOMs.</p></div>
+      <div class="card alt"><h4>🤔 Pick SPDX if…</h4><p>…licence compliance is king, your customers or legal team ask for SPDX, or you need an ISO-standard format.</p></div>
+      <div class="card"><h4>🤝 Can't choose?</h4><p>Most tools write both. Most laws accept both. Pick <b>one as your master</b>, convert at the edge for customers who ask, and test what the converter drops.</p></div>
+    </div>
+    <button class="btn mark-done" type="button" data-ch="ch17">⭐ Mark chapter as done</button>
+  </div>
+</section>
+
+<!-- ================= PART 5 ================= -->
+<div class="part-banner wrap reveal">
+  <span class="pill">Part 5</span>
+  <h2 class="c-green">Production &amp; mastery</h2>
+  <p>How real companies run BOMs every day, the rules they follow, and how to design a BOM system that doesn't rot.</p>
+</div>
+
+<!-- CH18 -->
+<section class="chapter" id="ch18" data-num="18" data-short="SBOMs in production" data-part="Part 5 · Production" data-color="var(--green)">
+  <div class="wrap">
+    <header class="ch-head">
+      <div class="ch-num" style="background:var(--green)">18</div>
+      <div><div class="kicker">Part 5 · Production <span class="lvl lvl-3">Advanced</span></div><h2>SBOMs in production</h2><p class="tag">Generate → sign → store → watch → share. Automatically.</p></div>
+    </header>
+    <div class="stage" data-scene="pipeline">
+      <div class="stage-view"><span class="stage-tag">3D · The SBOM pipeline</span><span class="stage-hint">↔ drag to spin</span><div class="loading">✏️ sketching in 3D…</div><div class="stage-caption"></div></div>
+      <div class="stage-ui"></div>
+    </div>
+
+    <div class="block steps">
+      <div class="step"><h4>Generate</h4><p>In CI, on every build, from the real artifact (build SBOM + image SBOM).</p></div>
+      <div class="step"><h4>Enrich &amp; validate</h4><p>Add supplier, licences, hashes; validate against the schema; fail the build if it's empty or broken.</p></div>
+      <div class="step"><h4>Sign &amp; attest</h4><p>Sign it and bind it to the artifact (Sigstore cosign, in-toto attestations, SLSA provenance).</p></div>
+      <div class="step"><h4>Store</h4><p>Next to the artifact (OCI registry) and in an SBOM platform (OWASP Dependency-Track, GUAC…).</p></div>
+      <div class="step"><h4>Monitor</h4><p>Re-check every stored SBOM daily against new CVEs, licence policies and end-of-life data.</p></div>
+      <div class="step"><h4>Share</h4><p>With customers and regulators: portal, on request, or via TEA, plus VEX updates.</p></div>
+    </div>
+
+    <div class="grid g2 block">
+      <div>
+        <span class="code-title">GitHub Actions: generate + attest</span>
+<pre class="code"><span class="k">- name</span>: Generate SBOM
+  <span class="k">uses</span>: anchore/sbom-action@v0
+  <span class="k">with</span>:
+    <span class="k">image</span>: ghcr.io/acme/shop:${{ github.sha }}
+    <span class="k">format</span>: cyclonedx-json
+    <span class="k">output-file</span>: sbom.cdx.json
+
+<span class="k">- name</span>: Attach signed SBOM to the image
+  <span class="k">run</span>: |
+    cosign attest --yes --type cyclonedx \
+      --predicate sbom.cdx.json \
+      ghcr.io/acme/shop:${{ github.sha }}</pre>
+      </div>
+      <div>
+        <div class="card"><h4>🧷 Tie the SBOM to the thing</h4><p>An SBOM floating in a shared drive proves nothing. Bind it to the artifact's <b>digest</b> (hash), sign it, and keep it as long as the release is supported.</p></div>
+        <div class="card alt" style="margin-top:20px"><h4>🔑 Who can see it?</h4><p>SBOMs reveal what's inside your product, which helps attackers too. Many companies share full SBOMs under NDA or with access control, and mark them (TLP labels in CycloneDX 1.7).</p></div>
+      </div>
+    </div>
+
+    <div class="block">
+      <h3 class="block-title">⚖️ The rules that made SBOMs normal</h3>
+      <div class="timeline">
+        <div class="tl" style="--c:var(--blue)"><span class="v" style="font-size:1.3rem">US EO 14028</span><span class="d">May 2021</span><p>Software sold to the US government must come with an SBOM.</p></div>
+        <div class="tl" style="--c:var(--teal)"><span class="v" style="font-size:1.3rem">NTIA minimum elements</span><span class="d">July 2021</span><p>The 7 data fields + practices (Ch 11). CISA proposed an update in 2025.</p></div>
+        <div class="tl" style="--c:var(--pink)"><span class="v" style="font-size:1.3rem">FDA medical devices</span><span class="d">2023</span><p>Connected (“cyber”) medical devices need an SBOM in their pre-market submission.</p></div>
+        <div class="tl" style="--c:var(--orange)"><span class="v" style="font-size:1.3rem">PCI DSS 4.0</span><span class="d">mandatory from March 2025</span><p>Payment systems must keep an inventory of their custom and third-party software components.</p></div>
+        <div class="tl" style="--c:var(--purple)"><span class="v" style="font-size:1.3rem">EU Cyber Resilience Act</span><span class="d">in force Dec 2024</span><p>Products with digital elements sold in the EU: manufacturers must draw up an SBOM (at least top-level dependencies) as part of their technical documentation. Vulnerability reporting applies from Sept 2026; most obligations from Dec 2027.</p></div>
+        <div class="tl" style="--c:var(--lime)"><span class="v" style="font-size:1.3rem">Germany BSI TR-03183</span><span class="d">2024+</span><p>Technical guideline spelling out SBOM content for the CRA world (CycloneDX or SPDX, minimum fields).</p></div>
+      </div>
+    </div>
+    <button class="btn mark-done" type="button" data-ch="ch18">⭐ Mark chapter as done</button>
+  </div>
+</section>
+
+<!-- CH19 -->
+<section class="chapter" id="ch19" data-num="19" data-short="Best practices & design decisions" data-part="Part 5 · Production" data-color="var(--pink)">
+  <div class="wrap">
+    <header class="ch-head">
+      <div class="ch-num" style="background:var(--pink);color:#fff">19</div>
+      <div><div class="kicker">Part 5 · Production <span class="lvl lvl-4">Expert</span></div><h2>Best practices &amp; design decisions</h2><p class="tag">From “don't do this” to the hard trade-offs.</p></div>
+    </header>
+    <div class="stage" data-scene="health">
+      <div class="stage-view"><span class="stage-tag">3D · Fix the wobbly BOM</span><span class="stage-hint">↔ drag to spin</span><div class="loading">✏️ sketching in 3D…</div><div class="stage-caption"></div></div>
+      <div class="stage-ui"></div>
+    </div>
+
+    <div class="grid g2 block">
+      <div class="widget">
+        <h4>🏭 Physical BOM checklist <span class="muted hand" id="phyOut"></span></h4>
+        <ul class="check" data-key="bom-check-phy" data-out="#phyOut">
+          <li><span>One part = one part number, never reused for something else</span></li>
+          <li><span>Quantity always <b>per parent</b>, always with a unit of measure</span></li>
+          <li><span>One master (PLM), changes flow one way to ERP/MES</span></li>
+          <li><span>Every change goes through ECR → ECO → ECN with effectivity</span></li>
+          <li><span>Search for an existing part before creating a new one</span></li>
+          <li><span>Approved alternates (AML) listed for risky parts</span></li>
+          <li><span>EBOM and MBOM linked, differences explained</span></li>
+          <li><span>BOM audited against the real line; accuracy measured</span></li>
+          <li><span>Lifecycle status tracked; end-of-life parts flagged early</span></li>
+        </ul>
+      </div>
+      <div class="widget">
+        <h4>💾 SBOM checklist <span class="muted hand" id="swOut"></span></h4>
+        <ul class="check" data-key="bom-check-sw" data-out="#swOut">
+          <li><span>Generated automatically on every build, never by hand</span></li>
+          <li><span>All transitive dependencies, plus OS packages for images</span></li>
+          <li><span>Every component has a purl (or CPE) + version + hash</span></li>
+          <li><span>NTIA minimum elements present; supplier and licence filled</span></li>
+          <li><span>Completeness stated (compositions), gaps not hidden</span></li>
+          <li><span>Validated against the schema; build fails if broken</span></li>
+          <li><span>Signed and bound to the artifact digest</span></li>
+          <li><span>Stored per release and monitored continuously</span></li>
+          <li><span>VEX published and updated as analysis changes</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="block">
+      <h3 class="block-title">🧭 Design decisions: simple → complex</h3>
+      <div class="grid g2">
+        <div class="card"><h4>1 · Smart or dumb part numbers? <span class="lvl lvl-1">simple</span></h4><p><b>Smart</b> numbers encode meaning (<code>SCR-M5-20-ZN</code>): readable, but they break when the meaning changes. <b>Dumb</b> sequential numbers (<code>100482</code>) never lie; put the meaning in attributes. Most mature companies go dumb + rich attributes.</p></div>
+        <div class="card alt"><h4>2 · How many levels? <span class="lvl lvl-1">simple</span></h4><p>A level per real event (stocked, tested, sold as spare, built elsewhere). Everything else: <b>phantom</b>. Flat is easy to maintain; deep gives control. Choose per sub-assembly.</p></div>
+        <div class="card"><h4>3 · One BOM or many views? <span class="lvl lvl-2">medium</span></h4><p>A single shared BOM with views is consistent but hard to fit everyone. Separate EBOM/MBOM give freedom but drift apart. The usual answer: separate, but <b>linked</b> with tracked differences.</p></div>
+        <div class="card alt"><h4>4 · Variants: copies or 150%? <span class="lvl lvl-2">medium</span></h4><p>Few variants → separate BOMs (simple, safe). Many → configurable BOM + rules (powerful, needs owners and tests). Middle ground: modular BOMs.</p></div>
+        <div class="card"><h4>5 · One SBOM or many? <span class="lvl lvl-3">advanced</span></h4><p>One big SBOM per product release is easy to hand out. Per-component SBOMs linked with <b>BOM-Link</b> stay accurate as parts are reused across products. Big platforms do both: linked internally, merged for customers.</p></div>
+        <div class="card alt"><h4>6 · VEX inside the BOM or separate? <span class="lvl lvl-3">advanced</span></h4><p>The SBOM is fixed per release; vulnerability analysis changes daily. Keep VEX as a <b>separate, versioned document</b> pointing at the SBOM, so you don't reissue the SBOM every time a CVE drops.</p></div>
+        <div class="card"><h4>7 · When to generate? <span class="lvl lvl-3">advanced</span></h4><p>Build SBOMs are precise but miss the base image. Image SBOMs see everything but guess. Production setups often make <b>both</b> and merge, and add runtime data to answer “is it really loaded?”.</p></div>
+        <div class="card alt"><h4>8 · Share everything? <span class="lvl lvl-4">expert</span></h4><p>Transparency builds trust and satisfies regulators; it also hands attackers a map. Decide per audience: public summary, full SBOM under access control, VEX public. Mark distribution clearly.</p></div>
+        <div class="card"><h4>9 · Where does identity come from? <span class="lvl lvl-4">expert</span></h4><p>Name matching is fragile (“openssl” vs “OpenSSL” vs a vendored copy). Prefer purl from the package manager, hashes for files, and record <b>evidence</b> and <b>citations</b> for how you know.</p></div>
+        <div class="card alt"><h4>10 · One graph for everything? <span class="lvl lvl-4">expert</span></h4><p>The end game: HBOM, SBOM, CBOM, AI-BOM and VEX for every product, linked in one queryable graph. It answers “which shipped devices use RSA-2048 in a library with an open CVE?” in seconds. It's also a serious data-engineering project.</p></div>
+      </div>
+    </div>
+
+    <div class="note pink block"><h4>🚫 Anti-patterns hall of shame</h4><p>BOM in a spreadsheet emailed around · SBOM made once for an audit and never again · “components: []” because the scanner failed silently · the same part with three numbers · quantities without units · editing the MBOM in ERP while engineering edits the EBOM in PLM · treating every CVE as an emergency (or none).</p></div>
+    <button class="btn mark-done" type="button" data-ch="ch19">⭐ Mark chapter as done</button>
+  </div>
+</section>
+
+<!-- CH20 -->
+<section class="chapter" id="ch20" data-num="20" data-short="Capstone: one robot, every BOM" data-part="Part 5 · Production" data-color="var(--orange)">
+  <div class="wrap">
+    <header class="ch-head">
+      <div class="ch-num" style="background:var(--orange)">20</div>
+      <div><div class="kicker">Part 5 · Production <span class="lvl lvl-4">Expert</span></div><h2>Capstone: one robot, every BOM</h2><p class="tag">Put it all together with Bolty.</p></div>
+    </header>
+    <div class="stage" data-scene="robotall">
+      <div class="stage-view"><span class="stage-tag">3D · Bolty through every lens</span><span class="stage-hint">↔ drag to spin</span><div class="loading">✏️ sketching in 3D…</div><div class="stage-caption"></div></div>
+      <div class="stage-ui"></div>
+    </div>
+
+    <figure class="sketch-box block scroll-x">
+      <svg class="sketch" viewBox="0 0 960 300" role="img" aria-label="Product life: design, build, ship, run, repair, retire, with the BOM used at each stage">
+        <g class="rough">
+          <path d="M40 150 C 160 60, 260 240, 380 150 S 600 60, 720 150 S 880 240, 930 150" class="dash"/>
+          <circle cx="60" cy="140" r="34" class="ink f-npink"/>
+          <circle cx="235" cy="160" r="34" class="ink f-norange"/>
+          <circle cx="400" cy="145" r="34" class="ink f-nyellow"/>
+          <circle cx="560" cy="110" r="34" class="ink f-ngreen"/>
+          <circle cx="730" cy="150" r="34" class="ink f-nblue"/>
+          <circle cx="900" cy="170" r="34" class="ink f-npurple"/>
+        </g>
+        <text x="60" y="147" class="mid dark">📐</text><text x="235" y="167" class="mid dark">🏭</text><text x="400" y="152" class="mid dark">🚚</text><text x="560" y="117" class="mid dark">⚙️</text><text x="730" y="157" class="mid dark">🔧</text><text x="900" y="177" class="mid dark">♻️</text>
+        <text x="60" y="210" class="mid">Design</text><text x="60" y="232" class="mid sm">EBOM · design SBOM</text>
+        <text x="235" y="230" class="mid">Build</text><text x="235" y="252" class="mid sm">MBOM · build SBOM · CBOM</text>
+        <text x="400" y="215" class="mid">Ship</text><text x="400" y="237" class="mid sm">sales BOM · signed SBOM</text>
+        <text x="560" y="60" class="mid">Run</text><text x="560" y="82" class="mid sm">OBOM · VEX · monitoring</text>
+        <text x="730" y="215" class="mid">Repair</text><text x="730" y="237" class="mid sm">service BOM · as-maintained</text>
+        <text x="900" y="240" class="mid">Retire</text><text x="900" y="262" class="mid sm">materials · recycling</text>
+      </svg>
+      <figcaption>A product's whole life, and the BOM that helps at each stop.</figcaption>
+    </figure>
+
+    <div class="block grid g2">
+      <div class="card"><h4>🎬 A day in the life</h4><p><b>Monday</b>: a chip supplier announces end-of-life → <b>where-used</b> on the HBOM finds Bolty and 2 other toys → an <b>ECO</b> approves an alternate chip. <b>Tuesday</b>: the firmware is rebuilt for the new chip → CI writes a new <b>SBOM</b> and <b>CBOM</b>, signs them. <b>Wednesday</b>: a CVE hits the TCP/IP library → the platform flags 4 firmware versions → engineers publish <b>VEX</b>: 3 not_affected, 1 affected → patch. <b>Thursday</b>: an EU customer asks for the SBOM → shared from the portal, marked AMBER.</p></div>
+      <div class="note green"><h4>🎓 You now know…</h4><p>✅ what a BOM is and how to read one · ✅ levels, quantities, cost roll-ups · ✅ EBOM/MBOM/service/sales · ✅ configurable BOMs · ✅ ECR/ECO/ECN · ✅ MRP · ✅ SBOM, its types and minimum elements · ✅ VEX · ✅ HBOM, CBOM, AI-BOM, SaaSBOM, OBOM · ✅ CycloneDX inside out, 1.0 → 2.0 · ✅ SPDX · ✅ production pipelines and laws · ✅ the design trade-offs. That's the whole map! 🗺️</p></div>
+    </div>
+    <button class="btn mark-done" type="button" data-ch="ch20">⭐ Mark chapter as done</button>
+  </div>
+</section>
+
+<!-- ================= BONUS ================= -->
+<section class="chapter" id="bonus">
+  <div class="wrap">
+    <header class="ch-head">
+      <div class="ch-num" style="background:var(--yellow)">🎁</div>
+      <div><div class="kicker">Bonus</div><h2>Cheat sheet, glossary &amp; quiz</h2><p class="tag">Everything on one page. Screenshot it!</p></div>
+    </header>
+
+    <div class="block">
+      <h3 class="block-title">📝 Cheat sheet</h3>
+      <div class="grid g3">
+        <div class="note"><h4>BOM basics</h4><p>Part # · rev · qty <b>per parent</b> · unit · level. Single-level = direct children. Multi-level = whole tree. Summarized = totals. Extended qty = multiply down the path.</p></div>
+        <div class="note pink"><h4>Factory BOMs</h4><p>EBOM (design) → MBOM (build) → service / sales / kit. 150% BOM + rules → 100% BOM. ECR → ECO → ECN. FFF test → new rev or new PN. MRP: demand × BOM − stock → orders.</p></div>
+        <div class="note blue"><h4>Software BOMs</h4><p>SBOM = component, version, supplier, purl, hash, licence, dependencies. CISA types: design, source, build, analyzed, deployed, runtime. VEX: not_affected · affected · fixed · under_investigation.</p></div>
+        <div class="note green"><h4>The family</h4><p>HBOM hardware · CBOM crypto · AI/ML-BOM models &amp; data · SaaSBOM services · OBOM operations · MBOM how it's made · CDXA attestations.</p></div>
+        <div class="note purple"><h4>CycloneDX</h4><p>ECMA-424 · JSON/XML/Protobuf · metadata, components, services, dependencies, compositions, vulnerabilities, formulation, annotations, declarations, citations · bom-ref + BOM-Link. 1.6 CBOM, 1.7 citations &amp; patents, 2.0 file + API.</p></div>
+        <div class="note orange"><h4>Production</h4><p>Generate in CI → validate → sign → store with artifact → monitor daily → share with VEX. Laws: EO 14028, FDA, PCI DSS 4.0, EU CRA.</p></div>
+      </div>
+    </div>
+
+    <div class="block">
+      <h3 class="block-title">📖 Glossary</h3>
+      <input class="search" id="glossQ" type="search" placeholder="🔍 Search a word… (try “VEX” or “phantom”)" aria-label="Search the glossary">
+      <div class="gloss" id="gloss">
+        <div><b>BOM</b>Bill of Materials: the structured list of everything a product is made of.</div>
+        <div><b>Parent / child</b>The item being made / a part that goes into it.</div>
+        <div><b>Assembly / sub-assembly</b>An item made from other items; a sub-assembly goes into a bigger one.</div>
+        <div><b>Quantity per</b>How many of the child go into ONE parent.</div>
+        <div><b>Extended quantity</b>Quantity multiplied down the whole path for an order.</div>
+        <div><b>UoM</b>Unit of measure: each, metre, litre, gram…</div>
+        <div><b>Phantom</b>A sub-assembly built and used at once, never stocked; planning looks through it.</div>
+        <div><b>Where-used</b>Reverse lookup: which parents contain this part.</div>
+        <div><b>Alternate / substitute</b>Interchangeable everywhere / allowed only in a specific BOM.</div>
+        <div><b>AML / AVL</b>Approved manufacturer / vendor list for a part.</div>
+        <div><b>EBOM</b>Engineering BOM: the product as designed.</div>
+        <div><b>MBOM</b>Manufacturing BOM: the product as built (plus glue, packaging…). In CycloneDX: how something was made.</div>
+        <div><b>150% BOM</b>A configurable BOM holding all options; rules pick a 100% BOM.</div>
+        <div><b>ECR / ECO / ECN</b>Change request / change order / change notice.</div>
+        <div><b>Effectivity</b>When a BOM change takes effect: date, serial or lot.</div>
+        <div><b>FFF</b>Form-fit-function: the test for new revision vs new part number.</div>
+        <div><b>MRP</b>Material Requirements Planning: turns demand + BOM + stock into orders.</div>
+        <div><b>Routing</b>The ordered build steps, machines and times for an item.</div>
+        <div><b>Backflush</b>Auto-deducting BOM quantities from stock when production is reported.</div>
+        <div><b>PLM / ERP / MES</b>Design system / business planning system / shop-floor system.</div>
+        <div><b>SBOM</b>Software Bill of Materials. (In some factories: Service BOM!)</div>
+        <div><b>Transitive dependency</b>A dependency of a dependency.</div>
+        <div><b>purl</b>Package URL: <code>pkg:type/namespace/name@version</code>.</div>
+        <div><b>CPE</b>Common Platform Enumeration: naming used by the NVD.</div>
+        <div><b>CVE</b>A public ID for a known vulnerability.</div>
+        <div><b>VEX</b>Vulnerability Exploitability eXchange: is a product affected by a CVE?</div>
+        <div><b>VDR</b>Vulnerability Disclosure Report: all known vulns in a product and their status.</div>
+        <div><b>HBOM</b>Hardware BOM.</div>
+        <div><b>CBOM</b>Cryptographic BOM: algorithms, keys, certificates, protocols.</div>
+        <div><b>AI/ML-BOM</b>BOM for AI models: model, datasets, training, licences.</div>
+        <div><b>SaaSBOM</b>BOM of the services and data flows a product uses.</div>
+        <div><b>OBOM</b>Operations BOM: runtime environment and configuration.</div>
+        <div><b>CycloneDX</b>OWASP / Ecma standard for BOMs (ECMA-424).</div>
+        <div><b>SPDX</b>Linux Foundation / ISO standard for BOMs (ISO/IEC 5962).</div>
+        <div><b>bom-ref</b>Local ID of an item inside a CycloneDX BOM.</div>
+        <div><b>BOM-Link</b>A URN pointing into another BOM: <code>urn:cdx:serial/version#ref</code>.</div>
+        <div><b>Compositions</b>CycloneDX section saying how complete the BOM is.</div>
+        <div><b>Formulation</b>CycloneDX section describing how something was built.</div>
+        <div><b>Citations</b>CycloneDX 1.7: where each piece of data came from.</div>
+        <div><b>CDXA</b>CycloneDX Attestations: claims + evidence for requirements (1.6+).</div>
+        <div><b>TEA</b>Transparency Exchange API: standard way to discover and fetch BOMs and VEX.</div>
+        <div><b>NTIA minimum elements</b>The 7 baseline SBOM data fields from 2021.</div>
+        <div><b>PQC</b>Post-quantum cryptography: ML-KEM, ML-DSA, SLH-DSA.</div>
+      </div>
+    </div>
+
+    <div class="block quiz" data-out="#quizOut">
+      <h3 class="block-title">🏆 The big quiz</h3>
+      <p class="score" id="quizOut">0 / 12</p>
+      <div class="q"><p>1. A wheel needs 32 spokes. A bike has 2 wheels. How many spokes for 5 bikes?</p><div class="opts"><button type="button">160</button><button type="button" data-ok>320</button><button type="button">64</button></div><p class="why">32 × 2 × 5 = 320. Multiply down the tree.</p></div>
+      <div class="q"><p>2. Where should “Spoke ×32” be written?</p><div class="opts"><button type="button">On the bike's BOM as ×64</button><button type="button" data-ok>On the wheel's BOM, per one wheel</button><button type="button">Only in the summarized BOM</button></div><p class="why">Quantity is always per parent.</p></div>
+      <div class="q"><p>3. Which BOM includes glue and packaging?</p><div class="opts"><button type="button">EBOM</button><button type="button" data-ok>MBOM</button><button type="button">Sales BOM</button></div><p class="why">Manufacturing adds what's needed to build and ship.</p></div>
+      <div class="q"><p>4. A redesigned bracket still fits the same holes and does the same job. What changes?</p><div class="opts"><button type="button" data-ok>The revision (A → B)</button><button type="button">A brand-new part number</button><button type="button">Nothing, just edit the drawing</button></div><p class="why">Form, fit and function unchanged → new revision.</p></div>
+      <div class="q"><p>5. “Which of our products contain this capacitor?” is a…</p><div class="opts"><button type="button">BOM explosion</button><button type="button" data-ok>where-used query</button><button type="button">cost roll-up</button></div><p class="why">Bottom-up = where-used.</p></div>
+      <div class="q"><p>6. Which SBOM type is made while compiling, with exact versions and hashes?</p><div class="opts"><button type="button">Design</button><button type="button" data-ok>Build</button><button type="button">Runtime</button></div><p class="why">Build SBOMs come from the build itself.</p></div>
+      <div class="q"><p>7. Which ID looks like <code>pkg:npm/lodash@4.17.21</code>?</p><div class="opts"><button type="button">CPE</button><button type="button">SWID</button><button type="button" data-ok>purl</button></div><p class="why">Package URL: type/name@version.</p></div>
+      <div class="q"><p>8. The vulnerable function exists in a library you ship but is never called. VEX status?</p><div class="opts"><button type="button">affected</button><button type="button" data-ok>not_affected (vulnerable code not in execute path)</button><button type="button">fixed</button></div><p class="why">Present but unreachable, with a justification.</p></div>
+      <div class="q"><p>9. Which BOM helps you plan a move to post-quantum cryptography?</p><div class="opts"><button type="button">HBOM</button><button type="button" data-ok>CBOM</button><button type="button">SaaSBOM</button></div><p class="why">The CBOM inventories algorithms, keys, certificates, protocols.</p></div>
+      <div class="q"><p>10. Which CycloneDX version introduced CBOM and attestations?</p><div class="opts"><button type="button">1.4</button><button type="button" data-ok>1.6</button><button type="button">1.7</button></div><p class="why">1.6, April 2024, later ECMA-424 1st edition.</p></div>
+      <div class="q"><p>11. What was new in CycloneDX 1.7?</p><div class="opts"><button type="button">VEX</button><button type="button">Services</button><button type="button" data-ok>Citations and patents</button></div><p class="why">1.7 (Oct 2025): citations, patents, crypto registry.</p></div>
+      <div class="q"><p>12. Best place to generate an SBOM?</p><div class="opts"><button type="button">By hand, before an audit</button><button type="button" data-ok>Automatically in CI on every build, then signed</button><button type="button">Once a year</button></div><p class="why">Automate, sign, store with the artifact, monitor.</p></div>
+      <button class="btn ghost quiz-reset" type="button">🔄 Try again</button>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="hand" style="font-size:2rem;margin:0">🎉 You finished the BOM Sketchbook!</p>
+    <p>Now go look at something around you and try to write its Bill of Materials. 🧾</p>
+    <p class="muted">Made with ✏️ doodles, 🎨 colours and a sprinkle of 3D · <a href="#top">Back to top ↑</a> · <a href="../index.html">All explainers</a></p>
+  </div>
+</footer>
+
+<button class="btn purple to-top" id="toTop" type="button" aria-label="Back to top">↑</button>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="js/kit.js?v=5"></script>
+<script src="js/scenes-1.js?v=5"></script>
+<script src="js/scenes-2.js?v=5"></script>
+<script src="js/app.js?v=5"></script>
+</body>
+</html>

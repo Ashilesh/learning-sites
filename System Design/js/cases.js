@@ -26,7 +26,7 @@
       trade: ["Hashing the URL gives the same code for the same URL but needs collision handling; a counter is collision-free but guessable (add a random salt / shuffle).", "Strong consistency is only needed on create (no duplicate codes); redirects can use eventually-consistent replicas & caches."],
     },
     {
-      id: "chat", em: "💬", t: "Chat App",
+      id: "chat", blog: ["discord", "Discord"], em: "💬", t: "Chat App",
       what: "Send messages to friends and groups instantly, see ✓✓ ticks and who's online — like the messaging apps on your phone.",
       func: ["1:1 and group chats", "Delivered / read receipts", "Online & last seen", "Photos & videos", "Push when offline"],
       nfr: ["Real-time delivery (&lt; 200 ms)", "Never lose a message", "Messages in order per chat", "Hundreds of millions of open connections", "Privacy: end-to-end encryption"],
@@ -49,7 +49,7 @@
       trade: ["Big groups: fan-out on send to 1,000 members is costly — store once per group and let members pull.", "End-to-end encryption means servers can't read messages → no server-side search, but much better privacy."],
     },
     {
-      id: "feed", em: "📰", t: "News Feed",
+      id: "feed", blog: ["twitter", "Twitter"], em: "📰", t: "News Feed",
       what: "Open the app and instantly see the latest posts from everyone you follow, ranked so the best stuff is on top.",
       func: ["Create posts (text, photos)", "Follow people", "See a ranked feed", "Like & comment"],
       nfr: ["Feed loads in &lt; 200 ms", "Read-heavy (scroll ≫ post)", "Eventual consistency is fine (a post can show up seconds later)", "Handle celebrities with 100M followers"],
@@ -71,7 +71,7 @@
       trade: ["Precomputing feeds uses lots of memory for inactive users — only precompute for active users.", "Ranking improves engagement but adds latency and complexity; chronological is simpler and more predictable."],
     },
     {
-      id: "video", em: "🎬", t: "Video Streaming",
+      id: "video", blog: ["netflix", "Netflix"], em: "🎬", t: "Video Streaming",
       what: "Creators upload videos; millions watch smoothly on any device and connection, from anywhere in the world.",
       func: ["Upload videos (huge files)", "Process into many qualities", "Stream with adaptive quality", "Search & recommendations"],
       nfr: ["No buffering — smooth playback", "Massive bandwidth, global reach", "Uploads never lost", "Cost-efficient storage"],
@@ -93,7 +93,7 @@
       trade: ["Encoding more qualities = smoother playback for everyone, but more compute & storage cost.", "Pre-pushing to edges uses bandwidth up front; pulling on demand makes the first viewer wait."],
     },
     {
-      id: "ride", em: "🚕", t: "Ride Sharing",
+      id: "ride", blog: ["uber", "Uber"], em: "🚕", t: "Ride Sharing",
       what: "Tap a button, see cars nearby, get matched with a driver in seconds, and watch them drive toward you on a map.",
       func: ["See nearby drivers", "Request & match a ride", "Live location tracking", "Pricing (with surge)", "Payments & ratings"],
       nfr: ["Match in a few seconds", "Location updates every few seconds", "One driver per ride — no double booking!", "Always available (people get stranded otherwise)"],
@@ -281,7 +281,8 @@
       <div class="grid">${c.dec.map(([e, h, txt], i) => `<div class="card ${i % 2 ? "tilt-r" : "tilt-l"}"><div class="decision"><span class="emoji-xl" style="font-size:2rem">${e}</span><div><h4>${h}</h4><p class="mb0">${txt}</p></div></div></div>`).join("")}</div>
       ${c.extra === "geo" ? `<div class="diagram mt geo"><div id="geoGrid"></div><p class="cap">Find drivers in your cell + 8 neighbors</p><div class="row" style="justify-content:center"><button class="btn primary sm" id="geoShuffle">🎲 Move everyone</button></div></div>` : ""}
       ${c.extra === "trie" ? `<div class="diagram mt"><div class="scroll-x"><div id="trieFlow"></div></div><p class="cap">Each trie node stores its top suggestions — typing “sys” is just 3 hops ✨</p></div>` : ""}
-      <div class="callout warn mt"><span class="lbl">⚖️ Trade-offs</span><ul class="mb0">${c.trade.map((x) => `<li>${x}</li>`).join("")}</ul></div>`;
+      <div class="callout warn mt"><span class="lbl">⚖️ Trade-offs</span><ul class="mb0">${c.trade.map((x) => `<li>${x}</li>`).join("")}</ul></div>
+      ${c.blog ? `<p class="mt"><a class="btn sm" href="blogs.html#${c.blog[0]}">📰 How ${c.blog[1]} really did it (in 3D) →</a></p>` : ""}`;
     tabs.appendChild(p);
     flow(SD.$(".cfl", p), c.cfg);
   });

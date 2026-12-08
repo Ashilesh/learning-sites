@@ -23,6 +23,7 @@
     { id: "reliability", file: "reliability.html", em: "🛡️", title: "Reliability & Ops", lvl: "a", blurb: "Failures, retries, circuit breakers, rate limits, observability, security." },
     { id: "world", file: "world.html", em: "🌍", title: "3D Data Center", lvl: "x", blurb: "Fly around a 3D world and watch every concept flow live." },
     { id: "cases", file: "cases.html", em: "🏗️", title: "Real-World Designs", lvl: "a", blurb: "12 classic designs: shortener, chat, feed, video, rides, payments, crawler…" },
+    { id: "blogs", file: "blogs.html", em: "📰", title: "Tech Blog Stories", lvl: "a", blurb: "18 real stories in 3D: how Discord, Netflix, Slack & co. built it, and how AWS, Facebook, CrowdStrike & co. broke." },
     { id: "ai", file: "ai.html", em: "🤖", title: "AI & ML Systems", lvl: "a", blurb: "Embeddings, vector search, RAG, serving LLMs, recommendations." },
     { id: "tradeoffs", file: "tradeoffs.html", em: "⚖️", title: "Trade-offs & Best Practices", lvl: "i", blurb: "Seesaws of choices, golden rules, and anti-patterns to avoid." },
     { id: "playbook", file: "playbook.html", em: "📝", title: "Design Doc & Playbook", lvl: "i", blurb: "A step-by-step method plus a copy-ready design document template." },
