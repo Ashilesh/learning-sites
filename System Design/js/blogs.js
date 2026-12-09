@@ -1676,8 +1676,8 @@
   function setStory(id) {
     story = STORIES.find((s) => s.id === id) || STORIES[0];
     $$("#storyBar .chip").forEach((b) => b.setAttribute("aria-selected", b.dataset.id === story.id ? "true" : "false"));
-    const bar = $("#storyBar"), chip = $(`#storyBar [data-id="${story.id}"]`); // scroll the chip row sideways only, never the page
-    if (chip) { const l = chip.offsetLeft - bar.offsetLeft, r = l + chip.offsetWidth; if (l < bar.scrollLeft) bar.scrollLeft = l - 8; else if (r > bar.scrollLeft + bar.clientWidth) bar.scrollLeft = r - bar.clientWidth + 8; }
+    const chip = $(`#storyBar [data-id="${story.id}"]`), row = chip && chip.parentElement; // phones: scroll that shelf sideways only, never the page
+    if (row && row.scrollWidth > row.clientWidth) { const l = chip.offsetLeft - row.offsetLeft, r = l + chip.offsetWidth; if (l < row.scrollLeft) row.scrollLeft = l - 8; else if (r > row.scrollLeft + row.clientWidth) row.scrollLeft = r - row.clientWidth + 8; }
     if (history.replaceState) history.replaceState(null, "", "#" + story.id);
     renderCard(); camKey = "";
     goStep(0);
@@ -1687,8 +1687,9 @@
     else setStory(STORIES[(STORIES.indexOf(story) + 1) % STORIES.length].id);
   }
 
-  const chip = (s) => `<button class="chip" role="tab" data-id="${s.id}">${s.em} ${s.t} <small>· ${s.sub}</small></button>`;
-  $("#storyBar").innerHTML = GROUPS.map(([k, label]) => `<span class="bar-lbl">${label}</span>${STORIES.filter((s) => s.kind === k).map(chip).join("")}`).join("");
+  /* chips stay short (name + year for outages); the full subtitle is the tooltip, and the stage badge names the chosen story */
+  const chip = (s) => { const yr = s.kind === "broke" && (s.sub.match(/\d{4}$/) || [])[0]; return `<button class="chip" role="tab" data-id="${s.id}" title="${s.t} · ${s.sub}">${s.em} ${s.t}${yr ? ` <small>${yr}</small>` : ""}</button>`; };
+  $("#storyBar").innerHTML = GROUPS.map(([k, label]) => { const list = STORIES.filter((s) => s.kind === k); return `<div class="bar-group" role="presentation"><span class="bar-lbl">${label}<small>${list.length} stories</small></span><div class="bar-chips" role="presentation">${list.map(chip).join("")}</div></div>`; }).join("");
   $("#storyBar").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) setStory(b.dataset.id); });
   $("#nextStep").addEventListener("click", next);
   $("#prevStep").addEventListener("click", () => step > 0 && goStep(step - 1));

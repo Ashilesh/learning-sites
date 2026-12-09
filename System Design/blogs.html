@@ -11,11 +11,23 @@
 <link rel="stylesheet" href="css/style.css">
 <script>try{var t=localStorage.getItem('sd-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <style>
-  .story-bar { display: flex; gap: 8px; overflow-x: auto; padding: 6px 2px 12px; scrollbar-width: thin; -webkit-overflow-scrolling: touch; }
-  .story-bar .chip { flex: none; }
-  .story-bar .bar-lbl { flex: none; align-self: center; font-family: var(--f-note); font-size: 1.15rem; padding: 0 2px 0 6px; white-space: nowrap; }
-  .story-bar .bar-lbl:not(:first-child) { margin-left: 10px; padding-left: 14px; border-left: 2.5px dashed color-mix(in srgb, var(--ink) 35%, transparent); }
-  .story-bar .chip small { font-family: var(--f-body, inherit); opacity: .75; font-size: .8em; }
+  /* story picker: one shelf per group, chips wrap (no sideways scrolling); phones swipe each shelf instead */
+  .story-bar { display: grid; gap: 10px; padding: 6px 2px 16px; }
+  .bar-group { display: grid; grid-template-columns: 11rem 1fr; align-items: start; gap: 6px 12px; }
+  .bar-group + .bar-group { padding-top: 10px; border-top: 2.5px dashed color-mix(in srgb, var(--ink) 30%, transparent); }
+  .bar-lbl { font-family: var(--f-note); font-size: 1.2rem; line-height: 1.2; padding-top: 7px; }
+  .bar-lbl small { display: block; font-size: .8em; opacity: .65; }
+  .bar-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .bar-chips .chip { min-height: 36px; padding: 3px 12px; }
+  .bar-chips .chip small { font-family: var(--f-body, inherit); opacity: .7; font-size: .78em; }
+  @media (max-width: 900px) {
+    .bar-group { grid-template-columns: 1fr; gap: 4px; }
+    .bar-lbl { padding-top: 0; } .bar-lbl small { display: inline; margin-left: 6px; }
+  }
+  @media (max-width: 600px) {
+    .bar-chips { flex-wrap: nowrap; overflow-x: auto; padding: 2px 2px 8px; scrollbar-width: thin; -webkit-overflow-scrolling: touch; }
+    .bar-chips .chip { flex: none; }
+  }
   .stage3d { position: relative; height: min(64vh, 600px); min-height: 340px; border: 3px solid var(--ink); border-radius: var(--radius-card); overflow: hidden; box-shadow: 6px 6px 0 var(--shadow); background: var(--card); touch-action: none; }
   .stage3d canvas { display: block; width: 100% !important; height: 100% !important; cursor: grab; }
   .stage3d canvas:active { cursor: grabbing; }
