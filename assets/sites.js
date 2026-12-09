@@ -300,9 +300,9 @@ window.SITES = [
     format: "Interactive guide · 16 chapters",
     description:
       "System design, doodled: from \"what is a server?\" to load balancers, caching, sharding, CAP, queues, consensus and p99 latency, " +
-      "with a pizza-restaurant analogy, a 3D data center, 12 real-world designs, 18 retellings in 3D of how Discord, Netflix, Slack, Stripe and others " +
-      "really built theirs (and how AWS, GitHub, Cloudflare, Facebook, Roblox and CrowdStrike broke), AI systems, a design-doc template and a quiz.",
-    tags: ["system design", "architecture", "distributed systems", "scalability", "load balancer", "caching", "cdn", "database", "sharding", "replication", "cap theorem", "queues", "pub/sub", "microservices", "consensus", "latency", "p99", "reliability", "rate limiting", "rag", "vector search", "interview", "tech blogs", "case studies", "discord", "netflix", "uber", "twitter", "memcache", "figma", "h3", "snowflake", "dropbox", "stripe", "outages", "post-mortem", "github", "cloudflare", "aws s3", "facebook outage", "bgp", "slack", "shopify", "kafka", "linkedin", "roblox", "crowdstrike", "dynamodb", "consul"],
+      "with a pizza-restaurant analogy, a 3D data center, 12 real-world designs, 24 retellings in 3D of how Discord, Netflix, Spotify, Stack Overflow and others " +
+      "really built theirs (and how AWS, GitLab, Facebook, Atlassian, CrowdStrike and Google Cloud broke), AI systems, a design-doc template and a quiz.",
+    tags: ["system design", "architecture", "distributed systems", "scalability", "load balancer", "caching", "cdn", "database", "sharding", "replication", "cap theorem", "queues", "pub/sub", "microservices", "consensus", "latency", "p99", "reliability", "rate limiting", "rag", "vector search", "interview", "tech blogs", "case studies", "discord", "netflix", "uber", "twitter", "memcache", "figma", "h3", "snowflake", "dropbox", "stripe", "outages", "post-mortem", "github", "cloudflare", "aws s3", "facebook outage", "bgp", "slack", "shopify", "kafka", "linkedin", "roblox", "crowdstrike", "dynamodb", "consul", "stack overflow", "spotify", "pingora", "gitlab", "backups", "atlassian", "google cloud"],
     added: "2026-11-27",
     minutes: 180,
   },

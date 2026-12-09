@@ -1185,7 +1185,435 @@
     },
   };
 
-  const STORIES = [DISCORD, NETFLIX, UBER, TWITTER, META, FIGMA, DROPBOX, STRIPE, SLACK, SHOPIFY, LINKEDIN, S3, GITHUB, CLOUDFLARE, FACEBOOK, ROBLOX, CROWDSTRIKE, AWS25];
+  /* ===================================================================== */
+  /* 🛠️ How they built it: Stack Overflow, 2016 */
+  const SO_WEB = range("w", 9), SO_AT = (i) => [-11 + (i % 3) * 5, -8 + Math.floor(i / 3) * 8];
+  const SO_LB = range("lb", 4), SO_SITES = ["stackoverflow.com", "superuser.com", "serverfault.com", "askubuntu.com"];
+  const STACKOVERFLOW = {
+    id: "stackoverflow", kind: "built", em: "📚", t: "Stack Overflow", sub: "a few big servers",
+    cam: { pos: [0, 32, 40], target: [0, 0, 1] },
+    build(d) {
+      d.node("u", "people", -29, 0, "🧑‍💻 developers", { c: "orange" });
+      SO_LB.forEach((id, i) => d.node(id, "mini", -20, -7.5 + i * 5, i === 0 ? "⚖️ HAProxy ×4" : null, { c: "teal", h: 1.6 }));
+      SO_WEB.forEach((id, i) => { const [x, z] = SO_AT(i); d.node(id, "server", x, z, i === 1 ? "🖥️ 9 web servers" : null, { c: "blue", h: 2.4 }); });
+      d.node("redis", "server", 7, -10, "⚡ Redis (L2 cache)", { c: "red", h: 2.2 });
+      d.node("tagx", "server", 7, 0, "🏷️ tag engine ×3", { c: "purple", h: 2.2 });
+      d.node("es", "server", 7, 10, "🔎 Elasticsearch ×3", { c: "yellow", h: 2.2 });
+      d.node("sql", "db", 19, -3, "🗄️ SQL Server (primary)", { c: "green" });
+      d.node("sqlr", "db", 19, 9, "🗄️ replica (New York)", { c: "green" });
+      d.node("co", "building", 29, -10, "🏔️ Colorado (2nd data center)", { c: "gray", h: 3.6 });
+      d.wire("sql", "sqlr", 0xadb5bd); d.wire("sql", "co", 0xadb5bd);
+    },
+    steps: [
+      { text: "Stack Overflow, one day in February 2016: <b>209 million</b> HTTP requests, 66 million page loads and 505 million SQL queries. You might picture thousands of servers. It was a few racks in New York, plus a copy in Colorado.",
+        loop: true, run: async (d) => { const w = pick(SO_WEB); await d.route(["u", pick(SO_LB), w], { color: "orange", dur: 0.6 }); await d.send(w, "sql", { color: "green", dur: 0.6 }); await d.send("sql", w, { color: "green", dur: 0.5 }); d.send(w, "u", { color: "orange", dur: 0.7 }); await sleep(250); } },
+      { text: "Everything is doubled: 4 internet providers, 2 networks, 2 power feeds per server, and a twin of every service in the Colorado data center. Traffic enters through <b>HAProxy</b> load balancers, which end the TLS encryption (with 64 GB+ of RAM to remember TLS sessions) and send each request on by its site name.",
+        loop: true, run: async (d) => { const lb = pick(SO_LB); d.pulse(lb); await d.send("u", lb, { color: "orange", label: "🔐 TLS", dur: 0.7 }); d.pop(lb, "host: " + pick(SO_SITES)); await d.send(lb, pick(SO_WEB), { color: "orange", dur: 0.6 }); await sleep(500); } },
+      { text: "The Q&A app is <b>multi-tenant</b>: one app serves Stack Overflow, Super User, Server Fault and every other Q&A site. Thanks to fast code and new hardware, the whole network can run on <b>a single web server</b>. They had tested that by accident a few times: it works, but they don't recommend it. The other 8 are for rolling deploys, headroom and redundancy.",
+        pre: (d) => d.state(SO_WEB.slice(1), "down"),
+        loop: true, run: async (d) => { const s = pick(SO_SITES); await d.route(["u", pick(SO_LB), "w0"], { color: "orange", label: s, dur: 0.6 }); d.pulse("w0"); await sleep(350); } },
+      { text: "Two levels of cache: <b>L1</b> is memory inside each web server, <b>L2</b> is Redis. If both miss, the server asks SQL Server and stores the answer in both, so the next server finds it in Redis. Redis pub/sub also tells every server to drop a stale L1 copy. That day: 5.8 billion Redis hits, with Redis CPU under 2%.",
+        pre: (d) => d.state(SO_WEB, null),
+        loop: true, run: async (d, al) => {
+          d.pop("w3", "L1: miss"); await d.send("w3", "redis", { color: "red", label: "get", dur: 0.7 }); d.pop("redis", "L2: miss");
+          await d.send("w3", "sql", { color: "green", dur: 0.8 }); await d.send("sql", "w3", { color: "green", dur: 0.7 });
+          d.pop("w3", "💾 store in L1 + L2"); await d.send("w3", "redis", { color: "red", label: "set", dur: 0.7 }); await sleep(400); if (!al()) return;
+          d.pop("w7", "L1: miss"); await d.send("w7", "redis", { color: "red", dur: 0.7 }); d.pop("redis", "✅ L2 hit", { bg: "#d3f9d8" }); await d.send("redis", "w7", { color: "red", dur: 0.6 });
+          await sleep(500); if (!al()) return;
+          d.pop("redis", "📣 pub/sub: drop key"); ["w0", "w4", "w8", "w2"].forEach((w) => d.send("redis", w, { color: "purple", dur: 0.7 })); await sleep(1500);
+        } },
+      { text: "Behind the web servers: a <b>tag engine</b> (3 servers) answers “questions tagged java”. It reloads from SQL every couple of minutes, so that heavy job runs 3 times, not 9. <b>Elasticsearch</b> powers search and related questions. And about <b>500,000 WebSockets</b> stay open to push new votes, answers and notifications, far cheaper than polling.",
+        loop: true, run: async (d) => {
+          d.send("sql", "tagx", { color: "purple", dur: 0.8 }); d.send("sql", "es", { color: "yellow", dur: 0.9 });
+          const w = pick(SO_WEB); await d.route(["u", pick(SO_LB), w], { color: "orange", dur: 0.55 }); await d.send(w, pick(["tagx", "es"]), { color: "purple", label: pick(["[java]", "search: regex"]), dur: 0.7 });
+          d.send(pick(SO_WEB), "u", { color: "yellow", label: pick(["🔔 +1 vote", "💬 new answer", "📥 1 new"]), dur: 0.9 }); await sleep(600);
+        } },
+      { text: "<b>SQL Server is the single source of truth</b>: everything in Redis and Elasticsearch comes from it. Two clusters, each with a primary doing almost all the work, a replica in New York and one in Colorado, on machines with 384–768 GB of RAM. Queries stay simple, through their own tiny library, Dapper. A question page renders in about <b>23 ms</b> on average.",
+        loop: true, run: async (d) => { const w = pick(SO_WEB); await d.send(w, "sql", { color: "green", label: "SELECT", dur: 0.7 }); d.pulse("sql"); d.send("sql", "sqlr", { color: "purple", dur: 0.8 }); await d.send("sql", "co", { color: "purple", label: "async copy", dur: 1.1 }); await sleep(400); } },
+    ],
+    card: {
+      title: "Stack Overflow's architecture (2016)",
+      problem: "Serve hundreds of millions of requests a day for Stack Overflow and every other Q&A site in the network, fast, on hardware a small team runs itself.",
+      built: ["One multi-tenant app that serves every Q&A site", "9 web servers, though 1 can carry the load", "L1 (in-memory) + L2 (Redis) caching, with pub/sub to clear stale copies", "A separate tag engine and Elasticsearch, both fed from SQL Server", "~500,000 open WebSockets for live updates instead of polling", "SQL Server as the one source of truth, copied to a second data center", "Their own fast libraries, open-sourced: Dapper, StackExchange.Redis, MiniProfiler"],
+      nums: [["HTTP requests (Feb 9, 2016)", "209 million"], ["Page loads", "66 million"], ["SQL queries", "505 million"], ["Redis hits", "5.8 billion"], ["Web servers", "9 (+2 for meta/dev)"], ["Open WebSockets at peak", "~500,000"], ["Question page render", "22.71 ms average"]],
+      lesson: "Measure, tune and cache before adding machines. Performance is a feature, and a few strong servers can go a very long way.",
+      src: [["Stack Overflow: The Architecture – 2016 Edition", "https://nickcraver.com/blog/2016/02/17/stack-overflow-the-architecture-2016-edition/", "Nick Craver · February 2016"]],
+      links: [["📈 Scale up vs. scale out", "scaling.html#vh"], ["⚡ Caching", "scaling.html#cache"], ["⚡ Real-time & WebSockets", "toolbox.html#realtime"]],
+    },
+  };
+
+  /* ===================================================================== */
+  /* 🛠️ How they built it: Spotify event delivery, 2016 */
+  const SP_H = range("h", 4), SP_BK = 6, SP_B = (b) => [15 + b * 3, 1.4, -13];
+  function spFill(b, h) { const m = S.fill[b]; m.scale.y = Math.max(0.02, h); m.position.y = Math.max(0.02, h) / 2; }
+  const SPOTIFY = {
+    id: "spotify", kind: "built", em: "🎧", t: "Spotify", sub: "event delivery",
+    cam: { pos: [0, 32, 40], target: [0, 0, 1] },
+    build(d) {
+      d.node("u", "people", -29, 0, "🎧 listeners", { c: "green" });
+      SP_H.forEach((id, i) => d.node(id, "mini", -17, -10.5 + i * 7, i === 0 ? "🖥️ gateways & servers (log files)" : null, { c: "blue" }));
+      d.node("k07", "server", -3, 6, "🧱 Kafka 0.7 + Groupers", { c: "orange", h: 2.6 });
+      d.node("mm", "server", -3, -6, "🪞 Kafka 0.8 + Mirror Maker", { c: "purple", h: 2.6, hidden: true });
+      d.node("es", "server", -6, -6, "📮 Event Delivery Service", { c: "teal", h: 2.4, hidden: true });
+      d.node("ps", "cloud", 9, -5, "☁️ Cloud Pub/Sub", { c: "white", hidden: true });
+      d.part(d.box(4, 0.05, 40), 0x4dabf7, d.root, [9, 0.03, 0], { opacity: 0.45, shadow: false });
+      d.tag("🌊 another continent →", [9, 1.2, 16.5]);
+      d.node("hdfs", "building", 24, 3, "🐘 central Hadoop", { c: "yellow", h: 4 });
+      d.node("etl", "server", 17, 13, "⚙️ hourly ETL (text → Avro)", { c: "gray", h: 2.4 });
+      S.fill = []; S.tray = [];
+      for (let b = 0; b < SP_BK; b++) {
+        const [x, , z] = SP_B(b);
+        S.tray.push(d.part(d.box(2.6, 0.2, 2.6), 0xced4da, d.root, [x, 0.1, z]));
+        S.fill.push(d.part(d.box(2.2, 1, 2.2), 0x3bc9db, d.root, [x, 0.5, z]));
+      }
+      [...S.tray, ...S.fill].forEach((m) => (m.visible = false));
+      S.tBk = d.tag("🪣 hourly buckets", [22.5, 4, -16], { hidden: true });
+    },
+    steps: [
+      { text: "Every play, skip and search in the Spotify app sends a small <b>event</b>. Events drive A/B tests, Discover Weekly, Year in Music and even Billboard charts. In 2016 that meant up to <b>700,000 events a second</b>, from data centers on two continents into one central Hadoop cluster, stored in <b>hourly buckets</b>.",
+        loop: true, run: async (d) => { const h = pick(SP_H); await d.send("u", h, { color: pick(["green", "pink", "yellow"]), label: pick(["▶️ play", "⏭️ skip", "🔎 search"]), dur: 0.7 }); await d.route([h, "k07", "hdfs"], { color: "blue", dur: 0.8 }); await sleep(200); } },
+      { text: "The old system, built on Kafka 0.7: a producer on every server reads its log files and sends the lines toward Hadoop, then <b>waits for an ACK</b> that they are safely written there, an ocean away. If Hadoop is down, everything stalls, and events pile up on local disks until it comes back.",
+        run: async (d, al) => {
+          await d.route(["h1", "k07", "hdfs"], { color: "blue", dur: 0.8 }); d.pop("hdfs", "💾 written"); await d.send("hdfs", "h1", { color: "green", label: "ACK", dur: 1.6 }); d.pop("h1", "✅ send the next lines");
+          await sleep(1000); if (!al()) return;
+          d.state("hdfs", "warn"); d.pop("hdfs", "💥 Hadoop down", { bg: "#ffc9c9" });
+          for (let k = 0; k < 4 && al(); k++) { SP_H.forEach((x) => d.pop(x, "⏸️ waiting… disk filling")); await sleep(1400); }
+        } },
+      { text: "Knowing when an hour was <b>complete</b> was hard. Each server sent an end-of-file marker once its file for that hour was safely in Hadoop, and the ETL job waited for a marker from every server that had been alive. A server that died never sent one, so the hour waited <b>forever</b> until a person stepped in. Converting plain text to Avro added another ~30 minutes.",
+        pre: (d) => d.state("h3", "down"),
+        loop: true, run: async (d, al) => {
+          ["h0", "h1", "h2"].forEach((h, i) => d.send(h, "etl", { color: "green", label: "EOF ✓", delay: i * 0.3, dur: 1.2 }));
+          await sleep(1800); if (!al()) return; d.pop("etl", "⏳ waiting for the 4th server…", { bg: "#ffc9c9" }); d.pop("h3", "💀 never sends EOF"); await sleep(1800);
+        } },
+      { text: "First plan: <b>Kafka 0.8</b>, whose brokers store data reliably, with Mirror Maker copying data between data centers. In testing, Mirror Maker only copied on a best-effort basis: when the far side had trouble it <b>dropped data</b> while reporting success, and sometimes mirroring just stopped. Getting it production-ready would take a lot of work.",
+        pre: (d) => { d.state("h3", null); d.show("mm"); },
+        loop: true, run: async (d, al) => {
+          await d.send(pick(SP_H), "mm", { color: "purple", dur: 0.7 }); await d.send("mm", [9, 1, -6], { color: "purple", dur: 0.8 });
+          if (!al()) return; d.pop([9, 1, -6], "💨 dropped", { bg: "#ffc9c9" }); d.pop("mm", "“✅ mirrored!”"); await sleep(1500);
+        } },
+      { text: "Then they tested Google's <b>Cloud Pub/Sub</b>: servers hand events to a nearby Event Delivery Service, which publishes them to a managed queue that keeps unread data for 7 days and expects an ACK for each message. Test 1: <b>2 million events a second</b> from one data center (29 machines, using their own batching client), with almost no errors. Test 2: 5 days at ~800,000 a second, ~20 s median latency, <b>no lost messages</b>.",
+        pre: (d) => { d.show("mm", false); d.show(["es", "ps"]); d.state("k07", "down"); d.setLabel("k07", "🧱 Kafka 0.7 (to retire)"); },
+        loop: true, run: async (d) => {
+          for (let i = 0; i < 5; i++) { const h = pick(SP_H); d.route([h, "es", "ps"], { color: pick(["green", "pink", "yellow"]), dur: 0.6, delay: i * 0.12 }); }
+          await sleep(500); d.pop("es", "✅ ACK in ms (close by)", { bg: "#d3f9d8" }); await d.send("ps", "hdfs", { color: "teal", dur: 0.9 }); await sleep(300);
+        } },
+      { text: "Last piece: a streaming <b>Dataflow</b> job per event type (each type now gets its own topic). It sorts events into hourly windows by when they <i>happened</i>. A <b>watermark</b> estimates when an hour is complete, and then that bucket is closed. Late events go into the hour that is still open; events more than a day late are dropped.",
+        cam: { pos: [16, 25, 25], target: [17, 0, -1] },
+        pre: (d) => { d.setLabel("etl", "🌊 Dataflow (streaming ETL)"); d.state("etl", "info"); [...S.tray, ...S.fill].forEach((m) => (m.visible = true)); S.tBk.userData.show(true); for (let b = 0; b < SP_BK; b++) spFill(b, 0); },
+        loop: true, run: async (d, al) => {
+          for (let b = 0; b < SP_BK; b++) { spFill(b, 0); S.fill[b].material.color.copy(d.C(0x3bc9db)); }
+          for (let b = 0; b < SP_BK && al(); b++) {
+            for (let k = 0; k < 3 && al(); k++) {
+              await d.send("ps", "etl", { color: pick(["green", "pink", "yellow"]), dur: 0.5 }); await d.send("etl", SP_B(b), { color: "teal", dur: 0.5 });
+              if (!al()) return; spFill(b, (k + 1) * 0.6);
+            }
+            if (!al()) return; S.fill[b].material.color.copy(d.C(0x51cf66)); d.pop(SP_B(b), "💧 watermark: hour closed", { bg: "#d3f9d8" });
+            if (b === 2) { await d.send("etl", SP_B(3), { color: "orange", label: "late event", dur: 0.8 }); d.pop(SP_B(3), "↪️ into the open hour"); }
+            await sleep(300);
+          }
+          await sleep(1200);
+        } },
+    ],
+    card: {
+      title: "Spotify's event delivery, moved to the cloud (2016)",
+      problem: "Move 700,000+ events a second from servers on two continents to one place, complete and on time, when the old pipeline stalled whenever Hadoop or one server misbehaved.",
+      built: ["Hand-off close to home: servers give events to a nearby Event Delivery Service, not to far-away Hadoop", "Cloud Pub/Sub as the reliable queue (7-day retention, per-message ACKs, at-least-once)", "One topic per event type, in a structured format (Avro) from the start", "Their own fast Pub/Sub client with batching and compression", "A streaming Dataflow ETL with hourly event-time windows and watermarks", "Late events written into the open hour; more than a day late are dropped"],
+      nums: [["Peak events (2016)", "~700,000 / s"], ["Load test", "2M events/s from one data center"], ["Machines in that test", "29"], ["Long test", "5 days at ~800K/s"], ["Median end-to-end latency", "~20 s"], ["Lost messages in tests", "0"], ["Old ETL delay", "~30 min"]],
+      lesson: "Hand data off as close as possible to where it is made, and let a durable queue handle the long, unreliable trip.",
+      src: [["Spotify's Event Delivery – The Road to the Cloud (Part I)", "https://engineering.atspotify.com/2016/02/spotifys-event-delivery-the-road-to-the-cloud-part-i", "Spotify Engineering · February 2016"], ["Part II: choosing Cloud Pub/Sub", "https://engineering.atspotify.com/2016/03/spotifys-event-delivery-the-road-to-the-cloud-part-ii", "Spotify Engineering · March 2016"], ["Part III: Dataflow and hourly buckets", "https://engineering.atspotify.com/2016/03/spotifys-event-delivery-the-road-to-the-cloud-part-iii", "Spotify Engineering · March 2016"]],
+      links: [["📬 Queues & pub/sub", "patterns.html#queue"], ["📦 Batching", "patterns.html#batch"]],
+    },
+  };
+
+  /* ===================================================================== */
+  /* 🛠️ How they built it: Cloudflare Pingora, 2022 */
+  const PG_W = range("wk", 4), PG_O = range("or", 3), PG_Z = (i) => -10.5 + i * 7, PG_TRAY = (i) => [-4.5, 0.4, PG_Z(i)];
+  const PG_OC = [0xff6b6b, 0x51cf66, 0x4dabf7];
+  function pgBars(d, a, b) { S.bars[0].scale.y = a; S.bars[0].position.y = a / 2; S.bars[1].scale.y = b; S.bars[1].position.y = b / 2; }
+  const PINGORA = {
+    id: "pingora", kind: "built", em: "🦀", t: "Cloudflare", sub: "Pingora proxy",
+    cam: { pos: [-2, 32, 40], target: [-1, 0, 1] },
+    build(d) {
+      d.node("eye", "people", -29, 0, "👀 visitors", { c: "orange" });
+      d.part(d.box(10, 0.3, 30), 0xe9ecef, d.root, [-8.5, 0.15, 0]);
+      d.tag("🔶 one Cloudflare server", [-8.5, 1.2, -16.5]);
+      PG_W.forEach((id, i) => d.node(id, "server", -11, PG_Z(i), i === 0 ? "⚙️ NGINX workers (processes)" : null, { c: "orange", h: 2.2 }));
+      S.tray = PG_W.map((_, i) => d.part(d.box(2, 0.3, 2.6), 0x9775fa, d.root, [-4.5, 0.45, PG_Z(i)]));
+      S.tTray = d.tag("🔗 each worker's own pool", [-4.5, 1.6, 14.2]);
+      PG_O.forEach((id, i) => d.node(id, "server", 24, -10 + i * 10, "🏠 origin " + "ABC"[i], { c: PG_OC[i], h: 2.6 }));
+      d.node("pool", "appliance", 2, 0, "🔗 one shared pool", { c: "purple", hidden: true });
+      S.bars = [d.part(d.box(1.6, 1, 1.6), 0xff6b6b, d.root, [9, 0.5, 15]), d.part(d.box(1.6, 1, 1.6), 0x51cf66, d.root, [12, 0.5, 15])];
+      S.bars.forEach((m) => (m.visible = false));
+      S.tBars = d.tag("📊", [10.5, 8.5, 15], { hidden: true });
+    },
+    steps: [
+      { text: "Cloudflare sits between visitors and customers' own servers (<b>origins</b>). On a cache miss it fetches from the origin over TCP + TLS. Setting up a new connection takes several round trips (handshakes), so a proxy keeps finished connections open in a <b>pool</b> and reuses them.",
+        loop: true, run: async (d, al) => {
+          const w = pick(PG_W), o = pick(PG_O); await d.send("eye", w, { color: "orange", dur: 0.6 });
+          d.pop(w, "🤝 handshake…", { bg: "#ffc9c9" }); await d.send(w, o, { color: "red", dur: 1.4 }); await d.send(o, w, { color: "red", dur: 1.0 });
+          d.pop(w, "♻️ keep it open", { bg: "#d3f9d8" }); await d.send(w, o, { color: "green", label: "GET", dur: 0.9 }); await sleep(400);
+        } },
+      { text: "The problem with NGINX: each request is stuck to one <b>worker process</b>, and each worker has its <b>own private pool</b>. A request on worker 3 can't use a connection worker 1 already opened, so it does a fresh handshake. Add more workers and the pools split further, so reuse gets <i>worse</i>. One heavy request also slows everything else on its worker.",
+        loop: true, run: async (d, al) => {
+          if (!S.have) S.have = PG_W.map(() => [0, 0, 0]);
+          const wi = Math.floor(Math.random() * 4), oi = Math.floor(Math.random() * 3), w = PG_W[wi], o = PG_O[oi];
+          await d.send("eye", w, { color: "orange", dur: 0.5 });
+          if (S.have[wi][oi]) { d.pop(PG_TRAY(wi), "♻️ reuse", { bg: "#d3f9d8" }); await d.send(PG_TRAY(wi), o, { color: "green", dur: 0.8 }); }
+          else {
+            d.pop(PG_TRAY(wi), "🤝 new handshake", { bg: "#ffc9c9" }); await d.send(PG_TRAY(wi), o, { color: "red", dur: 1.3 });
+            if (!al()) return; S.have[wi][oi] = 1; d.wire(PG_TRAY(wi), o, PG_OC[oi]);
+          }
+          await sleep(250);
+        } },
+      { text: "Other limits: some features (like retrying a <i>different</i> origin with different headers) didn't fit NGINX's design, C is not memory-safe, and the Lua code around it was slower and had no types. For years, every quarter, they weighed three options: keep patching (or fork) NGINX, move to another proxy such as Envoy, or <b>build their own</b>. In the end, building won.",
+        loop: true, run: async (d, al) => {
+          const msgs = [["wk0", "🧩 feature won't fit"], ["wk1", "⚠️ C: memory bugs"], ["wk2", "🐢 Lua: slower, no types"], ["wk3", "🤔 fork? Envoy? build?"]];
+          for (const [n, m] of msgs) { if (!al()) return; d.pop(n, m); await sleep(900); }
+          await sleep(600);
+        } },
+      { text: "<b>Pingora</b>, written in Rust: as fast as C, but memory-safe. It uses <b>threads instead of processes</b>, with work stealing so busy threads get help, and <b>one connection pool shared by every thread</b>. They also wrote their own HTTP library, to cope with the Internet's odd traffic (like status codes above 599).",
+        pre: (d) => { d.setLabel("wk0", "🧵 Rust threads (work stealing)"); d.state(PG_W, "info"); S.tray.forEach((m) => (m.visible = false)); S.tTray.userData.show(false); d.show("pool"); },
+        loop: true, run: async (d, al) => {
+          if (!S.have) S.have = [0, 0, 0];
+          const oi = Math.floor(Math.random() * 3), o = PG_O[oi];
+          await d.send("eye", pick(PG_W), { color: "orange", dur: 0.5 }); await d.send(pick(PG_W), "pool", { color: "orange", dur: 0.5 });
+          if (S.have[oi]) { d.pop("pool", "♻️ reuse", { bg: "#d3f9d8" }); await d.send("pool", o, { color: "green", dur: 0.8 }); }
+          else {
+            d.pop("pool", "🤝 handshake (once)", { bg: "#ffc9c9" }); await d.send("pool", o, { color: "red", dur: 1.3 });
+            if (!al()) return; S.have[oi] = 1; d.wire("pool", o, PG_OC[oi]);
+          }
+          await sleep(200);
+        } },
+      { text: "Results: Pingora opens only <b>a third as many</b> new connections. For one big customer, connection reuse rose from 87.1% to <b>99.92%</b>: 160× fewer new connections to their servers. Median time-to-first-byte fell 5 ms, and the 95th percentile 80 ms. Across all traffic, that saves <b>434 years of handshakes every day</b>.",
+        pre: (d) => { PG_O.forEach((o, i) => d.wire("pool", o, PG_OC[i])); S.bars.forEach((m) => (m.visible = true)); pgBars(d, 6, 2); S.tBars.userData.set("🤝 new connections/s: NGINX vs Pingora (⅓)"); S.tBars.userData.show(true); },
+        loop: true, run: async (d) => {
+          for (let i = 0; i < 4; i++) d.route(["eye", pick(PG_W), "pool", pick(PG_O)], { color: "green", dur: 0.45, delay: i * 0.25 });
+          await sleep(1300); d.pop("pool", "♻️ 99.92% reused", { bg: "#d3f9d8" }); await sleep(500);
+        } },
+      { text: "And cheaper: about <b>70% less CPU</b> and <b>67% less memory</b> for the same traffic, thanks to Rust, sharing data directly between threads, and far fewer TLS handshakes. Pingora handles over <b>1 trillion requests a day</b>, and in a few hundred trillion requests it hadn't crashed once because of its own code.",
+        pre: (d) => { pgBars(d, 6, 1.8); S.tBars.userData.set("🔥 CPU: NGINX vs Pingora (−70%)"); },
+        loop: true, run: async (d) => {
+          for (let i = 0; i < 6; i++) d.route(["eye", pick(PG_W), "pool", pick(PG_O)], { color: "green", dur: 0.4, delay: i * 0.18 });
+          await sleep(1500); d.pop(pick(PG_W), "😎 −70% CPU · −67% RAM", { bg: "#d3f9d8" }); await sleep(500);
+        } },
+    ],
+    card: {
+      title: "Cloudflare's Pingora proxy (2022)",
+      problem: "NGINX's one-pool-per-worker design wasted connections to customers' servers, and its C and Lua made new features slow and risky to build.",
+      built: ["Pingora: a new HTTP proxy written in Rust", "Threads instead of processes, with work stealing (on the Tokio runtime)", "One connection pool shared by every thread", "Their own permissive HTTP library for the Internet's odd traffic", "“Life of a request” hooks (like request filters), familiar to NGINX/OpenResty developers"],
+      nums: [["Requests a day", "1 trillion+"], ["New connections", "⅓ of before"], ["Reuse (one big customer)", "87.1% → 99.92%"], ["Median / p95 time-to-first-byte", "−5 ms / −80 ms"], ["CPU · memory", "−70% · −67%"], ["Handshake time saved", "434 years a day"]],
+      lesson: "How you share resources (here, open connections) can matter more than how fast your code runs.",
+      src: [["How we built Pingora, the proxy that connects Cloudflare to the Internet", "https://blog.cloudflare.com/how-we-built-pingora-the-proxy-that-connects-cloudflare-to-the-internet/", "Cloudflare · September 2022"]],
+      links: [["🔁 Proxies", "toolbox.html#proxy"], ["⚖️ Load balancers", "scaling.html#lb"]],
+    },
+  };
+
+  /* ===================================================================== */
+  /* 💥 When it broke: GitLab.com, January 2017 */
+  const GL_CLOSE = { pos: [-9, 15, 27], target: [-7, 0, 3] };
+  const GITLAB = {
+    id: "gitlab", kind: "broke", em: "🦊", t: "GitLab", sub: "the wrong server, 2017",
+    cam: { pos: [0, 32, 40], target: [0, 0, 1] },
+    build(d) {
+      d.node("u", "people", -29, 0, "🧑‍💻 users", { c: "orange" });
+      d.node("app", "server", -19, 0, "🦊 GitLab.com app", { c: "orange", h: 2.6 });
+      d.node("git", "server", -19, -12, "📁 Git repos (stored apart)", { c: "gray", h: 2.2 });
+      d.node("db1", "db", -5, -7, "db1 · primary", { c: "blue" });
+      d.node("db2", "db", -5, 8, "db2 · standby", { c: "teal" });
+      d.node("eng", "person", -15, 13, null, { c: "purple" });
+      d.node("term", "laptop", -12, 12.5, "💻 a terminal per server", { c: "dark" });
+      d.wire("app", "db1", 0xadb5bd); d.wire("db1", "db2", 0xadb5bd);
+      d.node("s3", "cloud", 11, -13, "🪣 pg_dump → S3 (daily)", { c: "white" });
+      d.node("mail", "appliance", 23, -13, "📧 backup error emails", { c: "yellow" });
+      d.node("az", "server", 11, -1, "📸 Azure disk snapshots", { c: "blue", h: 2.2 });
+      d.node("lvm", "server", 11, 10, "📦 LVM snapshot (for staging)", { c: "purple", h: 2.2 });
+      d.node("stg", "db", 24, 10, "🧪 staging DB (slow disks)", { c: "gray" });
+      d.tag("🛟 the safety nets", [18, 4.5, 3]);
+    },
+    steps: [
+      { text: "GitLab.com, January 2017: one PostgreSQL <b>primary</b> (db1) handled all the load, and one <b>standby</b> (db2) copied it, ready for failover. Around them, safety nets: daily pg_dump backups to S3, disk snapshots, and a daily LVM snapshot used to refresh the staging database.",
+        loop: true, run: async (d) => { await d.route(["u", "app", "db1"], { color: "orange", dur: 0.6 }); d.send("db1", "db2", { color: "purple", label: "WAL copy", dur: 0.9 }); await d.send("db1", "app", { color: "green", dur: 0.6 }); await sleep(400); } },
+      { text: "Jan 31, ~17:20 UTC: an engineer copied a fresh LVM snapshot of production into staging, to test load balancing. ~19:00: database load spiked, from spam plus a background job hard-deleting a GitLab employee whom a troll had reported for abuse. Many users couldn't post comments.",
+        pre: (d) => d.state("db1", "warn"),
+        run: async (d, al) => {
+          await d.route(["db1", "lvm", "stg"], { color: "purple", label: "📦 17:20 snapshot", dur: 0.9 });
+          while (al()) { for (let i = 0; i < 4; i++) d.route(["u", "app", "db1"], { color: "red", label: i === 0 ? "spam" : null, dur: 0.5, delay: i * 0.15 }); d.send("app", "db1", { color: "orange", label: "delete user…", dur: 0.9 }); d.pop("db1", "🔥 load"); await sleep(1500); }
+        } },
+      { text: "~23:00: under that load, db2 fell too far behind. The log segments it needed were already deleted on db1, so replication broke. The fix: wipe db2's data folder and copy everything again with pg_basebackup. It just hung with no output (it waits silently, which no runbook said). The team changed settings (max_wal_senders 3 → 32, max_connections 8000 → 2000) and kept trying.",
+        pre: (d) => d.state("db2", "warn"),
+        loop: true, run: async (d, al) => { await d.send("db1", "db2", { color: "red", label: "WAL gone ✗", dur: 1 }); d.pop("db2", "❌ replication broken", { bg: "#ffc9c9" }); await sleep(700); if (!al()) return; d.pop("term", "$ pg_basebackup …  (silence)"); await sleep(1800); } },
+      { text: "~23:30: thinking the stuck copy had left files behind, an engineer ran the command to wipe the data folder again, but in the terminal connected to <b>db1, the primary</b>. They stopped it a second or two later. About <b>300 GB</b> of production data was already gone, and GitLab.com went down.",
+        cam: GL_CLOSE,
+        run: async (d, al) => {
+          d.pop("term", "$ wipe data folder…"); await sleep(700); await d.send("term", "db1", { color: "red", label: "🗑️ wipe", dur: 1 });
+          d.state("db1", "down"); d.pop("db1", "😱 ~300 GB deleted", { bg: "#ffc9c9", life: 3 }); await sleep(900); if (!al()) return; d.pop("term", "⛔ Ctrl-C… too late", { life: 2.5 }); d.state("app", "warn");
+        } },
+      { text: "Time to restore. Of the safety nets, only one helped. pg_dump backups had been failing quietly (the tool was PostgreSQL 9.2, the database 9.6), so the S3 bucket was empty. The failure emails were rejected by the mail server. Disk snapshots weren't turned on for databases. The standby had just been wiped. What was left: the LVM snapshot from 17:20, <b>about 6 hours old</b>.",
+        cam: { pos: [6, 30, 36], target: [6, 0, 0] },
+        pre: (d) => { d.state(["db1", "db2"], "down"); d.state("app", "warn"); },
+        run: async (d, al) => {
+          const checks = [["s3", "🫙 empty (9.2 ≠ 9.6)"], ["mail", "📭 rejected (DMARC)"], ["az", "🚫 not on for DBs"], ["db2", "🧹 just wiped"]];
+          for (const [n, m] of checks) { if (!al()) return; await d.send("eng", n, { color: "yellow", dur: 0.8 }); d.state(n, "warn"); d.pop(n, m, { bg: "#ffc9c9", life: 2.4 }); await sleep(800); }
+          if (!al()) return; await d.send("eng", "lvm", { color: "yellow", dur: 0.8 }); d.state(["lvm", "stg"], "good"); d.pop("stg", "✅ 6-hour-old copy", { bg: "#d3f9d8", life: 3 });
+        } },
+      { text: "The restore: copy staging's data back to production. Staging ran on cheap, throttled disks (~60 Mbps), so the copy took about <b>18 hours</b>, streamed live on YouTube (up to ~5,000 viewers). Feb 1, ~18:00 UTC: back online. About 6 hours of database changes were lost: ~5,000 projects, ~5,000 comments and ~700 new accounts. Git repos and wikis were safe.",
+        pre: (d) => { d.state(["s3", "mail", "az"], "warn"); d.state(["lvm", "stg"], "good"); },
+        loop: true, run: async (d) => { d.pop("stg", "🐢 ~60 Mbps…"); await d.send("stg", "db1", { color: "green", label: "copying…", dur: 3.2, arc: 4 }); d.pop("git", "✅ repos safe", { bg: "#d3f9d8" }); await sleep(500); } },
+      { text: "What changed: someone now <b>owns data durability</b>; backups are monitored and <b>restores are tested automatically</b>; production snapshots are taken hourly instead of daily; point-in-time recovery came next; and shell prompts now make it obvious which server and environment you're on.",
+        pre: (d) => { d.state(["db1", "db2", "app", "stg", "mail"], null); d.state(["s3", "az", "lvm"], "good"); },
+        loop: true, run: async (d) => {
+          await d.route(["u", "app", "db1"], { color: "orange", dur: 0.5 }); d.send("db1", "db2", { color: "purple", dur: 0.8 });
+          await d.send("db1", "lvm", { color: "purple", label: "⏰ hourly", dur: 0.9 }); await d.send("lvm", "stg", { color: "green", label: "restore test ✅", dur: 0.9 });
+          d.pop("term", "🔴 PRODUCTION · db1 $"); await sleep(700);
+        } },
+    ],
+    card: {
+      title: "GitLab.com's database outage (2017)",
+      problem: "While fixing broken replication late at night, an engineer deleted the production database's data instead of the standby's. Then the backups turned out to be broken or missing.",
+      built: ["Load from spam plus an accidental user deletion broke replication to the standby", "The data folder was wiped on db1 (primary) instead of db2: ~300 GB gone", "pg_dump backups had been failing silently (version mismatch, rejected alert emails)", "Restored from a 6-hour-old staging snapshot over slow disks: ~18 hours", "Now: an owner for data durability, monitored backups, automated restore tests", "Hourly snapshots, and prompts that clearly show which server you're on"],
+      nums: [["Down for", "~18 hours"], ["Data deleted", "~300 GB in 1–2 seconds"], ["Usable backup", "1 staging snapshot, ~6 h old"], ["Data lost", "~5,000 projects, ~5,000 comments, ~700 users"], ["Restore copy speed", "~60 Mbps"], ["Live-stream viewers", "~5,000 at peak"]],
+      lesson: "A backup you have never restored is not a backup. Test restores regularly, and make someone own them.",
+      src: [["Postmortem of database outage of January 31", "https://about.gitlab.com/blog/2017/02/10/postmortem-of-database-outage-of-january-31/", "GitLab · February 2017"]],
+      links: [["🗄️ Replication", "data.html#repl"], ["🛡️ Failures & disaster recovery", "reliability.html#dr"]],
+    },
+  };
+
+  /* ===================================================================== */
+  /* 💥 When it broke: Atlassian, April 2022 */
+  const AT_S = range("st", 18), AT_AT = (i) => [2 + (i % 6) * 5, -10 + Math.floor(i / 6) * 9];
+  const atApp = (i) => { const [x, z] = AT_AT(i); return [x + 1.5, 1, z + 1.4]; };
+  const ATLASSIAN = {
+    id: "atlassian", kind: "broke", em: "🗑️", t: "Atlassian", sub: "883 sites deleted, 2022",
+    cam: { pos: [0, 32, 40], target: [0, 0, 1] },
+    build(d) {
+      d.node("tA", "people", -28, -9, "📋 team A: “remove Insight”", { c: "teal" });
+      d.node("tB", "people", -28, 7, "🛠️ team B: runs the script", { c: "purple" });
+      d.node("scr", "laptop", -19, 0, "📜 deletion script", { c: "dark" });
+      d.node("api", "server", -9, 0, "🔌 delete API", { c: "gray", h: 2.6 });
+      d.node("bk", "db", -9, 13, "💾 backups (point-in-time)", { c: "green" });
+      AT_S.forEach((id, i) => { const [x, z] = AT_AT(i); d.node(id, "house", x, z, null, { c: "blue" }); });
+      S.app = AT_S.map((_, i) => { const [x, , z] = atApp(i); return d.part(d.box(0.8, 0.8, 0.8), 0x9775fa, d.root, [x, 0.4, z]); });
+      d.tag("🏠 customer sites (🟪 = old Insight app)", [14.5, 4.6, -15]);
+    },
+    steps: [
+      { text: "2021: Atlassian built its “Insight – Asset Management” app right into Jira Service Management. The old standalone app (🟪) now had to be <b>removed</b> from every customer site that still had it. The team reused an existing script and process to do it.",
+        loop: true, run: async (d) => { await d.send("tA", "tB", { color: "teal", label: "please remove Insight", dur: 1 }); const i = Math.floor(Math.random() * 18); d.pop(atApp(i), "🟪 Insight"); d.pulse(AT_S[i]); await sleep(900); } },
+      { text: "The miscommunication: team A sent the IDs to delete, but the list held the IDs of <b>whole sites</b>, not of the app. The delete API accepted either kind and trusted its input: no “you're about to delete a whole site” warning. Review checked the endpoint, not the IDs, and the staging test passed because those IDs didn't exist in staging.",
+        loop: true, run: async (d) => { await d.send("tA", "tB", { color: "red", label: "📋 IDs (site IDs ⚠️)", dur: 1.1 }); await d.send("tB", "scr", { color: "red", dur: 0.6 }); d.pop("api", "🤷 site ID? app ID? either is fine"); await sleep(1300); } },
+      { text: "The first production run, on 30 sites, used an older list with the correct app IDs. It removed the Insight app and nothing else. ✅",
+        run: async (d, al) => {
+          await d.route(["tB", "scr", "api"], { color: "purple", label: "run 1: app IDs", dur: 0.7 });
+          for (let i = 0; i < 6 && al(); i++) { await d.send("api", AT_S[i], { color: "purple", dur: 0.6 }); if (!al()) return; S.app[i].visible = false; d.pop(atApp(i), "🟪 removed"); }
+        } },
+      { text: "April 5, 2022, 07:38 UTC: the second run used the list of site IDs. One after another, until 08:01, <b>883 sites were deleted</b>, belonging to 775 customers, along with every product on them. Monitoring saw nothing odd (to it, this was a normal delete); the first customer ticket arrived at 07:46.",
+        pre: () => { for (let i = 0; i < 6; i++) S.app[i].visible = false; },
+        run: async (d, al) => {
+          await d.route(["tB", "scr", "api"], { color: "red", label: "run 2: 07:38", dur: 0.7 });
+          for (let i = 6; i < 18 && al(); i++) { await d.send("api", AT_S[i], { color: "red", dur: 0.45 }); if (!al()) return; d.state(AT_S[i], "down"); S.app[i].visible = false; d.pop(AT_S[i], "🗑️"); }
+          if (!al()) return; d.pop("tB", "📨 07:46 “our site is gone!”", { bg: "#ffc9c9", life: 3 });
+        } },
+      { text: "Atlassian could restore <b>one</b> site from backups, but had never restored hundreds at once. Restoration 1: create a brand-new site, then have every product and service restore its data into it. New sites meant new IDs, which had to be rewritten everywhere, even in third-party apps. ~48 hours per batch: 112 sites (53% of affected users) by April 14.",
+        pre: (d) => { for (let i = 6; i < 18; i++) { d.state(AT_S[i], "down"); S.app[i].visible = false; } },
+        run: async (d, al) => {
+          for (let i = 6; i < 9 && al(); i++) { await d.send("bk", AT_S[i], { color: "green", label: "new site, new IDs", dur: 2.2 }); d.state(AT_S[i], "good"); d.pop(AT_S[i], "🐢 48 h a batch"); }
+        } },
+      { text: "From April 9, <b>Restoration 2</b>: un-delete the records and <b>reuse the original IDs</b>, which cut over half the steps. Its 30+ steps ran mostly in parallel, ~12 hours per site: 771 sites (47% of users) came back April 14–17. Data was restored to 5 minutes before deletion. The last sites returned April 18: up to <b>14 days</b> down.",
+        pre: (d) => { for (let i = 6; i < 9; i++) d.state(AT_S[i], "good"); },
+        run: async (d) => {
+          AT_S.slice(9).forEach((id, k) => d.send("bk", id, { color: "green", delay: k * 0.2, dur: 1.4 }).then(() => { d.state(id, "good"); d.pop(id, "✅"); }));
+          await sleep(3800); d.pop("bk", "⏪ to 5 min before deletion", { bg: "#d3f9d8", life: 2.5 });
+        } },
+      { text: "What changed: <b>soft deletes</b> everywhere, so deleted data can be brought back, and real deletes need extra checks and a staged rollout. Automated disaster recovery for many sites at once, practised regularly, and a better playbook for huge incidents. No customer lost more than 5 minutes of data, and over 99.6% of customers were never affected.",
+        pre: (d) => d.state(AT_S, null),
+        loop: true, run: async (d, al) => {
+          const id = pick(AT_S.slice(6)); await d.route(["tB", "scr", "api"], { color: "purple", label: "soft delete", dur: 0.6 }); await d.send("api", id, { color: "yellow", dur: 0.7 });
+          d.state(id, "warn"); d.pop(id, "🗃️ in the recycle bin"); await sleep(1100); if (!al()) return;
+          await d.send("bk", id, { color: "green", label: "↩️ undo", dur: 0.9 }); d.state(id, null); await sleep(500);
+        } },
+    ],
+    card: {
+      title: "Atlassian's 14-day outage (2022)",
+      problem: "A cleanup script meant to remove one old app was given the IDs of whole customer sites. 883 sites vanished in 23 minutes, and restoring that many at once had never been practised.",
+      built: ["A request to remove an app came with site IDs instead of app IDs", "The delete API accepted either kind of ID and gave no warning", "883 sites (775 customers) deleted between 07:38 and 08:01 UTC", "Restoration 1 (new sites, new IDs): ~48 h per batch; Restoration 2 (original IDs, in parallel): ~12 h per site", "Now: universal soft deletes, automated multi-site disaster recovery, regular drills"],
+      nums: [["Sites deleted", "883 (775 customers)"], ["Time to delete them", "23 minutes"], ["Longest outage", "up to 14 days (Apr 5–18)"], ["Restoration 1", "~48 h per batch · 112 sites"], ["Restoration 2", "~12 h per site · 771 sites"], ["Data lost", "at most 5 minutes"]],
+      lesson: "Make destructive actions reversible (soft delete), check what an ID really points to before deleting, and practise restoring at scale.",
+      src: [["Post-Incident Review on the Atlassian April 2022 outage", "https://www.atlassian.com/engineering/post-incident-review-april-2022-outage", "Atlassian · April 2022"]],
+      links: [["🛡️ Failures & disaster recovery", "reliability.html#dr"], ["🚀 Safe deploys", "reliability.html#deploy"]],
+    },
+  };
+
+  /* ===================================================================== */
+  /* 💥 When it broke: Google Cloud, June 2025 */
+  const GC_R = [["us-central1", -18], ["europe-west1", -6], ["asia-east1", 6], ["…40+ more", 18]];
+  const GC_SC = range("sc", 4), GC_SP = range("sp", 4);
+  const GCP = {
+    id: "gcp", kind: "broke", em: "🕳️", t: "Google Cloud", sub: "a blank field, 2025",
+    cam: { pos: [0, 32, 40], target: [0, 0, 1] },
+    build(d) {
+      d.node("cust", "people", -29, 9, "🧑‍💻 apps calling Cloud APIs", { c: "orange" });
+      d.node("pol", "laptop", -29, -9, "📝 quota policy change", { c: "dark" });
+      GC_R.forEach(([name, x], i) => {
+        d.node(GC_SC[i], "server", x, 0, i === 0 ? "🛂 Service Control" : null, { c: "blue", h: 2.6, s: i === 0 ? 1.2 : 1 });
+        d.node(GC_SP[i], "mini", x, -9, i === 0 ? "🗂️ policy table (Spanner)" : null, { c: "purple" });
+        d.tag("🌍 " + name, [x, 0.8, 4.2]);
+        if (i) d.wire(GC_SP[i - 1], GC_SP[i], 0x9775fa);
+      });
+      d.node("api", "building", 6, 13, "☁️ BigQuery, IAM, Storage…", { c: "teal", h: 3.6 });
+      d.node("sre", "person", 28, 8, "🚨 SREs", { c: "red" });
+      d.node("btn", "appliance", 28, -3, "🔴 red button", { c: "red", hidden: true });
+    },
+    steps: [
+      { text: "Every Google Cloud API call first passes <b>Service Control</b> in its region: is this caller allowed, and within quota? Service Control reads quota policies from a regional Spanner table, and policy data is <b>copied to every region within seconds</b>.",
+        loop: true, run: async (d) => { const i = Math.floor(Math.random() * 4); d.send(GC_SC[i], GC_SP[i], { color: "purple", dur: 0.6 }); await d.route(["cust", GC_SC[i], "api"], { color: "green", dur: 0.7 }); d.pop(GC_SC[i], "✅ allowed"); await sleep(300); } },
+      { text: "May 29, 2025: new code for extra quota checks shipped region by region, a careful rollout. But the new code only ran when a policy used the new feature, so the rollout <b>never exercised it</b>. It had no error handling and no feature flag, only a “red button” to switch that code path off.",
+        loop: true, run: async (d, al) => { for (let i = 0; i < 4 && al(); i++) { d.pulse(GC_SC[i]); d.pop(GC_SC[i], "🆕 new code ✅"); await sleep(700); } if (!al()) return; d.pop("sc0", "💤 new path never ran"); await sleep(1500); } },
+      { text: "June 12, ~10:45 PDT: a policy change with <b>unintended blank fields</b> was written to the policy table. Quota data is global, so it reached every region within seconds.",
+        loop: true, run: async (d, al) => {
+          await d.send("pol", "sp0", { color: "yellow", label: "{ limit: ␣ }", dur: 1 }); d.pop("sp0", "📥 saved");
+          for (let i = 1; i < 4; i++) d.send(GC_SP[i - 1], GC_SP[i], { color: "yellow", dur: 0.5, delay: (i - 1) * 0.45 });
+          await sleep(1500); if (!al()) return; GC_SP.forEach((s) => d.pop(s, "📥")); await sleep(1300);
+        } },
+      { text: "Each region's Service Control read the blank fields, hit a <b>null pointer</b> and crashed, restarted, and crashed again: a crash loop, everywhere at once. API calls across Google Cloud and Workspace failed with <b>503 errors</b>.",
+        pre: (d) => d.state([...GC_SC, ...GC_SP], "warn"),
+        loop: true, run: async (d) => { const i = Math.floor(Math.random() * 4); d.pop(GC_SC[i], "💥 null pointer → restart", { bg: "#ffc9c9" }); await d.send("cust", GC_SC[i], { color: "red", dur: 0.7 }); await d.send(GC_SC[i], "cust", { color: "red", label: "503", dur: 0.7 }); await sleep(300); } },
+      { text: "SREs were on it within 2 minutes and found the cause within 10. The red button was ready at ~25 minutes and fully rolled out at ~40, and regions began to recover, smaller ones first.",
+        pre: (d) => { d.show("btn"); d.state(GC_SP, null); },
+        run: async (d, al) => {
+          await d.send("sre", "btn", { color: "red", label: "⏱️ +10 min: found it", dur: 1 }); d.pulse("btn"); d.pop("btn", "🔴 path OFF (~40 min)");
+          for (const i of [3, 2, 1]) { await d.send("btn", GC_SC[i], { color: "green", dur: 0.8 }); if (!al()) return; d.state(GC_SC[i], "good"); d.pop(GC_SC[i], "✅ back"); }
+          await d.send("btn", "sc0", { color: "green", dur: 0.8 }); d.pop("sc0", "😰 still struggling…", { bg: "#ffc9c9", life: 3 });
+        } },
+      { text: "But in the big <b>us-central1</b> region, all the restarting tasks hit the Spanner table at the same moment (a thundering herd), because Service Control had no <b>randomized exponential backoff</b>. It took up to ~2 h 40 min there: the team throttled restarts and sent load to multi-region databases. Core APIs were back after ~3 hours; some products took longer.",
+        cam: { pos: [-12, 18, 26], target: [-14, 0, -3] },
+        pre: (d) => { d.state(["sc1", "sc2", "sc3"], "good"); d.state("sc0", "warn"); d.state("sp0", "warn"); },
+        loop: true, run: async (d, al) => {
+          for (let i = 0; i < 14; i++) d.send("sc0", "sp0", { color: "red", dur: 0.6, delay: i * 0.03, arc: 1 + (i % 4) });
+          await sleep(900); if (!al()) return; d.pop("sp0", "🔥 overloaded", { bg: "#ffc9c9" }); await sleep(1200); if (!al()) return;
+          d.pop("sc0", "🐢 throttled restarts");
+          for (let i = 0; i < 3 && al(); i++) { await d.send("sc0", "sp0", { color: "green", dur: 0.7 }); await sleep(500 * (i + 1)); }
+          await sleep(800);
+        } },
+      { text: "What Google is changing: Service Control will <b>fail open</b> (if a check breaks, still serve the call); globally replicated data will roll out gradually, with time to validate; every change to critical binaries goes behind a <b>feature flag, off by default</b>; randomized exponential backoff everywhere; and status and monitoring that stay up when Google Cloud is down (the first public update came ~1 hour in).",
+        cam: { pos: [0, 32, 40], target: [0, 0, 1] },
+        pre: (d) => { d.state([...GC_SC, ...GC_SP], null); },
+        loop: true, run: async (d, al) => {
+          await d.send("pol", "sp0", { color: "yellow", label: "policy change", dur: 0.9 }); d.pop("sp0", "🔎 validate");
+          for (let i = 1; i < 4 && al(); i++) { await sleep(600); await d.send(GC_SP[i - 1], GC_SP[i], { color: "yellow", dur: 0.7 }); d.pop(GC_SP[i], "⏳ region by region"); }
+          if (!al()) return; await d.send("cust", "sc2", { color: "green", dur: 0.7 }); d.pop("sc2", "⚠️ check failed → fail open"); await d.send("sc2", "api", { color: "green", dur: 0.7 }); await sleep(600);
+        } },
+    ],
+    card: {
+      title: "Google Cloud's API outage (2025)",
+      problem: "A policy record with blank fields spread to every region in seconds and crashed the service that checks every API call. Untested new code, no feature flag and no backoff turned one bad record into hours of 503s.",
+      built: ["New quota-check code (May 29) had no error handling and no feature flag", "A policy with blank fields replicated worldwide in seconds (June 12)", "Service Control crash-looped in every region: 503s across Google Cloud", "Red button out in ~40 min; us-central1 took ~2 h 40 min (thundering herd)", "Now: fail open, flags off by default, gradual rollout of global data, randomized backoff"],
+      nums: [["Incident start", "~10:49 PDT, June 12, 2025"], ["Root cause found", "~10 min"], ["Red button rolled out", "~40 min"], ["us-central1 recovery", "up to ~2 h 40 min"], ["Core APIs restored", "~3 hours (13:49 PDT)"], ["First public update", "~1 hour (status page was hit too)"]],
+      lesson: "Treat config and data like code: put it behind flags, roll it out slowly, handle bad input, and retry with randomized backoff.",
+      src: [["Google Cloud incident report: multiple GCP products (June 12, 2025)", "https://status.cloud.google.com/incidents/ow5i3PPK96RduMcb1SsW", "Google Cloud · June 2025"]],
+      links: [["🛡️ Failures & retries", "reliability.html#retry"], ["🚀 Safe deploys", "reliability.html#deploy"]],
+    },
+  };
+
+  const STORIES = [DISCORD, NETFLIX, UBER, TWITTER, META, FIGMA, DROPBOX, STRIPE, SLACK, SHOPIFY, LINKEDIN, STACKOVERFLOW, SPOTIFY, PINGORA, GITLAB, S3, GITHUB, CLOUDFLARE, FACEBOOK, ROBLOX, ATLASSIAN, CROWDSTRIKE, GCP, AWS25];
   const GROUPS = [["built", "🛠️ How they built it"], ["broke", "💥 When it broke"]];
 
   /* ===================================================================== */
