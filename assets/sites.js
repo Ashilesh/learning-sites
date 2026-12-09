@@ -44,6 +44,7 @@ window.CATEGORIES = [
   { id: "cloud",      name: "Cloud & DevOps",          icon: "cloud",   blurb: "Containers, deployment pipelines and running things at scale." },
   { id: "architecture", name: "System Design",         icon: "blocks",  blurb: "Servers, caches, queues and databases wired together so big apps don't fall over." },
   { id: "supply-chain", name: "Supply Chain & Manufacturing", icon: "clipboard", blurb: "What things are made of: parts lists, factories, SBOMs and knowing what's inside." },
+  { id: "languages",  name: "Programming Languages",   icon: "code",    blurb: "How a language thinks: its rules, its tools and why it was built that way." },
   { id: "algorithms", name: "Algorithms & Data Structures", icon: "tree", blurb: "The ideas underneath every fast program." },
   { id: "quantum",    name: "Quantum Computing",       icon: "atom",    blurb: "Qubits, entanglement and the machines being built from them." },
   { id: "graphics",   name: "Graphics & GPUs",         icon: "prism",   blurb: "Shaders, pixels and how the GPU paints every frame." },
@@ -442,6 +443,23 @@ window.SITES = [
     added: "2026-12-09",
     minutes: 200,
     spine: "BOM",
+  },
+
+  {
+    id: "rust-sketchbook",
+    title: "The Rust Sketchbook",
+    path: "rust/index.html",
+    category: "languages",
+    topic: "Rust",
+    format: "Interactive guide · 40 chapters + bonus",
+    description:
+      "The Rust language from \"what is it?\" to reading real-world code: Cargo, variables and types, the stack and heap, ownership, borrowing, lifetimes and the borrow checker, " +
+      "structs, enums, Option/Result, errors, traits, generics, closures, iterators, smart pointers, macros, advanced types and attributes, threads and async, why Rust is fast, unsafe and FFI, " +
+      "files and CLI tools, WebAssembly, systems, GUIs and production use, best practices, design trade-offs and how Rust evolves. A 3D model, memory diagrams and runnable examples in every chapter.",
+    tags: ["rust", "rustlang", "ferris", "programming language", "systems programming", "cargo", "crates", "rustc", "ownership", "borrowing", "borrow checker", "lifetimes", "references", "slices", "strings", "memory safety", "memory management", "stack", "heap", "structs", "enums", "pattern matching", "option", "result", "error handling", "traits", "generics", "trait objects", "closures", "iterators", "smart pointers", "box", "rc", "arc", "refcell", "macros", "concurrency", "threads", "mutex", "channels", "async", "await", "tokio", "zero-cost abstractions", "llvm", "unsafe", "ffi", "testing", "clippy", "webassembly", "wasm", "embedded", "axum", "production", "best practices", "typestate", "cli", "command line", "files", "io", "stdin", "clap", "attributes", "cfg", "gat", "hrtb", "variance", "never type", "panic", "unwinding", "graphs", "arena", "build.rs", "publishing", "gui", "tauri", "egui", "rfc", "unicode", "graphemes", "dates", "time zones", "jiff", "chrono", "msrv", "lints", "supply chain", "cargo vet", "fuzzing", "mocking", "2024 edition", "let chains", "beginners", "quiz", "glossary", "3d"],
+    added: "2026-12-10",
+    minutes: 470,
+    spine: "Rust",
   },
 
   // ↓↓↓ ADD NEW SITES HERE ↓↓↓

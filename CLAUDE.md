@@ -53,6 +53,13 @@ BOM/                The BOM Sketchbook (single page + css/ + js/, 20 chapters + 
                     W units wide in view on narrow stages); scenes live in js/scenes-1.js (ch 1-9) and js/scenes-2.js
                     (ch 10-20). index.html loads its own css/js with ?v=N: bump N when you change them.
                     Home link is a dashed .home-link first in .topbar-in.
+rust/               The Rust Sketchbook (single page, hash-routed: #/ home, #/<chapter-id>; three.js r128 from a CDN).
+                    Chapters register via RS.add() in js/ch-*.js (core.js renders them + the drawer TOC); 3D scenes are
+                    Kit.register()ed in js/scenes-1/2/3.js (kit.js engine from BOM, plus Kit.scan/Kit.clear per route).
+                    TOPICS.md is the chapter outline. index.html loads css/js with ?v=N: bump N when you change them.
+                    Chapter numbers are assigned by position (RS.number in core.js), so never hardcode "chapter N":
+                    write {{ch:<chapter-id>}} and it renders as a link with the current number.
+                    Home link is a dashed .home-link first in .topbar-in.
 <TOPIC>/            ← new sub-sites go in their own top-level folder
 ```
 
@@ -140,9 +147,9 @@ Checklist after any home-page change:
 
 ## Existing categories (ids)
 
-security, networking, systems, iot, web, data, ai, cloud, architecture, supply-chain, algorithms, quantum, graphics
-(Only `security`, `networking`, `systems`, `iot`, `web`, `ai`, `cloud`, `architecture`, `supply-chain`, `quantum` and `graphics` currently have sites.
-`architecture` is shown as "System Design"; `iot` as "IoT & Electronics"; `supply-chain` as "Supply Chain & Manufacturing".)
+security, networking, systems, iot, web, data, ai, cloud, architecture, supply-chain, languages, algorithms, quantum, graphics
+(Only `security`, `networking`, `systems`, `iot`, `web`, `ai`, `cloud`, `architecture`, `supply-chain`, `languages`, `quantum` and `graphics` currently have sites.
+`architecture` is shown as "System Design"; `iot` as "IoT & Electronics"; `supply-chain` as "Supply Chain & Manufacturing"; `languages` as "Programming Languages".)
 
 ## Theme
 
