@@ -43,7 +43,8 @@ OS/                 OS Sketchbook (index + 12 chapter pages + css/ + js/, three.
                     are built by js/core.js (CHAPTERS): the dashed .home-link lives there, not in each page.
 IOT/                IoT Sketchbook (single page + css/ + js/, three.js r128 from a CDN). Chapters register via IOT.add()
                     in js/ch*.js; IOT.boot (js/core.js) builds them and the #toc. Home link is a dashed .home-link first in .topbar.
-AI/                 The AI Sketchbook (single page + css/ + js/, 21 chapters). Home link is a dashed .home-link first in header.top.
+AI/                 The AI Sketchbook (single page + css/ + js/, 23 chapters). Chapter order + numbers come from CH in js/app.js
+                    (badges and a.xr "chapter N" links renumber themselves); each chapter's 3D scene is B.<name> in js/scenes.js. Home link is a dashed .home-link first in header.top.
 AWS/                Cloud Sketchbook, about AWS (single page, hash-routed; chapters live in js/content-*.js as CHAPTERS).
                     Home link is a dashed .home-link first in .top-in.
 Devops/             DevOps Doodle Book (single page + css/ + js/, 20 chapters + bonus, three.js r128 from a CDN).
@@ -59,6 +60,14 @@ rust/               The Rust Sketchbook (single page, hash-routed: #/ home, #/<c
                     TOPICS.md is the chapter outline. index.html loads css/js with ?v=N: bump N when you change them.
                     Chapter numbers are assigned by position (RS.number in core.js), so never hardcode "chapter N":
                     write {{ch:<chapter-id>}} and it renders as a link with the current number.
+                    Home link is a dashed .home-link first in .topbar-in.
+kafka/              The Kafka Sketchbook (single page, hash-routed like rust/: #/ home, #/<chapter-id>; three.js r128 from a CDN).
+                    Chapters register via KF.add() in js/ch-*.js (core.js: router, drawer TOC, highlighter, KF.log diagrams,
+                    KF.stepper, KF.playground); 3D scenes are Kit.register()ed in js/scenes-1/2/3.js (shared builders like
+                    Kit.rail/Kit.msg/Kit.person live at the top of scenes-1.js). js/world.js adds the low-poly landscape to
+                    every scene (camera-fixed backdrop: sky, sun/moon, clouds, mountains, city, meadow + a ring of trees);
+                    a scene opts out with x.world = false or tunes it with x.world = { trees, rx, rz }. TOPICS.md is the outline.
+                    Write {{ch:<chapter-id>}} instead of "chapter N". index.html loads css/js with ?v=N: bump N when you change them.
                     Home link is a dashed .home-link first in .topbar-in.
 <TOPIC>/            ← new sub-sites go in their own top-level folder
 ```

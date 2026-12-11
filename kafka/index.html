@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Kafka Sketchbook</title>
+<meta name="description" content="A fun, visual sketchbook guide to Apache Kafka, from 'what is an event?' to topics, partitions, offsets, replication, KRaft, producers, consumer groups, exactly-once, schemas, compaction, Connect, Streams, Kafka vs RabbitMQ and SQS, and running Kafka in production, with a 3D model in every chapter.">
+<script>
+  (function () {
+    try {
+      var t = localStorage.getItem("kafka-theme");
+      if (!t) t = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fira+Code:wght@400;500&family=Nunito:wght@400;700;800&family=Patrick+Hand&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=2">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="rough"><feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="3"/></filter>
+  <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--ink)"/></marker>
+  <marker id="arrA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--accent)"/></marker>
+</svg>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="home-link" href="../index.html">← <span>All explainers</span></a>
+    <a class="logo" href="#/"><span class="ico">📮</span><span><b>Kafka</b> <span class="long">Sketchbook</span></span></a>
+    <span class="spacer"></span>
+    <button class="icon-btn" id="themeBtn" type="button" aria-label="Toggle night mode"><span id="themeIco">🌙</span><span class="lbl" id="themeLbl">Night</span></button>
+    <button class="icon-btn" id="menuBtn" type="button" aria-label="Open chapters"><span>📚</span><span class="lbl">Chapters</span></button>
+  </div>
+  <div class="progress" id="progress"></div>
+</header>
+
+<div class="backdrop" id="backdrop"></div>
+<nav class="drawer" id="drawer" aria-label="Chapters">
+  <h3>📚 Chapters <button class="icon-btn" id="closeDrawer" type="button" aria-label="Close">✖</button></h3>
+  <p class="muted" id="doneCount">⭐ 0 chapters done</p>
+  <ul class="toc" id="toc"></ul>
+</nav>
+
+<main id="app">
+  <noscript><div class="wrap" style="padding:40px 0"><h2>The Kafka Sketchbook</h2><p>This sketchbook needs JavaScript for its chapters, drawings, playground and 3D models. Please turn it on and reload.</p></div></noscript>
+</main>
+
+<button class="btn ghost to-top" id="toTop" type="button" aria-label="Back to top">⬆ Top</button>
+<footer class="foot">Drawn with 💜 for curious people of every age. Apache Kafka, Kafka and the Kafka logo are trademarks of the Apache Software Foundation; this guide is not affiliated with it.<br><a href="../index.html">← Back to all explainers</a></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="js/kit.js?v=3"></script>
+<script src="js/world.js?v=2"></script>
+<script src="js/core.js?v=1"></script>
+<script src="js/ch-welcome.js?v=1"></script>
+<script src="js/ch-core.js?v=2"></script>
+<script src="js/ch-clients.js?v=1"></script>
+<script src="js/ch-storage.js?v=1"></script>
+<script src="js/ch-ecosystem.js?v=1"></script>
+<script src="js/ch-production-1.js?v=1"></script>
+<script src="js/ch-production-2.js?v=1"></script>
+<script src="js/ch-thinking.js?v=1"></script>
+<script src="js/ch-bonus.js?v=1"></script>
+<script src="js/scenes-1.js?v=6"></script>
+<script src="js/scenes-2.js?v=5"></script>
+<script src="js/scenes-3.js?v=5"></script>
+<script>KF.boot();</script>
+</body>
+</html>

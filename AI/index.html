@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>The AI Sketchbook</title>
-<meta name="description" content="A visual, hands-on sketchbook that explains AI from zero to agents: neural networks, matrices, tokens, transformers, LLMs, RAG, agents, MCP and skills, with a 3D model in every chapter.">
+<meta name="description" content="A visual, hands-on sketchbook that explains AI from zero to agents: neural networks, matrices, tokens, transformers, LLMs, RAG, agents, MCP and skills, the harness around a model and fast decision models, with a 3D model in every chapter.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Caveat+Brush&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -51,8 +51,8 @@
       <p class="lede">How artificial intelligence really works, drawn, animated and explained in plain words. The yellow sticky notes give the big idea (a 10-year-old can follow them). The dashed boxes go deep for grown-ups and builders. Every chapter has a 3D model you can spin.</p>
       <div class="btns"><a class="btn" href="#what">Start chapter 1</a><button class="btn alt" type="button" data-open-menu>Pick a chapter</button></div>
       <ul class="chips">
-        <li class="chip" style="--c:var(--pink)"><i></i>21 chapters</li>
-        <li class="chip" style="--c:var(--cyan)"><i></i>22 spinning 3D models</li>
+        <li class="chip" style="--c:var(--pink)"><i></i>23 chapters</li>
+        <li class="chip" style="--c:var(--cyan)"><i></i>24 spinning 3D models</li>
         <li class="chip" style="--c:var(--green)"><i></i>20+ hands-on toys</li>
         <li class="chip" style="--c:var(--yellow)"><i></i>Quiz, glossary + cheat sheet</li>
       </ul>
@@ -1408,6 +1408,360 @@
       </tbody>
     </table></div>
   </div>
+</div>
+</section>
+
+<!-- ============ THE HARNESS ============ -->
+<section class="band ch" id="harness" style="--c:var(--violet)" data-title="17 · The harness">
+<div class="wrap">
+  <div class="ch-head"><div class="num">17</div><div class="t"><h2>The harness: everything around the model</h2><svg class="scrib" viewBox="0 0 320 12" preserveAspectRatio="none"><path d="M3 7 Q 80 2 160 7 T 317 5"/></svg><p class="sub"><span class="lvl i">Intermediate</span> Same brain, different body: why the code around a model matters as much as the model.</p></div></div>
+  <div class="split">
+    <div class="stage tape" data-scene="harness" tabindex="0" aria-label="3D harness: an LLM brain in a glass jar inside a frame, wired to modules for tools, memory, rules, permissions and a context gauge that fills up and gets compacted. Drag to rotate."><span class="lab">Brain in a jar, wired up</span><span class="hint">drag to spin</span></div>
+    <div>
+      <div class="kid"><b>In one sentence</b>On its own, a model is a brain in a jar: it can only read words and write words. The harness is the body around it. It hands the brain the right notes, does the jobs it asks for, and keeps everyone safe.</div>
+      <p style="margin-top:20px">A <b>harness</b> is all the ordinary code wrapped around an LLM that turns it into a working product. Every chat app, coding assistant and agent you've used is <mark>a model plus a harness</mark>. The model decides what to say, or which tool to ask for. The harness does everything else:</p>
+      <ul class="tick">
+        <li><b>Builds the context:</b> picks what goes into the model's window on every turn.</li>
+        <li><b>Runs the loop:</b> calls the model, runs the tools it asks for, sends back the results, repeats.</li>
+        <li><b>Runs the tools:</b> the model only <i>asks</i>. The harness actually reads the file or calls the website.</li>
+        <li><b>Guards the doors:</b> permissions, sandboxes and "ask the human first".</li>
+        <li><b>Remembers:</b> saves notes, and summarises old turns when the window gets full.</li>
+        <li><b>Keeps a logbook:</b> every step, token and cent, so people can check what happened.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="blk split rev">
+    <div>
+      <h3>Agent = model + harness</h3>
+      <p>In <a class="xr" href="#agents">chapter 15</a> an agent was "an LLM in a loop with tools". The loop and the tools live in the harness. The model never touches the world directly: it can't open a file, click a button or spend money. It can only write a request like <code>read_file("notes.txt")</code>, and the harness decides whether and how to do it.</p>
+      <p>That's why the same model can feel brilliant in one app and clumsy in another. A good harness hands it the right facts, gives it clear tools, catches its mistakes and stops it before it goes off the rails.</p>
+      <div class="note b"><span class="hand">A horse and its harness.</span><br>The word is borrowed from horses. A horse is strong, but without a harness, reins and a cart it can't deliver your groceries. The model is the strength; the harness points it at the job.</div>
+    </div>
+    <figure class="sk">
+      <svg viewBox="0 0 640 340" role="img" aria-label="You talk to the harness, the harness talks to the model and to the world. Inside the harness: context, the loop, tool runner, permissions, memory and logs. The model sits in the middle and never touches the world directly.">
+        <g class="r">
+          <rect class="ink fk dash" x="150" y="16" width="340" height="308" rx="22"/>
+          <rect class="ink fy" x="10" y="142" width="100" height="52" rx="10"/>
+          <rect class="ink fo" x="530" y="142" width="100" height="52" rx="10"/>
+          <path class="ink" d="M112 160 H 146 M148 178 H 114" marker-end="url(#ah)"/>
+          <path class="ink" d="M492 160 H 526 M528 178 H 494" marker-end="url(#ah)"/>
+          <rect class="ink fk" x="162" y="48" width="96" height="36" rx="8"/>
+          <rect class="ink fk" x="272" y="48" width="96" height="36" rx="8"/>
+          <rect class="ink fk" x="382" y="48" width="96" height="36" rx="8"/>
+          <rect class="ink fk" x="162" y="258" width="96" height="36" rx="8"/>
+          <rect class="ink fk" x="272" y="258" width="96" height="36" rx="8"/>
+          <rect class="ink fk" x="382" y="258" width="96" height="36" rx="8"/>
+          <circle class="ink fv" cx="320" cy="171" r="54"/>
+          <path class="thin" d="M232 88 L 280 128 M320 88 V 112 M408 88 L 360 128 M232 254 L 280 214 M320 254 V 230 M408 254 L 360 214"/>
+        </g>
+        <rect class="fk" x="262" y="14" width="116" height="32" rx="8"/><text class="tb" x="320" y="40" text-anchor="middle" style="fill:var(--violet)">Harness</text>
+        <text class="t" x="60" y="175" text-anchor="middle" style="fill:#1e1b2e">You</text>
+        <text class="t" x="580" y="168" text-anchor="middle" style="fill:#1e1b2e">World</text>
+        <text class="ts" x="580" y="187" text-anchor="middle" style="fill:#1e1b2e;font-size:15px">files, web, apps</text>
+        <text class="ts" x="210" y="72" text-anchor="middle">context</text>
+        <text class="ts" x="320" y="72" text-anchor="middle">the loop</text>
+        <text class="ts" x="430" y="72" text-anchor="middle">tool runner</text>
+        <text class="ts" x="210" y="282" text-anchor="middle">permissions</text>
+        <text class="ts" x="320" y="282" text-anchor="middle">memory</text>
+        <text class="ts" x="430" y="282" text-anchor="middle">logs</text>
+        <text class="tw" x="320" y="178" text-anchor="middle">Model</text>
+      </svg>
+      <figcaption>Every arrow to the outside world goes through the harness.</figcaption>
+    </figure>
+  </div>
+
+  <div class="blk wid" style="--c:var(--violet)">
+    <div class="wid-h"><div><h3>Follow one job through the harness</h3><p class="mute" style="margin:0">You type: <b>"The date test is failing. Can you fix it?"</b> Watch who does what. The model only writes; the harness does the rest.</p></div><span class="try">step</span></div>
+    <div class="split" style="gap:20px">
+      <div>
+        <div class="trace" id="hnTrace" aria-live="polite"></div>
+        <div class="row" style="margin-top:12px"><button class="btn sm" id="hnNext" type="button">Next step</button><button class="btn sm alt" id="hnReset" type="button">Restart</button><span class="mute" id="hnCount" style="font-weight:700"></span></div>
+      </div>
+      <div>
+        <h4 style="margin:0 0 8px">What's in the model's window</h4>
+        <div class="bars" id="hnCtx"></div>
+        <div class="meter" style="margin-top:12px" aria-hidden="true"><i id="hnMeter" style="width:0%"></i></div>
+        <p class="mute" id="hnCtxTxt" style="margin:6px 0 0;font-size:14px"></p>
+        <div class="stats sm" id="hnStats"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="blk split">
+    <div>
+      <h3>Context engineering: packing the backpack</h3>
+      <p>The model knows nothing about your job except what's in its context window, its working memory (see <a class="xr" href="#generate">chapter 9</a>). On every turn the harness packs that window, like packing a small backpack for a long hike:</p>
+      <ol class="steps">
+        <li><b>Steady things first:</b> the rules, the tool list, the project notes. They rarely change, so they can be cached, which makes every call cheaper and faster.</li>
+        <li><b>Only what helps:</b> search for the one right file instead of pasting the whole project; keep the end of a long log, not all of it.</li>
+        <li><b>When it fills up, compact:</b> the harness asks the model to summarise the work so far, then carries on in a fresh window with just the summary and the key decisions.</li>
+        <li><b>Send helpers for side quests:</b> a <b>subagent</b> gets its own fresh window, does the digging, and brings back a short report instead of 50 pages of notes.</li>
+      </ol>
+      <div class="note" style="margin-top:14px"><span class="hand">"The AI got dumb" is often a backpack problem.</span><br>A missing fact, an out-of-date note, or a window stuffed with junk. Fix the context before blaming the model.</div>
+    </div>
+    <figure class="sk">
+      <svg viewBox="0 0 600 340" role="img" aria-label="Compaction. Left: a full context window, with rules, tool list and notes at the bottom and many blocks of old chat and tool results above. Right, after compacting: the same rules, tools and notes, one short summary block, and lots of free room.">
+        <text class="tb" x="140" y="30" text-anchor="middle" style="fill:var(--red)">Full!</text>
+        <text class="tb" x="460" y="30" text-anchor="middle" style="fill:var(--green)">Compacted</text>
+        <g class="r">
+          <rect class="ink fk" x="40" y="42" width="200" height="262" rx="12"/>
+          <rect class="ink fv" x="50" y="264" width="180" height="30" rx="6"/>
+          <rect class="ink fo" x="50" y="230" width="180" height="30" rx="6"/>
+          <rect class="ink fy" x="50" y="196" width="180" height="30" rx="6"/>
+          <rect class="ink fc" x="50" y="168" width="180" height="22" rx="5"/>
+          <rect class="ink fp" x="50" y="142" width="180" height="22" rx="5"/>
+          <rect class="ink fc" x="50" y="116" width="180" height="22" rx="5"/>
+          <rect class="ink fp" x="50" y="90" width="180" height="22" rx="5"/>
+          <rect class="ink fc" x="50" y="64" width="180" height="22" rx="5"/>
+          <rect class="ink fk" x="360" y="42" width="200" height="262" rx="12"/>
+          <rect class="ink fv" x="370" y="264" width="180" height="30" rx="6"/>
+          <rect class="ink fo" x="370" y="230" width="180" height="30" rx="6"/>
+          <rect class="ink fy" x="370" y="196" width="180" height="30" rx="6"/>
+          <rect class="ink fg" x="370" y="152" width="180" height="40" rx="6"/>
+          <rect class="thin dash" x="370" y="52" width="180" height="94" rx="6"/>
+          <path class="ink sp" d="M256 172 H 344" marker-end="url(#ahp)"/>
+        </g>
+        <text class="ts" x="300" y="160" text-anchor="middle">compact</text>
+        <text class="tw" x="140" y="285" text-anchor="middle">rules</text>
+        <text class="tw" x="140" y="251" text-anchor="middle">tool list</text>
+        <text class="ts" x="140" y="217" text-anchor="middle" style="fill:#1e1b2e">project notes</text>
+        <text class="tw" x="140" y="133" text-anchor="middle" style="font-size:18px">old chat + tool results</text>
+        <text class="tw" x="460" y="285" text-anchor="middle">rules</text>
+        <text class="tw" x="460" y="251" text-anchor="middle">tool list</text>
+        <text class="ts" x="460" y="217" text-anchor="middle" style="fill:#1e1b2e">project notes</text>
+        <text class="tw" x="460" y="178" text-anchor="middle">summary</text>
+        <text class="ts" x="460" y="104" text-anchor="middle">room to work</text>
+        <text class="ts" x="140" y="328" text-anchor="middle">before</text>
+        <text class="ts" x="460" y="328" text-anchor="middle">after</text>
+      </svg>
+      <figcaption>Compaction: lots of old turns become one short summary, so the job can keep going.</figcaption>
+    </figure>
+  </div>
+
+  <div class="blk">
+    <h3>Same model, different harness</h3>
+    <p class="mute">Put the very same model in four harnesses and you get four different products.</p>
+    <div class="scroll"><table class="tbl stack">
+      <thead><tr><th>Product</th><th>What its harness adds</th><th>Feels like</th></tr></thead>
+      <tbody>
+        <tr><th data-l="Product">Chat app</th><td data-l="Harness adds">Chat history, file uploads, maybe web search. One answer per message.</td><td data-l="Feels like">A clever pen pal</td></tr>
+        <tr><th data-l="Product">Coding agent</th><td data-l="Harness adds">Read and edit files, a terminal, a test runner, project notes, "allow this edit?" prompts, subagents.</td><td data-l="Feels like">A junior developer at your keyboard</td></tr>
+        <tr><th data-l="Product">Support bot</th><td data-l="Harness adds">Help-centre search (RAG), order-lookup tools, a fast router (<a class="xr" href="#system1">chapter 18</a>), hand-off to a person.</td><td data-l="Feels like">A help desk that never sleeps</td></tr>
+        <tr><th data-l="Product">Browser agent</th><td data-l="Harness adds">Screenshots, click and type tools, a separate browser, "stop before paying" rules.</td><td data-l="Feels like">Someone using a website for you</td></tr>
+      </tbody>
+    </table></div>
+    <p style="margin-top:12px">Swap the model and keep the harness: the product still works, just smarter or less smart. Swap the harness and keep the model: you have a different product.</p>
+  </div>
+
+  <details class="adv">
+    <summary>Going deeper: building a harness <span class="lvl a">Advanced</span></summary>
+    <div class="g2">
+      <div>
+        <div class="row" style="justify-content:space-between;margin-bottom:6px"><b>The whole loop, in 15 lines</b><button class="btn sm alt" type="button" data-copy="hnLoop">Copy</button></div>
+<pre id="hnLoop"><code>messages = [user_goal]
+<span class="k">for</span> turn <span class="k">in</span> range(MAX_TURNS):          <span class="c"># stop rule 1</span>
+    reply = model(system=RULES, tools=TOOLS,
+                  messages=fit_to_window(messages))
+    messages.append(reply)
+    <span class="k">if not</span> reply.tool_calls:              <span class="c"># no tool asked for:</span>
+        <span class="k">return</span> reply.text                  <span class="c"># the job is done</span>
+    <span class="k">for</span> call <span class="k">in</span> reply.tool_calls:
+        <span class="k">if</span> needs_ok(call) <span class="k">and not</span> ask_human(call):
+            result = <span class="s">"The user said no."</span>
+        <span class="k">else</span>:
+            result = run_sandboxed(call, timeout=60)
+        messages.append(tool_result(call, trim(result)))
+    <span class="k">if</span> over_budget():                     <span class="c"># stop rule 2</span>
+        <span class="k">return</span> <span class="s">"Stopped: budget used up."</span></code></pre>
+        <p class="mute" style="margin-top:8px;font-size:15px">Everything interesting hides in the helpers: <code>fit_to_window</code> (context engineering), <code>needs_ok</code> (permissions), <code>trim</code> (tool output) and <code>run_sandboxed</code> (safety).</p>
+      </div>
+      <div>
+        <h4>Harness habits that pay off</h4>
+        <ul class="tick">
+          <li><b>Tool results are prompts too.</b> Trim them, and make errors say how to recover ("file not found; did you mean src/date.js?").</li>
+          <li><b>Keep the start of the window stable</b> (rules, tools, notes, in a fixed order) so prompt caching works.</li>
+          <li><b>Stop rules:</b> maximum turns, time and money. Loops happen.</li>
+          <li><b>Permissions in layers:</b> read freely, ask before changing things, never allow some actions at all. Run code in a sandbox.</li>
+          <li><b>Hooks:</b> your own code that runs at fixed moments (before a tool, after an edit) to format, block or log. Instructions can be ignored; hooks always run.</li>
+          <li><b>Compact early,</b> or hand work to subagents, before the window is full, not after.</li>
+          <li><b>Test the whole system.</b> The same model scores differently in different harnesses, so measure model + harness together, on real tasks.</li>
+        </ul>
+      </div>
+    </div>
+  </details>
+</div>
+</section>
+
+<!-- ============ SYSTEM 1: FAST DECISION MODELS ============ -->
+<section class="band ch" id="system1" style="--c:var(--cyan)" data-title="18 · Fast decision models">
+<div class="wrap">
+  <div class="ch-head"><div class="num">18</div><div class="t"><h2>System 1: fast decision models</h2><svg class="scrib" viewBox="0 0 320 12" preserveAspectRatio="none"><path d="M3 5 Q 60 10 130 6 T 317 7"/></svg><p class="sub"><span class="lvl i">Intermediate</span> A quick, sure pick from a short list, with a confidence score. No essay needed.</p></div></div>
+  <div class="split">
+    <div class="stage tape" data-scene="sorter" tabindex="0" aria-label="3D sorting machine: cardboard parcels ride a conveyor belt through a gate with a confidence dial, then drop into labelled bins. Parcels the dial isn't sure about are lifted up to a slow thinking robot instead. Drag to rotate."><span class="lab">The confidence sorter</span><span class="hint">drag to spin</span></div>
+    <div>
+      <div class="kid"><b>In one sentence</b>Some questions need a long think. Most just need a quick pick from a short list, like "spam or not spam?". A decision model makes that pick in a blink and says how sure it is: "94% sure: refund".</div>
+      <p style="margin-top:20px">Psychologist Daniel Kahneman described two ways people think. <b>System 1</b> is fast and automatic, like recognising a friend's face. <b>System 2</b> is slow and careful, like long division. Thinking models (<a class="xr" href="#thinking">chapter 11</a>) are AI's System 2. A <b>decision model</b> is AI's System 1:</p>
+      <ul class="tick">
+        <li><b>Typed answer:</b> one choice from a fixed list (a label, yes / no, a score), never a paragraph.</li>
+        <li><b>Confidence:</b> a probability for every option, all adding up to 100%.</li>
+        <li><b>Fast and cheap:</b> one quick pass, often through a small model. Milliseconds, not seconds.</li>
+        <li><b>Easy for code to use:</b> nothing to read or parse. The answer is always one of the allowed values.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="blk">
+    <h3>Same question, two ways to answer</h3>
+    <p class="mute">A help desk gets: <b>"I was charged twice for my order. Can I get a refund?"</b> It only needs to know which team should handle it.</p>
+    <div class="g2">
+      <div class="card" style="--c:var(--orange)"><h4>Generate text (slow lane)</h4>
+<pre><code>"It sounds like the customer was billed
+two times for one order and would like
+their money back, so this is probably a
+billing issue. I'd suggest sending it to
+the refunds team, although if ..."</code></pre>
+        <p style="margin-top:10px">About 60 tokens and a second or two. Your code then has to <i>read</i> the paragraph to find the answer, and it may come out worded differently every time.</p></div>
+      <div class="card" style="--c:var(--cyan)"><h4>Decide (fast lane)</h4>
+<pre><code>{ <span class="k">"team"</span>: <span class="s">"refund"</span>, <span class="k">"confidence"</span>: <span class="n">0.94</span> }</code></pre>
+        <p style="margin-top:10px">One pick from a fixed list, in a few milliseconds on a small model. Code can act on it straight away, and the confidence says whether it should.</p></div>
+    </div>
+  </div>
+
+  <div class="blk wid" style="--c:var(--cyan)">
+    <div class="wid-h"><div><h3>Be the triage desk</h3><p class="mute" style="margin:0">Messages arrive at a help desk. A decision model picks the team and says how sure it is. Pick a message, or type your own.</p></div><span class="try">try it</span></div>
+    <div class="row" id="s1Ex" role="group" aria-label="Example messages"></div>
+    <label for="s1In" class="sr">Customer message</label>
+    <textarea id="s1In" rows="2" style="margin-top:12px;min-height:60px"></textarea>
+    <div class="split" style="gap:20px;margin-top:14px">
+      <div>
+        <div class="bars" id="s1Bars" aria-live="polite"></div>
+        <div class="ctl" style="margin-top:16px"><label for="s1Th">Act on its own when at least this sure <output id="s1ThO">80%</output></label><input type="range" id="s1Th" min="50" max="99" step="1" value="80"></div>
+      </div>
+      <div>
+        <div class="final" id="s1Dec" style="margin-top:0"></div>
+        <pre id="s1Json" style="margin-top:12px"><code></code></pre>
+      </div>
+    </div>
+    <p class="mute" style="margin:10px 0 0;font-size:14px">A tiny hand-made model that scores keywords. Real decision models learn their scores from thousands of labelled examples, but they finish the same way: scores, then softmax, then probabilities.</p>
+  </div>
+
+  <div class="blk split rev">
+    <div>
+      <h3>What does "94% sure" really mean?</h3>
+      <p>The model gives every option a raw score, and softmax (the same step as in <a class="xr" href="#generate">chapter 9</a>) turns the scores into probabilities. But a confidence score is only useful if it's honest. A model is <b>well calibrated</b> when its "80% sure" answers turn out right about 80% of the time.</p>
+      <ul class="tick">
+        <li><b>Check it:</b> group your test answers by how sure the model was, and count how many were right in each group. That's the chart.</li>
+        <li><b>Big neural networks are often overconfident:</b> they say 95% and are right far less often.</li>
+        <li><b>A cheap fix:</b> <b>temperature scaling</b>. Fit one number on held-out examples that softens (or sharpens) every score.</li>
+        <li><b>Words are not measurements:</b> an LLM that <i>writes</i> "I'm 90% sure" is producing text, not a probability. Use the real numbers: a classifier's output, or the probabilities of the answer tokens.</li>
+      </ul>
+    </div>
+    <figure class="sk">
+      <svg viewBox="0 0 360 330" role="img" aria-label="Calibration chart. Across: how sure the model said it was, 50 to 100 percent. Up: how often it was right. The dashed diagonal is perfectly honest. Green dots, calibrated, sit on the line. Pink dots, overconfident, fall below it.">
+        <g class="r">
+          <path class="ink" d="M60 20 V 270 H 334"/>
+          <path class="thin dash" d="M60 270 L 330 20"/>
+          <path class="ink sp" d="M87 260 L 141 230 L 195 200 L 249 170 L 303 130"/>
+          <path class="ink sg" d="M87 240 L 141 200 L 195 140 L 249 100 L 303 50"/>
+          <circle class="ink fp" cx="87" cy="260" r="6"/><circle class="ink fp" cx="141" cy="230" r="6"/><circle class="ink fp" cx="195" cy="200" r="6"/><circle class="ink fp" cx="249" cy="170" r="6"/><circle class="ink fp" cx="303" cy="130" r="6"/>
+          <circle class="ink fg" cx="87" cy="240" r="6"/><circle class="ink fg" cx="141" cy="200" r="6"/><circle class="ink fg" cx="195" cy="140" r="6"/><circle class="ink fg" cx="249" cy="100" r="6"/><circle class="ink fg" cx="303" cy="50" r="6"/>
+        </g>
+        <text class="ts" x="60" y="292" text-anchor="middle">50%</text><text class="ts" x="195" y="292" text-anchor="middle">75%</text><text class="ts" x="330" y="292" text-anchor="middle">100%</text>
+        <text class="ts" x="52" y="275" text-anchor="end">50%</text><text class="ts" x="52" y="150" text-anchor="end">75%</text><text class="ts" x="52" y="26" text-anchor="end">100%</text>
+        <text class="ts" x="195" y="322" text-anchor="middle">how sure it said it was</text>
+        <text class="ts" x="16" y="150" text-anchor="middle" transform="rotate(-90 16 150)">how often it was right</text>
+        <text class="ts" x="262" y="28" style="fill:var(--mute)">honest line</text>
+        <text class="ts" x="214" y="88" style="fill:var(--green)">calibrated</text>
+        <text class="ts" x="250" y="196" style="fill:var(--pink)">overconfident</text>
+      </svg>
+      <figcaption>Dots on the dashed line: the confidence tells the truth.</figcaption>
+    </figure>
+  </div>
+
+  <div class="blk">
+    <div>
+      <h3>The cascade: fast first, slow when unsure</h3>
+      <p>The best systems use both kinds of thinking. A quick decision model handles the easy majority, and its confidence decides when to call in System 2: a thinking model, or a person. The threshold is a dial:</p>
+      <ul class="tick">
+        <li><b>Turn it up:</b> fewer mistakes, but more messages go to the slow, pricier lane.</li>
+        <li><b>Turn it down:</b> more is automated, and more is sent to the wrong place.</li>
+        <li><b>Set it from the cost of a mistake.</b> A misrouted email is cheap to fix; a wrongly approved payment is not. Each label can have its own threshold.</li>
+      </ul>
+    </div>
+    <figure class="sk" style="margin-top:18px;max-width:820px"><div class="scroll">
+      <svg viewBox="0 0 680 260" style="min-width:540px" role="img" aria-label="A message goes to a fast decision model. If it is sure, the system acts now. If it is unsure, a thinking model looks carefully; if that is sure, it acts; if it is still unsure or the action is risky, a person decides.">
+        <g class="r">
+          <rect class="ink fy" x="10" y="104" width="104" height="52" rx="10"/>
+          <rect class="ink fc" x="156" y="94" width="156" height="72" rx="12"/>
+          <rect class="ink fg" x="360" y="18" width="150" height="56" rx="12"/>
+          <rect class="ink fv" x="360" y="178" width="150" height="62" rx="12"/>
+          <rect class="ink fp" x="554" y="178" width="116" height="62" rx="12"/>
+          <path class="ink" d="M116 130 H 150" marker-end="url(#ah)"/>
+          <path class="ink" d="M314 112 Q 330 50 354 48" marker-end="url(#ah)"/>
+          <path class="ink" d="M314 150 Q 330 206 354 208" marker-end="url(#ah)"/>
+          <path class="ink" d="M435 176 V 80" marker-end="url(#ah)"/>
+          <path class="ink" d="M512 209 H 548" marker-end="url(#ah)"/>
+        </g>
+        <text class="t" x="62" y="137" text-anchor="middle" style="fill:#1e1b2e">message</text>
+        <text class="tw" x="234" y="126" text-anchor="middle">decision model</text>
+        <text class="ts" x="234" y="152" text-anchor="middle" style="fill:#1e1b2e;font-size:16px">milliseconds</text>
+        <text class="tw" x="435" y="53" text-anchor="middle">act now</text>
+        <text class="tw" x="435" y="206" text-anchor="middle">thinking model</text>
+        <text class="tw" x="435" y="228" text-anchor="middle" style="font-size:16px">seconds</text>
+        <text class="tw" x="612" y="215" text-anchor="middle">a person</text>
+        <text class="ts" x="300" y="58" text-anchor="middle">sure</text>
+        <text class="ts" x="296" y="214" text-anchor="middle">unsure</text>
+        <text class="ts" x="444" y="134">now sure</text>
+        <text class="ts" x="596" y="168" text-anchor="middle" style="font-size:16px">risky or still unsure</text>
+      </svg></div>
+      <figcaption>Most messages take the fast lane. Only the hard ones pay for slow thinking.</figcaption>
+    </figure>
+  </div>
+
+  <div class="blk">
+    <h3>Where decision models hide</h3>
+    <div class="g3">
+      <div class="card" style="--c:var(--green)"><h4>Routers</h4><p>Pick which prompt, tool or model should handle a request: the Router pattern from <a class="xr" href="#agents">chapter 15</a>.</p></div>
+      <div class="card" style="--c:var(--red)"><h4>Safety filters</h4><p>"Is this message harmful?" is checked on every input and output, so it has to be quick.</p></div>
+      <div class="card" style="--c:var(--violet)"><h4>Permission checks</h4><p>Inside a harness (<a class="xr" href="#harness">chapter 17</a>): "is this command safe to run without asking?"</p></div>
+      <div class="card" style="--c:var(--orange)"><h4>Spam &amp; fraud</h4><p>"Spam or not spam", "fraud score 0.97": the classic System 1 jobs, decided millions of times a day.</p></div>
+      <div class="card" style="--c:var(--cyan)"><h4>Search ranking</h4><p>Rerankers give every retrieved chunk a relevance score, so RAG (<a class="xr" href="#rag">chapter 14</a>) keeps only the best.</p></div>
+      <div class="card" style="--c:var(--pink)"><h4>Graders</h4><p>An LLM judge that may only answer "pass" or "fail" when you test your app, with a probability you can set a bar on.</p></div>
+    </div>
+  </div>
+
+  <details class="adv">
+    <summary>Going deeper: building a decision model <span class="lvl a">Advanced</span></summary>
+    <div class="g2">
+      <div>
+        <ol class="steps">
+          <li><b>Pick the labels:</b> a short list that doesn't overlap, plus "other". Write one sentence defining each.</li>
+          <li><b>Collect labelled examples:</b> a few hundred real ones per label. A big model can draft labels; people check them.</li>
+          <li><b>Choose the engine.</b> Either prompt a small LLM, force its answer to your list (structured output with an <code>enum</code>) and read the probabilities of the answer tokens. Or train a small classifier (an encoder model with a softmax layer on top): tiny and very fast, but it needs more examples.</li>
+          <li><b>Measure:</b> accuracy, a confusion matrix (which labels get mixed up) and calibration.</li>
+          <li><b>Set thresholds</b> from the cost of each mistake, and keep watching: when the world changes (a new product, a new scam), the scores drift.</li>
+        </ol>
+      </div>
+      <div>
+        <div class="row" style="justify-content:space-between;margin-bottom:6px"><b>The pattern in code</b><button class="btn sm alt" type="button" data-copy="s1Code">Copy</button></div>
+<pre id="s1Code"><code><span class="c"># 1. A typed answer: one of a fixed list</span>
+LABELS = [<span class="s">"refund"</span>, <span class="s">"bug"</span>, <span class="s">"sales"</span>, <span class="s">"account"</span>, <span class="s">"other"</span>]
+
+<span class="c"># 2. Probabilities, not prose</span>
+scores = label_scores(model, message, LABELS)
+probs  = softmax(scores)               <span class="c"># adds up to 1.0</span>
+team   = max(probs, key=probs.get)
+
+<span class="c"># 3. System 1 or System 2?</span>
+<span class="k">if</span> probs[team] >= THRESHOLD[team]:
+    route(message, team)               <span class="c"># fast lane</span>
+<span class="k">else</span>:
+    escalate(message, probs)           <span class="c"># thinking model or a person</span></code></pre>
+        <p class="mute" style="margin-top:8px;font-size:15px"><code>label_scores</code> stands in for whatever your stack offers: a classifier's output, or the log-probabilities of each label as the model's next token.</p>
+      </div>
+    </div>
+  </details>
 </div>
 </section>
 

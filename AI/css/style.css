@@ -273,6 +273,12 @@ textarea{resize:vertical;min-height:84px}
 .step.act .who{background:color-mix(in srgb,var(--orange) 30%,var(--card))}
 .step.obs .who{background:color-mix(in srgb,var(--cyan) 25%,var(--card))}
 .step.ans .who{background:color-mix(in srgb,var(--green) 30%,var(--card))}
+.step.hn .who{background:color-mix(in srgb,var(--cyan) 28%,var(--card))}
+.step.md .who{background:color-mix(in srgb,var(--violet) 25%,var(--card))}
+.step.hn{border-left-width:7px;border-left-color:var(--cyan)}
+.step.md{border-left-width:7px;border-left-color:var(--violet)}
+#s1Bars .bar{grid-template-columns:112px minmax(0,1fr) 44px}
+#hnCtx .bar{grid-template-columns:150px minmax(0,1fr) 54px}
 .step pre{margin-top:6px;font-size:13px;padding:10px}
 @keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .chunks{display:grid;gap:8px}
@@ -361,6 +367,9 @@ footer p{max-width:700px;margin:8px auto}
 .think{display:grid;grid-template-columns:minmax(0,0.8fr) minmax(0,1.2fr);gap:12px}
 .think .lane{border:2.5px solid var(--ink);border-radius:14px;padding:12px 14px;background:var(--paper)}
 .think h4{font-size:24px}
+/* the agent trace's .step.think must not pick up the thinking-chapter .think grid */
+.step.think{display:none;grid-template-columns:none}
+.step.think.show{display:block}
 .thought{font:600 21px/1.25 Caveat,cursive;margin:0;padding:6px 0;border-bottom:1.5px dashed color-mix(in srgb,var(--ink) 25%,transparent);animation:pop .35s ease-out}
 .final{display:flex;flex-direction:column;gap:2px;margin-top:8px;padding:8px 12px;border:2px solid var(--ink);border-radius:12px}
 .final b{font:400 30px/1.1 "Caveat Brush",cursive}

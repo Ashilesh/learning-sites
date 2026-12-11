@@ -15,11 +15,12 @@ const CH = [
   ['matrix', 'Matrix math', 'i', 'cyan'], ['tokens', 'Tokens', 'b', 'green'], ['embed', 'Embeddings', 'i', 'yellow'], ['transformer', 'Transformers & attention', 'a', 'red'],
   ['generate', 'How an LLM writes', 'b', 'pink'], ['training', 'How LLMs are trained', 'i', 'orange'], ['thinking', 'Thinking models', 'i', 'cyan'], ['senses', 'Pictures, voices & video', 'i', 'red'],
   ['prompting', 'Prompting', 'b', 'violet'], ['rag', 'RAG', 'i', 'cyan'], ['agents', 'Agents', 'i', 'green'], ['mcp', 'Tools, MCP & Skills', 'a', 'yellow'],
+  ['harness', 'The harness', 'i', 'violet'], ['system1', 'Fast decision models', 'i', 'cyan'],
   ['models', 'Choosing & running models', 'i', 'orange'], ['build', 'Building with AI', 'a', 'pink'], ['safety', 'Safety & limits', 'b', 'violet'], ['society', 'AI & society', 'b', 'green'],
   ['finish', 'Quiz, glossary & cheat sheet', 'b', 'orange']
 ];
 const LV = { b: 'Basic', i: 'Intermediate', a: 'Advanced' };
-const PARTS = [['Meet AI', [0, 1, 2], 'pink'], ['Inside the brain', [3, 4], 'violet'], ['How LLMs work', [5, 6, 7, 8, 9, 10], 'cyan'], ['Seeing & talking', [11, 12], 'orange'], ['Building with AI', [13, 14, 15, 16, 17], 'green'], ['Being smart about AI', [18, 19, 20], 'yellow']];
+const PARTS = [['Meet AI', [0, 1, 2], 'pink'], ['Inside the brain', [3, 4], 'violet'], ['How LLMs work', [5, 6, 7, 8, 9, 10], 'cyan'], ['Seeing & talking', [11, 12], 'orange'], ['Building with AI', [13, 14, 15, 16, 17, 18, 19], 'green'], ['Being smart about AI', [20, 21, 22], 'yellow']];
 const onColor = c => c === 'yellow' ? ';--on:#1e1b2e' : '';
 /* chapter badges and "chapter N" links always follow the order in CH */
 safe('numbers', () => {
@@ -466,6 +467,84 @@ safe('agent', () => {
   n = 1; render();
 });
 
+/* ---------- harness: one job, step by step (who does what, what fills the window) ---------- */
+safe('harness', () => {
+  const tr = $('#hnTrace'); if (!tr) return;
+  const WIN = 200000;
+  const PART = { rules: ['Rules (system prompt)', 'violet'], tools: ['Tool list', 'orange'], notes: ['Project notes', 'yellow'], you: ['Your message', 'pink'], model: ["Model's requests", 'violet'], res: ['Tool results', 'cyan'] };
+  /* [who, title, text, code, window additions, counters] who: h = harness, m = model */
+  const S = [
+    ['h', 'Harness: pack the window', 'Before the model sees anything, the harness packs its window: the standing rules, the list of tools, the project\'s notes file and your message.', null, [['rules', 2400], ['tools', 1600], ['notes', 700], ['you', 20]]],
+    ['m', 'Model: ask for a tool', 'I should see the failure before touching anything.', 'run_command({"cmd": "npm test date"})', [['model', 60]]],
+    ['h', 'Harness: check, run, trim', 'Running tests is on the allow list, so no need to ask you. It runs the command in a sandbox and keeps only the useful lines of output (the full log would waste thousands of tokens).', 'FAIL date.test.js\n  expected "12 Dec 2026"\n  received "12 Nov 2026"', [['res', 450]], { tool: 1 }],
+    ['m', 'Model: ask for a tool', 'The month is off by one. Let me read the code.', 'read_file({"path": "src/date.js"})', [['model', 40]]],
+    ['h', 'Harness: run the tool', 'Reading is safe, so it just runs. The file goes into the window.', 'return d.getDate() + " " +\n  MONTHS[d.getMonth() - 1] + " " + d.getFullYear();', [['res', 900]], { tool: 1 }],
+    ['m', 'Model: ask for a tool', 'Found it: getMonth() already counts from 0, so the "- 1" is wrong.', 'edit_file({"path": "src/date.js",\n  "old": "MONTHS[d.getMonth() - 1]",\n  "new": "MONTHS[d.getMonth()]"})', [['model', 80]]],
+    ['h', 'Harness: ask the human first', 'In this setup, changing files needs your OK, so the harness pauses and asks. You click Allow. It makes the edit, then a hook runs the code formatter automatically.', 'Allow edit to src/date.js?   [Allow]  [Deny]', [['res', 30]], { tool: 1, ok: 1 }],
+    ['m', 'Model: check its own work', 'Never claim success without checking. Run the test again.', 'run_command({"cmd": "npm test date"})', [['model', 40]]],
+    ['h', 'Harness: run it', 'Allowed, sandboxed, trimmed, added to the window.', 'PASS date.test.js (3 tests)', [['res', 40]], { tool: 1 }],
+    ['m', 'Model: final answer', 'Fixed! The month was off by one because getMonth() counts from 0. The date test passes now.', null, [['model', 60]]],
+    ['h', 'Harness: stop and log', 'No tool request this time, so the loop ends. The harness shows you the answer and writes the whole run to its log: the numbers on the right.', null, []]
+  ];
+  tr.innerHTML = S.map(([w, who, txt, code]) => `<div class="step ${w === 'h' ? 'hn' : 'md'}"><span class="who">${who}</span>${txt ? `<p style="margin:0">${esc(txt)}</p>` : ''}${code ? `<pre><code>${esc(code)}</code></pre>` : ''}</div>`).join('');
+  let n = 0;
+  const fmt = v => v.toLocaleString('en');
+  function render() {
+    const win = {}; let calls = 0, tools = 0, oks = 0, read = 0, total = 0;
+    S.slice(0, n).forEach(([w, , , , add, c]) => {
+      if (w === 'm') { calls++; read += total; }
+      add.forEach(([k, v]) => { win[k] = (win[k] || 0) + v; total += v; });
+      if (c) { tools += c.tool || 0; oks += c.ok || 0; }
+    });
+    tr.querySelectorAll('.step').forEach((s, i) => s.classList.toggle('show', i < n));
+    const max = Math.max(1, ...Object.values(win));
+    $('#hnCtx').innerHTML = Object.keys(PART).filter(k => win[k]).map(k => `<div class="bar" style="--c:var(--${PART[k][1]})"><span style="font-size:14px">${PART[k][0]}</span><span class="tr"><i style="width:${win[k] / max * 100}%"></i></span><span class="v">${fmt(win[k])}</span></div>`).join('') || '<p class="mute" style="margin:0">Empty. Press Next step.</p>';
+    $('#hnMeter').style.width = Math.max(total ? 1 : 0, total / WIN * 100) + '%';
+    $('#hnCtxTxt').textContent = `${fmt(total)} of ${fmt(WIN)} tokens used. A long job can fill it, and then the harness compacts.`;
+    $('#hnStats').innerHTML = [['Model calls', calls], ['Tool runs', tools], ['Asked you', oks], ['Tokens read in all', fmt(read)]].map(([l, v]) => `<div class="stat"><b>${v}</b><span>${l}</span></div>`).join('');
+    $('#hnCount').textContent = `Step ${n} of ${S.length}`;
+    $('#hnNext').disabled = n >= S.length;
+  }
+  $('#hnNext').addEventListener('click', () => { if (n < S.length) { n++; render(); } });
+  $('#hnReset').addEventListener('click', () => { n = 1; render(); });
+  n = 1; render();
+});
+
+/* ---------- System 1: triage desk (keyword scores -> softmax -> confidence -> act or escalate) ---------- */
+safe('system1', () => {
+  const inp = $('#s1In'); if (!inp) return;
+  const L = [
+    ['refund', 'Refunds', 'pink', [['refund', 3], ['money back', 3], ['charged', 2.5], ['twice', 1.5], ['return', 2], ['cancel', 1.5], ['paid', 1]]],
+    ['bug', 'Bug reports', 'orange', [['crash', 3.5], ['error', 3], ['bug', 3], ['broken', 2], ['freez', 2.5], ['not working', 2.5], ["doesn't work", 2.5], ["don't work", 2.5], ['stuck', 1.5], ['slow', 1.5], ['button', 1], ["can't", 1], ['app', 0.8]]],
+    ['sales', 'Sales', 'green', [['price', 2.5], ['pricing', 1], ['how much', 2.5], ['discount', 2.5], ['upgrade', 2.5], ['quote', 2.5], ['demo', 2.5], ['buy', 2], ['seats', 2], ['plan', 1.5], ['team', 1.5]]],
+    ['account', 'Account help', 'violet', [['password', 3], ['log in', 2.5], ['login', 2.5], ['sign in', 2.5], ['username', 2.5], ['locked', 2.5], ['2fa', 2.5], ['account', 2], ['reset', 1.5], ['email', 1.5]]],
+    ['other', 'Other', 'cyan', [['thank', 1.5], ['feedback', 1.5], ['suggest', 1.5], ['love', 1.5]]]
+  ];
+  const BASE = { other: 1 }, TEMP = 1.6;
+  const EX = [['Charged twice', 'I was charged twice for my order. Can I get a refund?'], ['App crash', 'The app crashes every time I press the save button.'], ['Team plan', 'How much is the team plan? We need 20 seats.'], ["Can't log in", "I can't log in and the reset email never arrived."], ['Mixed up', "My upgrade went through, but the new features don't work and I want my money back."], ['Unclear', 'Hello? Is anyone there? I have a question.']];
+  const exBox = $('#s1Ex'), th = $('#s1Th');
+  exBox.innerHTML = EX.map(([n], i) => `<button class="tog" type="button" data-i="${i}" aria-pressed="${i === 0}">${esc(n)}</button>`).join('');
+  inp.value = EX[0][1];
+  function run() {
+    const t = ' ' + inp.value.toLowerCase().replace(/[’`]/g, "'") + ' ';
+    const raw = L.map(([id, , , kw]) => kw.reduce((a, [k, w]) => a + (t.includes(k) ? w : 0), BASE[id] || 0));
+    const e = raw.map(v => Math.exp(v / TEMP)), sum = e.reduce((a, b) => a + b, 0), p = e.map(v => v / sum);
+    const top = p.indexOf(Math.max(...p)), conf = p[top], need = +th.value / 100, go = conf >= need && L[top][0] !== 'other';
+    $('#s1ThO').textContent = th.value + '%';
+    $('#s1Bars').innerHTML = L.map(([id, name, c], i) => `<div class="bar${i === top ? ' pick' : ''}" style="--c:var(--${c})"><span>${name}</span><span class="tr"><i style="width:${(p[i] * 100).toFixed(1)}%"></i></span><span class="v">${Math.round(p[i] * 100)}%</span></div>`).join('');
+    const d = $('#s1Dec');
+    d.className = 'final ' + (go ? 'good' : 'bad');
+    d.innerHTML = go
+      ? `<b>Send to ${esc(L[top][1])}</b><span>${Math.round(conf * 100)}% sure, and the bar is ${th.value}%. Fast lane: decided in milliseconds.</span>`
+      : `<b>Not sure enough: escalate</b><span>${L[top][0] === 'other' ? 'Best guess is "other", which no team owns.' : `Best guess is ${esc(L[top][1])} at ${Math.round(conf * 100)}%, below the ${th.value}% bar.`} A thinking model or a person reads it carefully. Slower, but only for the hard ones.</span>`;
+    $('#s1Json code').innerHTML = `{ <span class="k">"team"</span>: <span class="s">"${L[top][0]}"</span>,\n  <span class="k">"confidence"</span>: <span class="n">${conf.toFixed(2)}</span>,\n  <span class="k">"action"</span>: <span class="s">"${go ? 'route' : 'escalate'}"</span> }`;
+  }
+  exBox.addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (!b) return; inp.value = EX[+b.dataset.i][1]; exBox.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); run(); });
+  inp.addEventListener('input', () => { exBox.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', 'false')); run(); });
+  th.addEventListener('input', run);
+  run();
+});
+
 /* ---------- decision helper, decisions, checklist ---------- */
 safe('decide', () => {
   const N = {
@@ -699,6 +778,8 @@ safe('quiz', () => {
     ['How does a diffusion model make a picture?', ['It copies a photo it has seen', 'It starts from random noise and removes it step by step', 'It draws one pixel at a time, left to right', 'It asks an artist'], 1, 'Guided by your prompt, it cleans up static a little at each step.'],
     ['RAG helps an AI by…', ['Retraining it every night', 'Finding relevant documents and adding them to the prompt', 'Making it type faster', 'Deleting its old knowledge'], 1, 'Retrieve, augment, generate: an open-book exam.'],
     ['What makes an agent different from a plain chatbot?', ['It has a face', 'It uses tools in a loop to get a job done', 'It never makes mistakes', 'It only answers yes or no'], 1, 'Think → act → observe → repeat, until the goal is reached.'],
+    ['In an AI coding assistant, what does the harness do?', ['It is the model\'s brain', 'It runs the loop: packs the context, runs the tools the model asks for, and checks permissions', 'It trains the model overnight', 'It makes the screen brighter'], 1, 'The model only writes requests. The harness does everything around it.'],
+    ['A fast decision model answers with…', ['A long essay', 'One choice from a fixed list, plus how sure it is', 'A picture', 'Nothing until a person checks'], 1, 'Typed answer + confidence. If it isn\'t sure enough, the job goes to a slower thinker.'],
     ['MCP is best described as…', ['A new AI model', 'A standard plug that connects AI apps to tools and data', 'A type of GPU', 'A programming language'], 1, 'Like USB-C for AI tools: build a server once, use it in any app that speaks MCP.'],
     ['What does 4-bit quantization do to a model?', ['Makes it smarter', 'Shrinks it so it needs less memory, usually with a small quality cost', 'Teaches it new facts', 'Lets it see pictures'], 1, 'Each weight is stored with fewer bits: like a ruler with fewer marks.'],
     ['Why do skills use "progressive disclosure"?', ['To keep the context window free until a skill is needed', 'To hide secrets from users', 'Because skills cost money', 'To make the AI slower'], 0, 'Only names and descriptions load up front; full instructions load when relevant.'],
@@ -751,6 +832,10 @@ safe('glossary', () => {
     ['Speech-to-text', 'Turning spoken audio into written words (transcription).'], ['Text-to-speech', 'Turning written text into a spoken voice.'], ['Latent', 'A small compressed version of an image (or other data) that a model works on instead of raw pixels.'],
     ['CLIP', 'A model trained to match pictures with their captions in one shared embedding space.'], ['Deepfake', 'A realistic fake video, photo or voice of a real person, made with AI.'], ['Open-weight model', 'A model whose weights you can download and run on your own hardware.'],
     ['8B, 70B…', 'Billions of parameters. An 8B model has about 8 billion weights.'], ['Latency', 'How long you wait for a response, e.g. time to the first token.'], ['Prompt caching', 'Reusing work already done on a repeated start of a prompt, to save time and money.'],
+    ['Harness', 'All the code around a model that turns it into a product: it builds the context, runs the loop and the tools, and enforces permissions.'], ['Compaction', 'Summarising the conversation so far so a long task can carry on in a fresh context window.'], ['Context engineering', 'Choosing what goes into the model\'s context window on every turn.'],
+    ['Hook', 'Code a harness runs automatically at a fixed moment, such as before a tool runs or after a file is edited.'], ['Sandbox', 'A walled-off space where code can run without touching the rest of the computer.'], ['Decision model', 'A fast model that picks one answer from a fixed list and gives a confidence for each option.'],
+    ['Classifier', 'A model that sorts inputs into labels, like spam / not spam.'], ['Confidence', 'The probability a model gives its answer. Only useful if it is calibrated.'], ['Calibration', 'How well confidence matches reality: a calibrated model\'s "80% sure" answers are right about 80% of the time.'],
+    ['System 1 / System 2', 'Fast, automatic thinking vs. slow, careful thinking. Decision models are AI\'s System 1; thinking models its System 2.'], ['Threshold', 'The confidence a decision must reach before a system acts on it without asking a slower model or a person.'], ['Router', 'A quick decision that sends each request to the right prompt, tool or model.'],
     ['Watermark', 'A hidden signal in AI-made media that lets software detect where it came from.'], ['EU AI Act', "The European Union's law that sorts AI uses by risk, from banned to lightly regulated."]
   ];
   G.sort((a, b) => a[0].localeCompare(b[0], 'en', { sensitivity: 'base' }));
@@ -777,7 +862,7 @@ safe('progress', () => {
     $$('#toc a').forEach((a, i) => a.classList.toggle('done', !!done[CH[i][0]]));
     $$('#parts a').forEach(a => a.classList.toggle('done', !!done[a.getAttribute('href').slice(1)]));
     const mp = $('#myProg');
-    if (mp) mp.innerHTML = `<div class="meter" aria-hidden="true"><i style="width:${n / total * 100}%"></i></div><span><b>${n} of ${total}</b> chapters done</span>` + (nxt ? `<a class="btn sm" href="#${nxt[0]}">${n ? 'Continue' : 'Start'} with ${CH.indexOf(nxt) + 1} · ${esc(nxt[1])}</a>` : '<span class="ok">All 21 done. You\'re an AI graduate!</span>');
+    if (mp) mp.innerHTML = `<div class="meter" aria-hidden="true"><i style="width:${n / total * 100}%"></i></div><span><b>${n} of ${total}</b> chapters done</span>` + (nxt ? `<a class="btn sm" href="#${nxt[0]}">${n ? 'Continue' : 'Start'} with ${CH.indexOf(nxt) + 1} · ${esc(nxt[1])}</a>` : `<span class="ok">All ${total} done. You're an AI graduate!</span>`);
     const dp = $('#drawerProg'); if (dp) dp.textContent = `${n} / ${total} done`;
   }
   document.addEventListener('click', e => { const b = e.target.closest('.done-btn'); if (!b) return; const id = b.dataset.id; if (done[id]) delete done[id]; else done[id] = true; store.set('ais-done', done); paint(); });

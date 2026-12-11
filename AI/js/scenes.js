@@ -559,8 +559,8 @@ B.trophy = () => {
   [-1, 1].forEach(s => { const h = new T.Mesh(new T.TorusGeometry(0.4, 0.08, 10, 24, Math.PI), toon(C.gold)); outline(h, 0.02); h.position.set(s * 0.95, 1.15, 0); h.rotation.z = s * -Math.PI / 2; r.add(h); });
   r.add(at(cyl(0.14, 0.22, 0.6, C.gold, 0.03), 0, -0.28, 0), at(box(1.3, 0.3, 1.3, C.dark, 0.03), 0, -0.72, 0), at(box(1.6, 0.25, 1.6, C.wood, 0.03), 0, -1.0, 0));
   const star = new T.Mesh(new T.OctahedronGeometry(0.3), glow(C.yellow)); star.position.y = 2.35; r.add(star);
-  const gems = RAIN.concat(RAIN, RAIN).slice(0, 15).map((c, i) => { const m = M(new T.OctahedronGeometry(0.14), c, 0.02); r.add(m); return m; });
-  let score = 0, total = 15;
+  const gems = RAIN.concat(RAIN, RAIN).slice(0, 17).map((c, i) => { const m = M(new T.OctahedronGeometry(0.14), c, 0.02); r.add(m); return m; });
+  let score = 0, total = 17;
   api.trophy.setScore = (n, tot) => { score = n; if (tot) total = tot; };
   if (api.trophy.pending != null) score = api.trophy.pending;
   S.update = t => {
@@ -753,6 +753,116 @@ B.town = () => {
     blinks.forEach((m, i) => { m.visible = Math.sin(t * 6 + i * 1.7) > -0.3; });
     packs.forEach(p => { const u = (t * 0.5 + p.o) % 1; p.m.position.lerpVectors(from, p.e, u); });
     people.forEach((g, i) => { const a = t * 0.25 * (i % 2 ? 1 : -1) + i * 1.05; g.position.set(Math.sin(a) * 2.05, -1.14 + Math.abs(Math.sin(t * 6 + i)) * 0.04, Math.cos(a) * 2.05); g.rotation.y = a + (i % 2 ? Math.PI / 2 : -Math.PI / 2); });
+  };
+  return S;
+};
+
+/* The harness: an LLM brain in a glass jar, held in a frame, wired to the modules around it.
+   The context gauge fills up, then drops when the harness compacts. */
+const glassMat = () => new T.MeshBasicMaterial({ color: 0x9fdcff, transparent: true, opacity: 0.22, depthWrite: false, side: T.DoubleSide });
+B.harness = () => {
+  const S = stageBase({ cam: [0, 3.3, 9.6], look: [0, -0.45, 0], auto: 0.2 }), r = S.root;
+  r.add(at(cyl(3.0, 3.1, 0.25, C.white, 0.04, 48), 0, -1.75, 0));
+  r.add(at(cyl(1.08, 1.12, 0.22, C.dark, 0.03), 0, -1.52, 0));
+  r.add(at(new T.Mesh(new T.CylinderGeometry(0.95, 0.95, 1.9, 32, 1, true), glassMat()), 0, -0.47, 0));
+  [-1.41, 0.47].forEach(y => { const g = new T.Mesh(new T.TorusGeometry(0.96, 0.03, 6, 40), inkFront); g.rotation.x = Math.PI / 2; g.position.y = y; r.add(g); });
+  r.add(at(cyl(1.03, 1.03, 0.18, C.dark, 0.03), 0, 0.57, 0));
+  const brain = sph(0.62, C.violet, 0.04); brain.position.y = -0.5; r.add(brain);
+  [-0.22, 0.22].forEach(x => brain.add(at(new T.Mesh(new T.SphereGeometry(0.1, 12, 10), glow(0xffffff)), x, 0.12, 0.56)));
+  for (let k = 0; k < 4; k++) { const a = k / 4 * Math.PI * 2 + Math.PI / 4; r.add(at(cyl(0.06, 0.06, 2.9, C.yellow, 0.02, 10), Math.cos(a) * 1.45, -0.2, Math.sin(a) * 1.45)); }
+  [-1.3, 1.2].forEach(y => { const g = new T.Mesh(new T.TorusGeometry(1.45, 0.07, 8, 48), toon(C.yellow)); outline(g, 0.02); g.rotation.x = Math.PI / 2; g.position.y = y; r.add(g); });
+  const ml = lab('model', { h: 0.32, bg: pastel(C.violet) }); ml.position.set(0, 0.95, 0); r.add(ml);
+  const hl = lab('harness', { h: 0.34, bg: '#fff1a0' }); hl.position.set(1.55, 1.6, 0); r.add(hl);
+  const mGreen = toon(C.green), mRed = toon(C.red);
+  let fill = null, shackle = null;
+  const mods = [
+    ['tools', 0.75, g => { g.add(at(box(0.8, 0.42, 0.5, C.orange, 0.03), 0, 0.21, 0)); const h = new T.Mesh(new T.TorusGeometry(0.2, 0.05, 8, 16, Math.PI), toon(C.dark)); h.position.y = 0.42; g.add(h); }],
+    ['memory', 0.8, g => { g.add(at(box(0.5, 0.66, 0.14, C.green, 0.03), 0, 0.33, 0)); for (let k = 0; k < 4; k++) { const s = new T.Mesh(new T.TorusGeometry(0.05, 0.015, 6, 12), toon(C.grey)); s.position.set(-0.25, 0.55 - k * 0.14, 0); s.rotation.y = Math.PI / 2; g.add(s); } }],
+    ['rules', 0.85, g => { g.add(at(box(0.56, 0.72, 0.05, C.white, 0.025), 0, 0.36, 0)); [0.58, 0.46, 0.34, 0.22].forEach(y => g.add(at(box(0.38, 0.035, 0.02, C.dark, 0), 0, y, 0.035))); }],
+    ['permissions', 0.85, g => { g.add(at(box(0.55, 0.45, 0.3, C.red, 0.03), 0, 0.22, 0)); shackle = new T.Mesh(new T.TorusGeometry(0.17, 0.055, 8, 18, Math.PI), toon(C.grey)); outline(shackle, 0.015); shackle.position.y = 0.45; g.add(shackle); }],
+    ['context', 1.55, g => {
+      const fg = new T.CylinderGeometry(0.2, 0.2, 1, 20); fg.translate(0, 0.5, 0); fill = new T.Mesh(fg, mGreen); fill.position.y = 0.07; g.add(fill);
+      g.add(at(new T.Mesh(new T.CylinderGeometry(0.27, 0.27, 1.2, 24, 1, true), glassMat()), 0, 0.66, 0));
+      g.add(at(cyl(0.3, 0.3, 0.08, C.dark, 0.02), 0, 0.04, 0), at(cyl(0.3, 0.3, 0.06, C.dark, 0.02), 0, 1.28, 0));
+    }]
+  ];
+  const links = mods.map(([n, top, make], i) => {
+    const a = i / mods.length * Math.PI * 2 + 0.95, x = Math.cos(a) * 2.35, z = Math.sin(a) * 2.35, g = new T.Group();
+    g.position.set(x, -1.62, z); g.rotation.y = Math.PI / 2 - a; make(g); r.add(g);
+    const L = lab(n, { h: 0.28 }); L.position.y = top + 0.32; g.add(L);
+    const dir = new T.Vector3(x, 0, z).normalize(), p0 = dir.clone().multiplyScalar(1.12).setY(-1.6), p2 = dir.clone().multiplyScalar(1.95).setY(-1.6);
+    const curve = new T.CatmullRomCurve3([p0, p0.clone().lerp(p2, 0.5).setY(-1.45), p2]);
+    r.add(new T.Mesh(new T.TubeGeometry(curve, 16, 0.03, 6), inkFront));
+    const req = new T.Mesh(new T.SphereGeometry(0.08, 10, 8), glow(0xffd447)), res = new T.Mesh(new T.SphereGeometry(0.08, 10, 8), glow(0x6de0ff)); r.add(req, res);
+    return { curve, req, res, o: i * 0.29 };
+  });
+  const comp = lab('compact!', { h: 0.3, bg: '#c9f7dc' }); comp.visible = false; r.add(comp);
+  const CYC = 9;
+  S.update = t => {
+    brain.scale.setScalar(1 + Math.sin(t * 2) * 0.035);
+    links.forEach(l => { const u = (t * 0.4 + l.o) % 1; l.req.position.copy(l.curve.getPointAt(u)); l.res.position.copy(l.curve.getPointAt(1 - ((u + 0.5) % 1))); });
+    const c = t % CYC, f = c < 7.6 ? 0.18 + c / 7.6 * 0.95 : 1.13 - (c - 7.6) / 1.4 * 0.85;
+    if (fill) { fill.scale.y = Math.max(0.05, f); fill.material = f > 0.95 ? mRed : mGreen; comp.visible = c > 7.6; comp.position.copy(fill.parent.position).setY(0.6); }
+    if (shackle) shackle.position.y = 0.45 + Math.max(0, Math.sin(t * 1.4)) * 0.12;
+  };
+  return S;
+};
+
+/* System 1: parcels ride a belt through a gate with a confidence dial. Sure ones drop into bins,
+   unsure ones are lifted to a slow thinker (System 2). */
+function dialTex(th) {
+  const c = document.createElement('canvas'); c.width = c.height = 256; const x = c.getContext('2d');
+  const arc = (a, b, col) => { x.beginPath(); x.strokeStyle = col; x.lineWidth = 30; x.arc(128, 140, 92, Math.PI + a * Math.PI, Math.PI + b * Math.PI); x.stroke(); };
+  arc(0, th, '#ef4b4e'); arc(th, 1, '#22c97a');
+  x.beginPath(); x.strokeStyle = '#1e1b2e'; x.lineWidth = 5; x.arc(128, 140, 108, Math.PI, 2 * Math.PI); x.stroke();
+  x.fillStyle = '#1e1b2e'; x.textAlign = 'center'; x.font = '700 44px Caveat, cursive'; x.fillText('how sure?', 128, 214);
+  const t = new T.CanvasTexture(c); t.minFilter = T.LinearFilter; t.generateMipmaps = false; return t;
+}
+B.sorter = () => {
+  const S = stageBase({ cam: [0, 5.6, 10.2], look: [0, -0.8, -0.4], auto: 0, swing: 0.3, yaw: -0.18 }), r = S.root;
+  const X0 = -3.6, XG = 0.6, XB = 3.0, Y = -0.86, TH = 0.8;
+  r.add(at(box(8.2, 0.2, 5.6, C.white, 0.04), -0.2, -1.95, -0.5));
+  r.add(at(box(4.8, 0.24, 1.0, C.dark, 0.03), -1.5, -1.2, 0));
+  [-3.6, 0.6].forEach(x => [-0.35, 0.35].forEach(z => r.add(at(cyl(0.06, 0.06, 0.55, C.grey, 0.015, 8), x, -1.6, z))));
+  const stripes = Array.from({ length: 10 }, (_, k) => { const m = box(0.07, 0.02, 0.9, C.grey, 0); m.position.set(-3.85 + k * 0.48, -1.07, 0); r.add(m); return m; });
+  [-0.62, 0.62].forEach(z => r.add(at(box(0.16, 1.6, 0.16, C.cyan, 0.025), XG, -0.42, z)));
+  r.add(at(box(0.2, 0.22, 1.44, C.cyan, 0.025), XG, 0.46, 0));
+  const disc = cyl(0.56, 0.56, 0.08, C.white, 0.025); disc.rotation.x = Math.PI / 2; disc.position.set(XG, 1.12, 0); r.add(disc);
+  const face = new T.Mesh(new T.PlaneGeometry(1.08, 1.08), new T.MeshBasicMaterial({ map: dialTex(TH), transparent: true })); face.position.set(XG, 1.12, 0.05); r.add(face);
+  const needle = new T.Group(); needle.position.set(XG, 1.16, 0.08); needle.add(at(box(0.05, 0.4, 0.03, C.dark, 0), 0, 0.2, 0), sph(0.06, C.dark, 0)); r.add(needle);
+  const BINS = [['refund', C.pink, -1.4], ['bug', C.orange, 0], ['sales', C.green, 1.4]];
+  BINS.forEach(([n, c, z]) => { r.add(at(box(1.0, 0.6, 1.0, c, 0.03), XB, -1.55, z)); r.add(at(box(0.84, 0.02, 0.84, 0x23263a, 0), XB, -1.24, z)); const L = lab(n, { h: 0.28, bg: pastel(c) }); L.position.set(XB, -0.62, z + 0.25); r.add(L); });
+  const TX = -1.2, TZ = -2.4;
+  r.add(at(cyl(0.45, 0.55, 1.6, C.grey, 0.03), TX, -1.05, TZ));
+  const think = sph(0.5, C.violet, 0.035); think.position.set(TX, 0.3, TZ); r.add(think);
+  [-0.18, 0.18].forEach(x => think.add(at(new T.Mesh(new T.SphereGeometry(0.08, 10, 8), glow(0xffffff)), x, 0.1, 0.46)));
+  const dots = [0, 1, 2].map(() => { const d = new T.Mesh(new T.SphereGeometry(0.07, 8, 6), glow(0xffd447)); r.add(d); return d; });
+  const L2 = lab('System 2: think slowly', { h: 0.3, bg: pastel(C.violet) }); L2.position.set(TX, 1.2, TZ); r.add(L2);
+  const L1 = lab('System 1: fast lane', { h: 0.3, bg: '#c7ecff' }); L1.position.set(-2.2, -0.3, 0.9); r.add(L1);
+  const OUT = [[0, 0.94], [1, 0.88], [-1, 0.42], [2, 0.91], [0, 0.97], [-1, 0.61], [2, 0.85], [1, 0.83]];
+  const CYC = 4.4, N = 4, geo = new T.BoxGeometry(0.4, 0.4, 0.4);
+  const parcels = Array.from({ length: N }, (_, i) => { const mat = new T.MeshToonMaterial({ color: C.wood, gradientMap: gm }), m = M(geo, mat, 0.025); r.add(m); return { m, mat, off: i * CYC / N }; });
+  const gateP = new T.Vector3(XG, Y, 0), tmp = new T.Vector3();
+  const arcTo = (a, b, u, h) => tmp.lerpVectors(a, b, u).setY(a.y + (b.y - a.y) * u + Math.sin(u * Math.PI) * h);
+  let ang = Math.PI / 2;
+  S.update = (t, dt) => {
+    stripes.forEach(s => { s.position.x += dt * 1.875; if (s.position.x > 0.85) s.position.x -= 4.8; });
+    let target = 0;
+    parcels.forEach((p, i) => {
+      const tt = t + p.off, c = tt % CYC, [k, conf] = OUT[(Math.floor(tt / CYC) * N + i) % OUT.length];
+      const dest = k < 0 ? new T.Vector3(TX + 0.6, 0.15, TZ) : new T.Vector3(XB, -1.05, BINS[k][2]);
+      let s = 1;
+      if (c < 2.4) p.m.position.set(X0 + (XG - X0) * c / 2.4, Y, 0);
+      else if (c < 2.9) { p.m.position.copy(gateP); target = conf; }
+      else if (c < 3.8) p.m.position.copy(arcTo(gateP, dest, (c - 2.9) / 0.9, k < 0 ? 0.6 : 1.1));
+      else { p.m.position.copy(dest); s = k < 0 ? Math.max(0, 1 - (c - 3.8) / 0.5) : Math.max(0, 1 - (c - 4.1) / 0.3); }
+      p.m.scale.setScalar(Math.max(0.001, s));
+      p.mat.color.setHex(c < 2.7 ? C.wood : k < 0 ? C.yellow : BINS[k][1]);
+      p.m.rotation.y = c < 2.9 ? 0 : (c - 2.9) * 3;
+    });
+    const want = target ? (0.5 - target) * Math.PI : Math.PI / 2;
+    ang += (want - ang) * Math.min(1, dt * 7); needle.rotation.z = ang;
+    dots.forEach((d, i) => { const a = t * 2.2 + i * 2.1; d.position.set(TX + Math.cos(a) * 0.75, 0.55 + Math.sin(t * 3 + i) * 0.12, TZ + Math.sin(a) * 0.75); });
   };
   return S;
 };

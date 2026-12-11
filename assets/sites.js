@@ -389,13 +389,13 @@ window.SITES = [
     path: "AI/index.html",
     category: "ai",
     topic: "AI",
-    format: "Interactive guide · 21 chapters",
+    format: "Interactive guide · 23 chapters",
     description:
       "How AI really works, from zero to agents, drawn and explained in plain words: how machines learn, neural networks, matrix math, tokens, " +
-      "embeddings, transformers, how LLMs write and are trained, thinking models, prompting, RAG, agents, MCP and skills. A 3D model in every chapter, 20+ toys and a final quiz.",
-    tags: ["ai", "artificial intelligence", "machine learning", "ml", "beginners", "neural networks", "deep learning", "matrix", "linear algebra", "tokens", "tokenizer", "embeddings", "transformers", "attention", "llm", "large language models", "gpt", "claude", "training", "fine-tuning", "rlhf", "reasoning", "thinking models", "multimodal", "diffusion", "prompting", "prompt engineering", "rag", "vector search", "agents", "tools", "mcp", "skills", "inference", "safety", "glossary", "3d"],
+      "embeddings, transformers, how LLMs write and are trained, thinking models, prompting, RAG, agents, MCP and skills, the harness around a model, and fast System 1 decision models. A 3D model in every chapter, 20+ toys and a final quiz.",
+    tags: ["ai", "artificial intelligence", "machine learning", "ml", "beginners", "neural networks", "deep learning", "matrix", "linear algebra", "tokens", "tokenizer", "embeddings", "transformers", "attention", "llm", "large language models", "gpt", "claude", "training", "fine-tuning", "rlhf", "reasoning", "thinking models", "multimodal", "diffusion", "prompting", "prompt engineering", "rag", "vector search", "agents", "tools", "mcp", "skills", "harness", "agent harness", "context engineering", "decision models", "classifier", "confidence", "calibration", "system 1", "router", "inference", "safety", "glossary", "3d"],
     added: "2026-12-06",
-    minutes: 240,
+    minutes: 260,
   },
 
   {
@@ -460,6 +460,24 @@ window.SITES = [
     added: "2026-12-10",
     minutes: 470,
     spine: "Rust",
+  },
+
+  {
+    id: "kafka-sketchbook",
+    title: "The Kafka Sketchbook",
+    path: "kafka/index.html",
+    category: "architecture",
+    topic: "Kafka",
+    format: "Interactive guide · 32 chapters + bonus",
+    description:
+      "Apache Kafka from \"what is it?\" to running it in production, explained so a kid could follow: its architecture in one picture, events, topics, partitions and the log, brokers, replication and KRaft, " +
+      "producers, consumers and consumer groups, offsets, delivery guarantees and exactly-once, schemas, retention and compaction, why it's fast, Connect, Streams, ksqlDB and Flink, " +
+      "how it differs from SQS, RabbitMQ and other queues, event-driven patterns, topic design, reliability, tuning, operations, security, Kubernetes and managed clouds, a real-world " +
+      "food-delivery system, best practices, design trade-offs and broker internals. A 3D model in every chapter, a partition playground, diagrams and runnable examples.",
+    tags: ["kafka", "apache kafka", "kafka architecture", "architecture", "event streaming", "streaming", "events", "messaging", "message queue", "pub/sub", "publish subscribe", "log", "commit log", "topics", "partitions", "offsets", "brokers", "cluster", "replication", "isr", "leader", "kraft", "zookeeper", "controller", "producers", "consumers", "consumer groups", "rebalance", "lag", "acks", "idempotence", "exactly-once", "transactions", "outbox", "schema registry", "avro", "protobuf", "retention", "compaction", "tombstone", "tiered storage", "zero-copy", "kafka connect", "debezium", "cdc", "kafka streams", "ksqldb", "flink", "stream processing", "sqs", "rabbitmq", "pulsar", "kinesis", "event-driven", "microservices", "event sourcing", "cqrs", "saga", "monitoring", "security", "tls", "sasl", "acl", "kubernetes", "strimzi", "msk", "confluent", "best practices", "design decisions", "production", "beginners", "quiz", "glossary", "3d"],
+    added: "2026-12-12",
+    minutes: 420,
+    spine: "Kafka",
   },
 
   // ↓↓↓ ADD NEW SITES HERE ↓↓↓
