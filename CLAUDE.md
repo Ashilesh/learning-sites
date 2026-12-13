@@ -102,6 +102,13 @@ terraform/          The Terraform Sketchbook (single page, hash-routed like data
                     Version facts (Terraform, providers) were checked on 2026-12-13: recheck them when editing. Write {{ch:<chapter-id>}}
                     instead of "chapter N". index.html loads css/js with ?v=N: bump N when you change them.
                     Home link is a dashed .home-link first in .topbar-in.
+firmware/           The Firmware Sketchbook (single page, hash-routed like terraform/: #/ home, #/<chapter-id>; three.js r128 from a
+                    CDN). 56 chapters + 4 bonus pages. Chapters register via FW.add() in js/ch-*.js (parts are FW.PARTS in js/core.js).
+                    js/minimcu.js is a small real C-subset compiler + chip emulator; js/board.js is the virtual board (examples in FW.EX).
+                    Labs are FW.labs.<id> in js/labs.js and labs-2.js; 3D scenes are Kit.register()ed in js/scenes-1/2/3/4.js (scene id =
+                    chapter id, shared builders at the top of scenes-1.js). TOPICS.md is the outline AND the build status: read it first.
+                    Write {{ch:<chapter-id>}} instead of "chapter N". index.html loads css/js with ?v=N: bump N when you change them.
+                    Home link is a dashed .home-link first in .topbar-in.
 <TOPIC>/            ← new sub-sites go in their own top-level folder
 ```
 

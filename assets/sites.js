@@ -536,5 +536,23 @@ window.SITES = [
     spine: "Terraform",
   },
 
+  {
+    id: "firmware-sketchbook",
+    title: "The Firmware Sketchbook",
+    path: "firmware/index.html",
+    category: "iot",
+    topic: "Firmware",
+    format: "Interactive guide · 56 chapters + bonus",
+    description:
+      "Firmware from \"what is that?\" to a million devices in the field, explained so a kid could follow, with a hedgehog who builds a smart night light, a very obedient chip and a watchdog named Rex: " +
+      "bits, the CPU, memory, registers, C and the toolchain, then buttons, sensors, timers, interrupts, UART, I²C, SPI and radio. RTOS, deep sleep, flash, bootloaders and updates over the air. " +
+      "BIOS and UEFI, embedded Linux, security, secure boot, debugging, testing, safety, production, laws and design decisions. " +
+      "A 3D model in every chapter and 23 hands-on labs, including a pretend circuit board that compiles and runs real C code in your browser.",
+    tags: ["firmware", "embedded", "microcontroller", "mcu", "c", "registers", "gpio", "interrupts", "timers", "pwm", "adc", "dma", "uart", "i2c", "spi", "can", "bluetooth", "lora", "toolchain", "linker", "flashing", "debug probe", "jtag", "swd", "rtos", "freertos", "zephyr", "esp-idf", "arduino", "esp32", "stm32", "rust", "micropython", "low power", "battery", "watchdog", "flash memory", "wear levelling", "bootloader", "ota", "updates", "bios", "uefi", "coreboot", "embedded linux", "yocto", "device tree", "security", "secure boot", "debugging", "testing", "misra", "functional safety", "pid", "state machine", "cyber resilience act", "sbom", "design decisions", "best practices", "cheat sheet", "glossary", "playground", "quiz", "beginners", "kids", "3d"],
+    added: "2026-12-13",
+    minutes: 600,
+    spine: "Firmware",
+  },
+
   // ↓↓↓ ADD NEW SITES HERE ↓↓↓
 ];
