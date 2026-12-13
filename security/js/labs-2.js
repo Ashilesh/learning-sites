@@ -215,4 +215,26 @@
       $$("[data-k]", el).forEach((b) => on(b, "click", () => { const r = +b.dataset.k === Q[i][1]; if (r) ok++; $$("[data-k]", el).forEach((z) => (z.disabled = true)); say($(".verdict", el), `${r ? "✅" : "🦉 Olive would say " + O[Q[i][1]][0] + "."} ${Q[i][2]}`, r ? "good" : "warn"); const n = document.createElement("button"); n.type = "button"; n.className = "btn"; n.textContent = "Next ▶"; el.appendChild(n); on(n, "click", () => { i++; show(); }); n.focus({ preventScroll: true }); })); };
     show();
   };
+
+  /* VPN & Tor: who sees what on which route */
+  L.whosees = (el) => {
+    const R = [["plain", "🚶 Nothing"], ["vpn", "🚇 VPN"], ["tor", "🧅 Tor"], ["onion", "🚪 Tor to a .onion"]], s = { r: "plain", https: true, login: false };
+    const eyes = () => { const o = s.r === "onion", what = !s.https && !o, hi = what && s.login, site = ["📰 The website", s.login ? 2 : s.r === "plain" ? 1 : 0, 3, 2];
+      if (s.r === "plain") return [["📶 Café Wi-Fi & provider", 2, 2, what ? 2 : 0], site];
+      if (s.r === "vpn") return [["📶 Café Wi-Fi & provider", 2, 0, 0, "only sees \"uses a VPN\""], ["🚇 VPN company", 2, 2, what ? 2 : 0], site];
+      const t = [["📶 Café Wi-Fi & provider", 2, 0, 0, "only sees \"uses Tor\""], ["🩷 Guard", 2, 0, 0], ["💛 Middle", 0, 0, 0]];
+      return o ? [...t, ["🤝 Meeting point", 0, 0, 0], site] : [...t, ["🩵 Exit", hi ? 2 : 0, 2, what ? 2 : 0], site]; };
+    el.innerHTML = `<p>Alice sits in a café and reads a page. <b>How does it travel?</b></p><div class="row">${R.map(([k, t]) => `<button type="button" class="btn ghost" data-r="${k}">${t}</button>`).join("")}</div><div class="row" style="margin:8px 0"><label style="display:flex;gap:8px;align-items:center;min-height:38px"><input type="checkbox" class="h" checked> 🔒 the site uses HTTPS</label><label style="display:flex;gap:8px;align-items:center;min-height:38px"><input type="checkbox" class="l"> 🙋 Alice logs in with her name</label></div><div class="tb"></div><div class="verdict"></div>`;
+    const cell = (v, w) => `<td class="${["yes", "mid", "no", "mid"][v]}" style="text-align:center">${["🙈<br>no", "👣<br>her address", "👁️<br>yes", "📰<br>itself"][v]}<span class="sr"> ${w}</span></td>`;
+    const draw = () => {
+      $$("[data-r]", el).forEach((b) => { const a = b.dataset.r === s.r; b.className = "btn " + (a ? "green" : "ghost"); b.setAttribute("aria-pressed", a); });
+      const h = $(".h", el); h.disabled = s.r === "onion";
+      const E = eyes(), both = E.filter((e) => e[2] === 2 && e[1] === 2).map((e) => e[0].replace(/^\S+ /, ""));
+      $(".tb", el).innerHTML = `<div class="tbl-wrap"><table class="t" style="min-width:0"><thead><tr><th>Who looks?</th>${["👤 who?", "📍 where?", "📄 what?"].map((h) => `<th style="text-align:center">${h}</th>`).join("")}</tr></thead><tbody>${E.map((e) => `<tr><td><b>${e[0]}</b>${e[4] ? `<br><small>${e[4]}</small>` : ""}</td>${cell(e[1], "who")}${cell(e[2], "where")}${cell(e[3], "what")}</tr>`).join("")}</tbody></table></div>`;
+      const list = both.map((b) => `<b>${b}</b>`).join(" and "), plainText = !s.https && s.r !== "onion";
+      say($(".verdict", el), `${both.length ? `👁️ On the way, ${list} can connect <b>Alice</b> with <b>this site</b>.` : "🎉 On the way, <b>nobody</b> can connect Alice with this site."}${plainText ? " 📬 Without HTTPS the page itself travels like a postcard" + (s.r === "plain" ? "." : " on the last stretch.") : ""}${s.login ? " 🙋 And the website knows her anyway: she told it her name." : ""}${s.r === "onion" ? " 🔒 A .onion connection is always encrypted end to end, so HTTPS isn't needed for that." : ""}`, both.length ? (s.r === "plain" || plainText ? "bad" : "warn") : s.login || plainText ? "warn" : "good");
+    };
+    $$("[data-r]", el).forEach((b) => on(b, "click", () => { s.r = b.dataset.r; draw(); }));
+    on($(".h", el), "change", (e) => { s.https = e.target.checked; draw(); }); on($(".l", el), "change", (e) => { s.login = e.target.checked; draw(); }); draw();
+  };
 })();

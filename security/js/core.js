@@ -21,7 +21,7 @@
     { id: "identity", name: "Identity & access", color: "var(--n-purple)", blurb: "Passwords, MFA, biometrics, passkeys, cookies and JWTs, OAuth, OIDC, digital ID wallets, and who may do what." },
     { id: "attacks", name: "How attacks work", color: "var(--n-red)", blurb: "Phishing, malware, climbing through a network, injection, XSS, bots, SSRF, wireless, memory bugs, side channels, supply chain and AI, and how to stop each." },
     { id: "reverse", name: "Taking things apart", color: "var(--n-orange)", blurb: "Reverse engineering, reading assembly, and hacking for good." },
-    { id: "defend", name: "Defending", color: "var(--n-blue)", blurb: "Networks, devices, phone apps, cloud, power plants and cars, zero trust, data, online tracking, detection and what to do when it goes wrong." },
+    { id: "defend", name: "Defending", color: "var(--n-blue)", blurb: "Networks, devices, phone apps, cloud, power plants and cars, zero trust, data, online tracking, VPN and Tor, detection and what to do when it goes wrong." },
     { id: "build", name: "Building it right", color: "var(--n-green)", blurb: "Secure development, design decisions, payments, best practices, family safety, rules and the famous break-ins." },
     { id: "bonus", name: "Bonus", color: "var(--n-pink)", blurb: "Cheat sheet, glossary, the big quiz and where to go next." },
   ];

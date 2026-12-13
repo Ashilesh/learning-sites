@@ -70,7 +70,7 @@ kafka/              The Kafka Sketchbook (single page, hash-routed like rust/: #
                     Write {{ch:<chapter-id>}} instead of "chapter N". index.html loads css/js with ?v=N: bump N when you change them.
                     Home link is a dashed .home-link first in .topbar-in.
 security/           The Security Sketchbook (single page, hash-routed like rust/ and kafka/: #/ home, #/<chapter-id>; three.js r128 from a
-                    CDN). 58 chapters + 4 bonus pages. Chapters register via SK.add() in js/ch-*.js (file order = chapter order;
+                    CDN). 59 chapters + 4 bonus pages. Chapters register via SK.add() in js/ch-*.js (file order = chapter order;
                     `after: "<id>"` places one behind another of the same part) (js/core.js: router, drawer TOC,
                     highlighter and the HTML helpers SK.comic / flow / seq / sketch / flips / quiz / stepper…); bonus chapters have num: null.
                     Hands-on labs are SK.labs.<id> in js/labs.js and labs-2.js, placed with SK.lab("<id>", title); js/crypt.js has the real SHA-256,
@@ -108,6 +108,28 @@ firmware/           The Firmware Sketchbook (single page, hash-routed like terra
                     Labs are FW.labs.<id> in js/labs.js and labs-2.js; 3D scenes are Kit.register()ed in js/scenes-1/2/3/4.js (scene id =
                     chapter id, shared builders at the top of scenes-1.js). TOPICS.md is the outline AND the build status: read it first.
                     Write {{ch:<chapter-id>}} instead of "chapter N". index.html loads css/js with ?v=N: bump N when you change them.
+                    Home link is a dashed .home-link first in .topbar-in.
+observability/      The Observability Sketchbook, about OpenTelemetry (single page, hash-routed like terraform/: #/ home, #/<chapter-id>;
+                    three.js r128 from a CDN). 43 chapters + 4 bonus pages. Chapters register via OB.add() in js/ch-*.js (file order =
+                    chapter order; parts are OB.PARTS in js/core.js, which also has the router, drawer TOC + search, highlighter and the
+                    HTML helpers); bonus chapters have num: null. OB.trace (js/labs.js) draws clickable trace waterfalls. Hands-on labs are
+                    OB.labs.<id> in js/labs.js and labs-2.js (which also has OB.Ottl, a small OTTL interpreter), placed with
+                    OB.lab("<id>", title, sub). 3D scenes are Kit.register()ed in js/scenes-1/2/3/4.js, scene id = chapter id; shared builders
+                    (Kit.otto, Kit.colly, Kit.svc, Kit.fall, Kit.screen…) are at the top of scenes-1.js; js/world.js is the landscape backdrop.
+                    Use Kit.set(x, width, …) first in a scene: it sets the camera and keeps that width in view on narrow stages.
+                    TOPICS.md is the outline. Version facts (Collector, SDKs, conventions) were checked on 2026-12-13: recheck them when editing.
+                    Write {{ch:<chapter-id>}} instead of "chapter N". index.html loads css/js with ?v=N: bump N when you change them.
+                    Home link is a dashed .home-link first in .topbar-in.
+game-engine/        The Game Engine Sketchbook (single page, hash-routed like terraform/: #/ home, #/<chapter-id>; three.js r128 from a
+                    CDN). 64 chapters + 4 bonus pages. Chapters register via GE.add() in js/ch-*.js (parts are GE.PARTS in js/core.js: "World 1-8").
+                    js/tadpole.js (Tadpole) is a small real 2D game engine; js/play.js is the mini editor around it and the example games are
+                    GE.EX in js/games.js, placed with GE.play("<id>", title, sub). Labs are GE.labs.<id> in js/labs-1.js and labs-2.js, placed
+                    with GE.lab("<id>", title, sub); a lab that embeds a game must look up its own .say with ":scope > .say".
+                    3D scenes are Kit.register()ed in js/scenes-1…5.js, scene id = chapter id; shared builders (Kit.hopps, Kit.mika, Kit.turbo,
+                    Kit.oops, Kit.star, Kit.tv, Kit.arrow…) are at the top of scenes-1.js. Tweens only run once a scene is mounted: start
+                    endless loops with Kit.auto(x, fn). js/world.js is the landscape backdrop. TOPICS.md is the outline.
+                    Version facts (Unreal, Unity, Godot, Bevy) were checked on 2026-12-13: recheck them when editing. Write {{ch:<chapter-id>}}
+                    instead of "chapter N". index.html loads css/js with ?v=N: bump N when you change them.
                     Home link is a dashed .home-link first in .topbar-in.
 <TOPIC>/            ← new sub-sites go in their own top-level folder
 ```

@@ -486,16 +486,16 @@ window.SITES = [
     path: "security/index.html",
     category: "security",
     topic: "Security",
-    format: "Interactive guide · 58 chapters + bonus",
+    format: "Interactive guide · 59 chapters + bonus",
     description:
       "All of security from \"what is it?\" to expert topics, explained so a kid could follow, with a raccoon who wants the cookie jar: the CIA triad, risk and threat modelling, " +
       "ciphers, hashes, public keys, certificates and TLS, zero-knowledge proofs, hidden messages, blockchains, passwords, MFA, biometrics, passkeys, sessions and JWTs, OAuth 2 and OIDC in detail, digital ID wallets, authorization, " +
       "phishing, malware, lateral movement, injection, XSS, bots, SSRF, wireless, memory bugs, side channels, supply chain and AI attacks, reverse engineering and reading assembly, ethical hacking, " +
-      "network, device, phone app, cloud and Kubernetes defence, power plants and cars, zero trust, privacy and online tracking, detection, incident response, secure development, design decisions, payments, best practices, family safety and famous break-ins. " +
-      "A 3D model in every chapter and 44 hands-on labs: crack a program, phish a passkey, break a login form, run a fire drill.",
-    tags: ["security", "information security", "cybersecurity", "beginners", "kids", "cia triad", "risk", "threat modeling", "threat modelling", "stride", "attack tree", "least privilege", "defense in depth", "cryptography", "encryption", "aes", "hashing", "sha-256", "hmac", "merkle tree", "rsa", "diffie-hellman", "elliptic curves", "post-quantum", "digital signatures", "certificates", "pki", "tls", "https", "kms", "key management", "zero-knowledge proofs", "zkp", "zk-snark", "zk-stark", "schnorr", "secret sharing", "homomorphic encryption", "tor", "passwords", "argon2", "mfa", "totp", "passkeys", "webauthn", "fido2", "sessions", "cookies", "jwt", "oauth", "oauth 2.1", "pkce", "oidc", "openid connect", "sso", "saml", "kerberos", "authorization", "rbac", "abac", "rebac", "idor", "phishing", "social engineering", "malware", "ransomware", "sql injection", "xss", "csrf", "cors", "csp", "ssrf", "owasp top 10", "api security", "buffer overflow", "memory safety", "spectre", "side channels", "supply chain", "sbom", "slsa", "prompt injection", "ai security", "reverse engineering", "assembly", "ghidra", "gdb", "malware analysis", "yara", "pentesting", "ethical hacking", "ctf", "bug bounty", "fuzzing", "firewall", "vpn", "ddos", "hardening", "cloud security", "containers", "kubernetes security", "zero trust", "privacy", "gdpr", "siem", "detection", "honeypot", "incident response", "forensics", "backups", "devsecops", "design decisions", "best practices", "compliance", "nist", "iso 27001", "steganography", "watermark", "c2pa", "deepfakes", "blockchain", "smart contracts", "proof of work", "biometrics", "face id", "digital identity", "eudi wallet", "verifiable credentials", "sd-jwt", "wireless", "bluetooth", "nfc", "rfid", "relay attack", "gps spoofing", "active directory", "lateral movement", "bots", "fraud", "rate limiting", "captcha", "mobile app security", "masvs", "ics", "scada", "ot security", "car security", "online tracking", "browser fingerprinting", "osint", "payments", "emv", "pci dss", "luhn", "online safety", "cyberbullying", "parents", "quiz", "glossary", "3d"],
+      "network, device, phone app, cloud and Kubernetes defence, power plants and cars, zero trust, privacy, online tracking, VPN and Tor, detection, incident response, secure development, design decisions, payments, best practices, family safety and famous break-ins. " +
+      "A 3D model in every chapter and 45 hands-on labs: crack a program, phish a passkey, break a login form, run a fire drill.",
+    tags: ["security", "information security", "cybersecurity", "beginners", "kids", "cia triad", "risk", "threat modeling", "threat modelling", "stride", "attack tree", "least privilege", "defense in depth", "cryptography", "encryption", "aes", "hashing", "sha-256", "hmac", "merkle tree", "rsa", "diffie-hellman", "elliptic curves", "post-quantum", "digital signatures", "certificates", "pki", "tls", "https", "kms", "key management", "zero-knowledge proofs", "zkp", "zk-snark", "zk-stark", "schnorr", "secret sharing", "homomorphic encryption", "tor", "onion routing", "dark web", "wireguard", "anonymity", "passwords", "argon2", "mfa", "totp", "passkeys", "webauthn", "fido2", "sessions", "cookies", "jwt", "oauth", "oauth 2.1", "pkce", "oidc", "openid connect", "sso", "saml", "kerberos", "authorization", "rbac", "abac", "rebac", "idor", "phishing", "social engineering", "malware", "ransomware", "sql injection", "xss", "csrf", "cors", "csp", "ssrf", "owasp top 10", "api security", "buffer overflow", "memory safety", "spectre", "side channels", "supply chain", "sbom", "slsa", "prompt injection", "ai security", "reverse engineering", "assembly", "ghidra", "gdb", "malware analysis", "yara", "pentesting", "ethical hacking", "ctf", "bug bounty", "fuzzing", "firewall", "vpn", "ddos", "hardening", "cloud security", "containers", "kubernetes security", "zero trust", "privacy", "gdpr", "siem", "detection", "honeypot", "incident response", "forensics", "backups", "devsecops", "design decisions", "best practices", "compliance", "nist", "iso 27001", "steganography", "watermark", "c2pa", "deepfakes", "blockchain", "smart contracts", "proof of work", "biometrics", "face id", "digital identity", "eudi wallet", "verifiable credentials", "sd-jwt", "wireless", "bluetooth", "nfc", "rfid", "relay attack", "gps spoofing", "active directory", "lateral movement", "bots", "fraud", "rate limiting", "captcha", "mobile app security", "masvs", "ics", "scada", "ot security", "car security", "online tracking", "browser fingerprinting", "osint", "payments", "emv", "pci dss", "luhn", "online safety", "cyberbullying", "parents", "quiz", "glossary", "3d"],
     added: "2026-12-13",
-    minutes: 860,
+    minutes: 880,
     spine: "Security",
   },
 
@@ -552,6 +552,44 @@ window.SITES = [
     added: "2026-12-13",
     minutes: 600,
     spine: "Firmware",
+  },
+
+  {
+    id: "observability-sketchbook",
+    title: "The Observability Sketchbook",
+    path: "observability/index.html",
+    category: "cloud",
+    topic: "Observability",
+    format: "Interactive guide · 43 chapters + bonus",
+    description:
+      "Observability and OpenTelemetry from \"why is it slow?\" to running it in a big team, explained so a kid could follow, with an otter who owns a pizza shop and a walking post office: " +
+      "metrics, logs, traces and profiles, percentiles, the cardinality monster and how to connect them all. " +
+      "Then OpenTelemetry inside out: API and SDK, context propagation, semantic conventions, automatic and manual instrumentation, OTLP, and the Collector with its pipelines, OTTL, sampling and deployment. " +
+      "Dashboards, PromQL, SLOs, alerts, cost, privacy, browsers, serverless, AI apps and a whole project to build yourself. " +
+      "A 3D model in every chapter and 15 hands-on labs, including a detective game and a Collector pipeline builder.",
+    tags: ["observability", "opentelemetry", "otel", "monitoring", "telemetry", "metrics", "logs", "traces", "tracing", "distributed tracing", "spans", "profiles", "profiling", "flame graph", "percentiles", "p95", "p99", "latency", "histogram", "cardinality", "exemplars", "correlation", "api", "sdk", "context propagation", "traceparent", "w3c trace context", "baggage", "attributes", "semantic conventions", "auto-instrumentation", "instrumentation", "ebpf", "operator", "kubernetes", "otlp", "grpc", "collector", "receivers", "processors", "exporters", "ottl", "tail sampling", "sampling", "daemonset", "gateway", "prometheus", "promql", "grafana", "loki", "tempo", "jaeger", "pyroscope", "backends", "dashboards", "red method", "use method", "slo", "sli", "error budget", "burn rate", "alerts", "alerting", "on-call", "sre", "incidents", "cost", "privacy", "gdpr", "pii", "browser", "mobile", "serverless", "ci/cd", "genai", "llm", "kafka", "messaging", "python", "javascript", "go", "java", "docker compose", "devops", "cloud", "design decisions", "best practices", "cheat sheet", "glossary", "playground", "quiz", "beginners", "kids", "3d"],
+    added: "2026-12-13",
+    minutes: 400,
+    spine: "Observability",
+  },
+
+  {
+    id: "game-engine-sketchbook",
+    title: "The Game Engine Sketchbook",
+    path: "game-engine/index.html",
+    category: "graphics",
+    topic: "Game Engines",
+    format: "Interactive guide · 64 chapters + bonus",
+    description:
+      "Game engines from \"what is that?\" to building your own, explained so a kid could follow, with a panda who wants to make a game, a frog who wants to jump and a robot who does all the work: " +
+      "the game loop, delta time, input, objects, ECS, scenes, scripting and state machines, then vectors, cameras, the rendering pipeline, shaders, materials, light, ray tracing and particles. " +
+      "Physics, collisions, jumping, animation, game feel, sound, UI, AI, pathfinding, huge worlds, saving and online play. Editors, assets, memory, threads, speed and debugging. " +
+      "Unity, Unreal, Godot and Bevy side by side, platforms, shipping, design decisions and best practices. " +
+      "A 3D model in every chapter, 32 hands-on labs, and a small real engine in the page: change the code, play the game.",
+    tags: ["game engine", "games", "game development", "gamedev", "unity", "unreal", "godot", "bevy", "gamemaker", "roblox", "scratch", "game loop", "frame", "fps", "delta time", "fixed timestep", "input", "controller", "game objects", "components", "composition", "ecs", "entity component system", "scenes", "prefab", "scripting", "c#", "c++", "gdscript", "blueprints", "events", "state machine", "vectors", "dot product", "matrix", "transforms", "quaternions", "easing", "noise", "procedural generation", "sprites", "tilemap", "parallax", "meshes", "lod", "camera", "culling", "rendering", "rasterization", "shaders", "pbr", "materials", "textures", "lighting", "shadows", "ray tracing", "path tracing", "post-processing", "particles", "draw calls", "instancing", "upscaling", "dlss", "physics", "collision", "hitbox", "quadtree", "rigid body", "joints", "character controller", "coyote time", "platformer", "animation", "skeleton", "inverse kinematics", "game feel", "juice", "audio", "ui", "game ai", "behaviour tree", "pathfinding", "a*", "navmesh", "open world", "streaming", "save games", "multiplayer", "netcode", "prediction", "rollback", "editor", "asset pipeline", "memory", "object pool", "garbage collection", "threads", "job system", "architecture", "performance", "profiler", "debugging", "web games", "mobile", "console", "vr", "steam", "publishing", "anti-cheat", "design decisions", "best practices", "cheat sheet", "glossary", "playground", "quiz", "beginners", "kids", "3d"],
+    added: "2026-12-14",
+    minutes: 540,
+    spine: "Game Engines",
   },
 
   // ↓↓↓ ADD NEW SITES HERE ↓↓↓

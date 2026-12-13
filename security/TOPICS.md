@@ -25,7 +25,7 @@ is the whole field, basic to advanced; it links to those ("go deeper") instead o
   bars, dodont, stepper, quiz, checklist, recap, deeper (links to other books), sketch (inline SVG).
 - `index.html` loads css/js with `?v=N`: bump N when a file changes.
 
-## Chapters (58 + 4 bonus)
+## Chapters (59 + 4 bonus)
 
 ### Part 1 · Welcome: thinking about security
 1. `what` What is security? — asset, threat, vulnerability, exploit, control; security vs safety vs privacy; why "perfect" doesn't exist; what it makes possible. 3D: the cookie jar. 
@@ -86,23 +86,24 @@ is the whole field, basic to advanced; it links to those ("go deeper") instead o
 46. `zerotrust` Zero trust — castle vs hotel, PEP/PDP, signals, device posture, micro-segmentation, continuous checks, service identity, migration. 3D: checks at every door. Lab: policy engine.
 47. `data` Data protection & privacy — classification, minimisation, at rest/in transit/in use, tokenisation, masking, anonymisation vs pseudonymisation, GDPR, DLP, retention, deletion. 3D: data life-cycle belt. Lab: re-identify.
 48. `tracking` Who's following you online? — cookies, pixels, fingerprinting, brokers, OSINT, photo metadata. 3D: the little eyes. Lab: your own fingerprint.
-49. `detect` Detection & monitoring — logs, SIEM, EDR/XDR, SOC, signatures vs behaviour, false positives, honeypots, canary tokens, threat hunting, threat intel, Pyramid of Pain. 3D: watchtower. Lab: find the attacker in the log.
-50. `incident` Incident response & recovery — prepare/detect/contain/eradicate/recover/learn, forensics, chain of custody, 3-2-1-1-0 backups, ransomware, communications. 3D: fire drill. Game: tabletop.
+49. `vpntor` VPN & Tor — what HTTPS/VPN/Tor hide from whom, kinds of VPN, protocols, advert myths, leaks and kill switch, choosing one; circuits, guards, exits, .onion, dark web, how masks fall, bridges, mixnets, Tails. 3D: who knows what? Lab: who sees what.
+50. `detect` Detection & monitoring — logs, SIEM, EDR/XDR, SOC, signatures vs behaviour, false positives, honeypots, canary tokens, threat hunting, threat intel, Pyramid of Pain. 3D: watchtower. Lab: find the attacker in the log.
+51. `incident` Incident response & recovery — prepare/detect/contain/eradicate/recover/learn, forensics, chain of custody, 3-2-1-1-0 backups, ransomware, communications. 3D: fire drill. Game: tabletop.
 
 ### Part 7 · Building it right
-51. `sdlc` Secure development — shift left, threat modelling, code review, SAST/DAST/SCA, secrets scanning, fuzzing, CI/CD hardening, security tests, patch SLAs. 3D: pipeline with gates.
-52. `design` Design decisions, simple → complex — sessions vs tokens, build vs buy auth, where to encrypt, RBAC→ReBAC, monolith vs services, multi-tenant isolation, secrets, secure defaults, ladder of maturity. 3D: balance scale. Decision picker.
-53. `capstone` Build it: a safe photo app — one feature at a time, threats → controls; a click's journey through every defence. 3D: the whole town lights up. Stepper.
-54. `payments` How money stays safe — EMV, tokens, 3 digits, skimmers, webhooks, idempotency, PCI. 3D: beep! Lab: Luhn.
-55. `practices` Best practices for everyone — kids, families, developers, admins, small companies; checklists; myths.
-56. `family` Staying safe together — grooming pattern, sextortion help, bullying, parents, AI chatbots, stalkerware, grandparents. 3D: friendly bunny. Lab: traffic lights.
-57. `governance` Rules, laws & ethics — policies, ISO 27001, SOC 2, NIST CSF 2.0, CIS, PCI DSS, GDPR, NIS2, CRA; audits; compliance ≠ security; metrics; security culture. 3D: ladder/compass.
-58. `stories` Famous break-ins — Morris worm, Stuxnet, Heartbleed, WannaCry, NotPetya, Equifax, Capital One, SolarWinds, Colonial, Log4Shell, MOVEit, xz, npm worm; what each teaches. 3D: museum.
+52. `sdlc` Secure development — shift left, threat modelling, code review, SAST/DAST/SCA, secrets scanning, fuzzing, CI/CD hardening, security tests, patch SLAs. 3D: pipeline with gates.
+53. `design` Design decisions, simple → complex — sessions vs tokens, build vs buy auth, where to encrypt, RBAC→ReBAC, monolith vs services, multi-tenant isolation, secrets, secure defaults, ladder of maturity. 3D: balance scale. Decision picker.
+54. `capstone` Build it: a safe photo app — one feature at a time, threats → controls; a click's journey through every defence. 3D: the whole town lights up. Stepper.
+55. `payments` How money stays safe — EMV, tokens, 3 digits, skimmers, webhooks, idempotency, PCI. 3D: beep! Lab: Luhn.
+56. `practices` Best practices for everyone — kids, families, developers, admins, small companies; checklists; myths.
+57. `family` Staying safe together — grooming pattern, sextortion help, bullying, parents, AI chatbots, stalkerware, grandparents. 3D: friendly bunny. Lab: traffic lights.
+58. `governance` Rules, laws & ethics — policies, ISO 27001, SOC 2, NIST CSF 2.0, CIS, PCI DSS, GDPR, NIS2, CRA; audits; compliance ≠ security; metrics; security culture. 3D: ladder/compass.
+59. `stories` Famous break-ins — Morris worm, Stuxnet, Heartbleed, WannaCry, NotPetya, Equifax, Capital One, SolarWinds, Colonial, Log4Shell, MOVEit, xz, npm worm; what each teaches. 3D: museum.
 
 ### Bonus
 `cheatsheet`, `glossary`, `bigquiz`, `next` (practise legally, careers, certificates, books).
 
 ## Build status
-Finished 2026-12-13: shell, 59 scenes, 44 labs, 58 chapters + 4 bonus pages, linked from the home page.
-The 12 chapters of the second round live in js/ch-more-1.js and ch-more-2.js (placed with `after: "<id>"`), their labs in js/labs-2.js, their scenes in js/scenes-4.js.
+Finished 2026-12-13: shell, 60 scenes, 45 labs, 59 chapters + 4 bonus pages, linked from the home page.
+The 13 chapters of the second round live in js/ch-more-1.js and ch-more-2.js (placed with `after: "<id>"`), their labs in js/labs-2.js, their scenes in js/scenes-4.js.
 To check after a change: every route without console errors, labs react to clicks, 375px has no sideways scroll, light and dark.

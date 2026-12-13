@@ -200,4 +200,27 @@
     x.btn("🦉 Tell someone you trust", async () => { told = true; await Promise.all([P.walk(x, ol, [-2.2, 0, 0.2], 0.8, { ry: 0.6 }), P.walk(x, bo, [-2.2, 0, 1.6], 0.8, { ry: 0.6 })]); x.caption("🦉 \"Thank you for telling me. You did nothing wrong.\" Suddenly Alice isn't alone with it, and the trick <b>stops working</b>."); await Kit.hop(x, al.g, 0.4); await x.wait(1200); await Promise.all([P.walk(x, bo, [-4.8, 0, -0.4], 0.7), P.walk(x, ol, [-3, 0, -1.8], 0.7)]); }, "green");
     x.btn("🚫 Save, block, report", async () => { for (const t of ["📸", "🚫", "📣"]) { const l = x.label(t, { x: 0.4, y: 1.6, z: 1.2, size: 0.8, bg: "none" }); await x.move(l, { x: 2, y: 2.2 }, 0.4, { arc: 0.6 }); Kit.kill(l); } bag.clear(); await x.move(st.g, { x: 7.5 }, 0.6); tag.visible = false; x.caption("📸 Screenshot first (it's evidence), then 🚫 block, then 📣 report. " + (told ? "Done together. 💛" : "And please also tell someone you trust.")); await x.wait(1500); mask.visible = true; tag.visible = true; tag.setText("BunnyMia_11"); st.g.position.x = 4.6; }, "blue");
   });
+
+  /* ================= vpntor: who knows what? ================= */
+  R("vpntor", (x) => {
+    x.cam(0, 5.6, 13.5, 1.5); x.fit = 13.6; Kit.ground(x, 13.8, 5.4);
+    const al = P.alice(x, { x: -5.8, z: 0.8 }), web = P.laptop(x, { x: 5.8, z: 0.4, text: "📰" }); x.label("website", { x: 5.8, y: 1.9, size: 0.28 });
+    const note = (px, y = 3) => { const l = x.label("", { x: px, y, z: -0.8, size: 0.3, bg: "#fffaf0" }); l.visible = false; return { set: (t) => { l.setText(t); l.visible = !!t; } }; };
+    const wifi = P.rack(x, { x: -3.2, z: -0.8, h: 1.1, text: "📶 café & provider", ls: 0.28, color: 0x6b7bb8 }), nW = note(-3.2, 2.1), nS = note(5.8, 2.9);
+    const vpn = P.house(x, { x: 1, z: -0.8, s: 1.15, color: 0xfff1c2, roof: C.gold, text: "🚇 Mr. Tunnel", ls: 0.32 }), nV = note(1, 3.25);
+    const relays = [["🩷 guard", -0.9, C.pink, "#ffc2da"], ["💛 middle", 1.2, C.yellow, "#ffeb8f"], ["🩵 exit", 3.3, C.teal, "#b0f0ec"]].map(([n, px, c, bg]) => ({ px, c, r: P.rack(x, { x: px, z: -0.8, h: 1.1, text: n, bg, ls: 0.28 }), n: note(px, 2.1) }));
+    const tube = x.tube([[-5.2, 0.95, 0.9], [-3, 1.15, 0.9], [0.6, 0.95, 0.5]], 0.42, 0xffd166, { opacity: 0.35, outline: false });
+    const bag = P.bag(); let mode = "";
+    const show = (m) => { mode = m; bag.clear(); vpn.g.visible = m === "vpn"; tube.visible = m === "vpn"; relays.forEach((q) => { q.r.g.visible = m === "tor"; q.n.set(""); }); [nW, nV, nS].forEach((n) => n.set("")); ro.g.visible = false; };
+    const ro = P.rocky(x, { x: 0, z: 2.3, s: 0.85, tag: null });
+    const parcel = (cols) => { const g = bag.add(x.group({ x: -5, y: 1, z: 0.9 })); x.ball(0.18, 0xfffaf0, { parent: g }); const sh = cols.map((c, i) => x.ball(0.32 + i * 0.14, c, { parent: g, opacity: 0.5 })); return { g, sh, peel: async () => { const s = sh.pop(); await x.scaleTo(s, 1.5, 0.2); await x.fade(s, 0, 0.2); } }; };
+    const hop = (p, px, py = 1.5) => x.move(p.g, { x: px, y: py, z: 0.7 }, 0.7, { arc: 0.4 });
+    show("");
+    x.caption("Alice wants to read a page. Who on the way learns <b>who</b> she is (🐰) and <b>where</b> she's going (📰)? Pick a route.");
+    x.btn("🚶 Just go", async () => { show("plain"); const p = parcel([]); await hop(p, -3.2); nW.set("🐰 → 📰"); x.caption("📶 The café and the provider read the address on the envelope: <b>Alice goes to 📰</b>. HTTPS hides only what's inside."); await x.wait(1500); await hop(p, 5.5, 1.2); nS.set("from: 🐰's address"); }, "orange");
+    x.btn("🚇 Through a VPN", async () => { show("vpn"); const p = parcel([0xffd166]); await hop(p, -3.2, 1.2); nW.set("🐰 → 🚇 ?"); x.caption("🚇 The café sees only a tunnel. Where it leads after that: no idea."); await x.wait(1500); await hop(p, 1, 1); await p.peel(); nV.set("🐰 → 📰 !"); x.caption("📓 Mr. Tunnel opens the box and posts the letter. He now knows <b>both</b>: Alice and the site. You have to trust him."); await x.wait(1600); await hop(p, 5.5, 1.2); nS.set("from: 🚇"); }, "yellow");
+    x.btn("🧅 Through Tor", async () => { show("tor"); const p = parcel([C.teal, C.yellow, C.pink]); await hop(p, -3.2); nW.set("🐰 → 🧅 ?"); await x.wait(500); const t = ["🐰 → 💛", "🩷 → 🩵", "💛 → 📰"], c = ["🩷 The guard knows Alice, but not the site.", "💛 The middle knows neither.", "🩵 The exit knows the site, but not Alice."]; for (let i = 0; i < 3; i++) { await hop(p, relays[i].px); await p.peel(); relays[i].n.set(t[i]); x.caption(c[i]); await x.wait(1300); } await hop(p, 5.5, 1.2); nS.set("from: 🩵"); x.caption("🎉 Read the notes: <b>none</b> of them has 🐰 and 📰 on the same line. The knowledge is split."); }, "purple");
+    x.btn("🦝 Rocky wants the notes", async () => { if (!mode) return x.caption("🦝 Nobody has written anything down yet. Pick a route first!"); const px = mode === "plain" ? -3.2 : 1.1; ro.g.visible = true; ro.g.position.set(6.4, 0, 2.3); await P.walk(x, ro, [px, 0, 1.4], 0.9); if (mode === "tor") { await Kit.shake(x, ro.g, 0.08); x.caption("🦝 \"From pink to blue?! What am I supposed to do with that?\" He'd have to watch <b>both ends</b> at once and compare the timing."); } else { await Kit.hop(x, ro.g, 0.4); x.caption(mode === "vpn" ? "😱 <b>One</b> break-in, one court order or one bad boss at the VPN company, and everything is there. Unless it really wrote nothing down." : "😱 One look at the café's router, and he knows where everybody has been."); } }, "pink");
+    void al; void web; void wifi;
+  });
 })();
