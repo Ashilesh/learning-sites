@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Terraform Sketchbook</title>
+<meta name="description" content="A fun, visual sketchbook guide to Terraform, from 'what is it?' to HCL, plan and apply, state, drift, modules, environments, AWS, Azure and Google Cloud examples, secrets, testing, pipelines, design decisions and best practices, with a 3D model in every chapter and a playground that runs real Terraform code in your browser.">
+<script>
+  (function () {
+    try {
+      var t = localStorage.getItem("terraform-theme");
+      if (!t) t = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fira+Code:wght@400;500&family=Nunito:wght@400;700;800&family=Patrick+Hand&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=4">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="rough"><feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="3"/></filter>
+  <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--ink)"/></marker>
+  <marker id="arrA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--accent)"/></marker>
+</svg>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="home-link" href="../index.html">← <span>All explainers</span></a>
+    <a class="logo" href="#/"><span class="ico">🦫</span><span><b>Terraform</b> <span class="long">Sketchbook</span></span></a>
+    <span class="spacer"></span>
+    <button class="icon-btn" id="themeBtn" type="button" aria-label="Toggle night mode"><span id="themeIco">🌙</span><span class="lbl" id="themeLbl">Night</span></button>
+    <button class="icon-btn" id="menuBtn" type="button" aria-label="Open chapters and search"><span>📚</span><span class="lbl">Chapters &amp; search</span></button>
+  </div>
+  <div class="progress" id="progress"></div>
+</header>
+
+<div class="backdrop" id="backdrop"></div>
+<nav class="drawer" id="drawer" aria-label="Chapters">
+  <h3>📚 Chapters <button class="icon-btn" id="closeDrawer" type="button" aria-label="Close">✖</button></h3>
+  <p class="muted" id="doneCount">⭐ 0 chapters done</p>
+  <div class="find"><label class="vh" for="findIn">Search the whole book</label><input id="findIn" type="search" placeholder="🔎 Search the whole book…" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+  <p class="muted find-msg" id="findMsg" aria-live="polite" hidden></p>
+  <ul class="found" id="found" hidden></ul>
+  <ul class="toc" id="toc"></ul>
+</nav>
+
+<main id="app">
+  <noscript><div class="wrap" style="padding:40px 0"><h2>The Terraform Sketchbook</h2><p>This sketchbook needs JavaScript for its chapters, labs and 3D models. Please turn it on and reload.</p></div></noscript>
+</main>
+
+<button class="btn ghost to-top" id="toTop" type="button" aria-label="Back to top">⬆ Top</button>
+<footer class="foot">Drawn with 💜 for curious people of every age. The playground and labs are small toys that run only in your browser: they never touch a real cloud. Terraform and HCP Terraform are trademarks of HashiCorp, an IBM company; AWS, Azure, Google Cloud and other names belong to their owners. This guide is not affiliated with any of them.<br><a href="../index.html">← Back to all explainers</a></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="js/kit.js?v=4"></script>
+<script src="js/world.js?v=4"></script>
+<script src="js/minitf.js?v=4"></script>
+<script src="js/core.js?v=4"></script>
+<script src="js/labs.js?v=4"></script>
+<script src="js/ch-welcome.js?v=4"></script>
+<script src="js/ch-hcl.js?v=4"></script>
+<script src="js/ch-state.js?v=4"></script>
+<script src="js/ch-modules.js?v=4"></script>
+<script src="js/ch-clouds.js?v=4"></script>
+<script src="js/ch-safe.js?v=4"></script>
+<script src="js/ch-pro-1.js?v=4"></script>
+<script src="js/ch-pro-2.js?v=4"></script>
+<script src="js/ch-bonus.js?v=4"></script>
+<script src="js/scenes-1.js?v=4"></script>
+<script src="js/scenes-2.js?v=4"></script>
+<script src="js/scenes-3.js?v=4"></script>
+<script src="js/scenes-4.js?v=4"></script>
+<script>TF.boot();</script>
+</body>
+</html>

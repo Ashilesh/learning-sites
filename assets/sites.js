@@ -518,5 +518,23 @@ window.SITES = [
     spine: "Databases",
   },
 
+  {
+    id: "terraform-sketchbook",
+    title: "The Terraform Sketchbook",
+    path: "terraform/index.html",
+    category: "cloud",
+    topic: "Terraform",
+    format: "Interactive guide · 53 chapters + bonus",
+    description:
+      "Terraform from \"what is that?\" to running it in a big team, explained so a kid could follow, with a beaver who builds and a robot who reads the blueprint: " +
+      "the HCL language, providers, resources, variables, loops and the graph, then plan, apply and the state notebook, with locking, drift, import and moving things without breaking them. " +
+      "Modules, environments and Stacks. Real code for AWS, Azure and Google Cloud, and one whole project built file by file. Secrets, security, policy as code, testing, pipelines, HCP Terraform and OpenTofu, safe changes, speed, cost, common errors, design decisions and best practices. " +
+      "A 3D model in every chapter and 24 hands-on labs, including a playground that plans and applies your Terraform code in a pretend cloud.",
+    tags: ["terraform", "infrastructure as code", "iac", "hcl", "hashicorp", "opentofu", "aws", "azure", "gcp", "google cloud", "multi-cloud", "cloud", "devops", "providers", "resources", "data sources", "variables", "outputs", "locals", "types", "expressions", "functions", "count", "for_each", "dynamic blocks", "dependency graph", "lifecycle", "prevent_destroy", "init", "plan", "apply", "destroy", "state", "remote state", "backend", "state locking", "s3 backend", "drift", "import", "moved", "removed", "refactoring", "modules", "registry", "semantic versioning", "environments", "workspaces", "terragrunt", "stacks", "vpc", "ec2", "s3", "rds", "ecs", "azurerm", "resource group", "cloud run", "kubernetes", "helm", "secrets", "ephemeral", "vault", "oidc", "least privilege", "security", "trivy", "checkov", "tflint", "policy as code", "sentinel", "opa", "terraform test", "testing", "ci/cd", "github actions", "atlantis", "hcp terraform", "terraform cloud", "provisioners", "cloud-init", "packer", "ansible", "blue-green", "zero downtime", "performance", "cost", "finops", "infracost", "troubleshooting", "errors", "design decisions", "best practices", "certification", "cheat sheet", "glossary", "playground", "quiz", "beginners", "kids", "3d"],
+    added: "2026-12-13",
+    minutes: 600,
+    spine: "Terraform",
+  },
+
   // ↓↓↓ ADD NEW SITES HERE ↓↓↓
 ];

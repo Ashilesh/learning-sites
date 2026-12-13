@@ -91,6 +91,17 @@ database/           The Database Sketchbook (single page, hash-routed like rust/
                     The drawer searches the whole book (DB.search in core.js): it indexes every chapter's html() itself, cut at <h3>
                     headings, so new chapters need nothing extra; keep html() free of side effects.
                     index.html loads css/js with ?v=N: bump N when you change them. Home link is a dashed .home-link first in .topbar-in.
+terraform/          The Terraform Sketchbook (single page, hash-routed like database/: #/ home, #/<chapter-id>; three.js r128 from a
+                    CDN). 53 chapters + 4 bonus pages. Chapters register via TF.add() in js/ch-*.js (file order = chapter order; parts are
+                    TF.PARTS in js/core.js, which also has the router, drawer TOC + search, highlighter and the HTML helpers
+                    TF.comic / flow / seq / sketch / flips / quiz / stepper…); bonus chapters have num: null.
+                    js/minitf.js (MiniTF) is a small real HCL parser, evaluator and planner with a pretend cloud: the playground, the
+                    graph and the console labs run on it. Hands-on labs are TF.labs.<id> in js/labs.js, placed with TF.lab("<id>", title, sub).
+                    3D scenes are Kit.register()ed in js/scenes-1/2/3/4.js, scene id = chapter id; shared builders (Kit.thing, Kit.isle,
+                    Kit.terra, Kit.benny…) are at the top of scenes-1.js; js/world.js is the landscape backdrop. TOPICS.md is the outline.
+                    Version facts (Terraform, providers) were checked on 2026-12-13: recheck them when editing. Write {{ch:<chapter-id>}}
+                    instead of "chapter N". index.html loads css/js with ?v=N: bump N when you change them.
+                    Home link is a dashed .home-link first in .topbar-in.
 <TOPIC>/            ← new sub-sites go in their own top-level folder
 ```
 
@@ -145,7 +156,7 @@ never needs a change to `index.html`, `assets/app.js` or `assets/style.css`.
 
 How the bookcase grows: it uses the fewest shelves (up to 4) on which no book shrinks below
 80% of its size, and shelves get shorter as there are more of them. Every book stays visible
-up to about 100 sites on a laptop, 70 in a 720px pane and 38 on a phone. Past that the case
+up to about 85 sites on a laptop, 70 in a 720px pane and 38 on a phone. Past that the case
 scrolls sideways: arrow buttons and an edge fade appear, the caption says to swipe, and a
 search scrolls the first match into view. The top of the page never grows past 4 shelves.
 The list of cards below just gets longer (see "Possible future work").
@@ -171,8 +182,8 @@ Checklist after any home-page change:
 2. Look at 1280px, 720px and 375px wide, in dark and in light (the toggle).
 3. Search "tls": its cards show and the other books fade. `index.html#cat=cloud` selects that
    chip (scrolled into view) and fades the other books.
-4. `index.html?stress=100` at 1280px: 4 shelves, nothing hidden, and the "Stress test" section
-   has its own pastel, not grey. `?stress=60` at 375px: arrows and fade show, the caption says
+4. `index.html?stress=85` at 1280px: 4 shelves, nothing hidden, and the "Stress test" section
+   has its own pastel, not grey. (`?stress=100` scrolls sideways a little: the newer books are thick.) `?stress=60` at 375px: arrows and fade show, the caption says
    to swipe, and the page itself never scrolls sideways.
 5. No errors in the console.
 
