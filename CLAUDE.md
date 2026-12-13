@@ -69,6 +69,28 @@ kafka/              The Kafka Sketchbook (single page, hash-routed like rust/: #
                     a scene opts out with x.world = false or tunes it with x.world = { trees, rx, rz }. TOPICS.md is the outline.
                     Write {{ch:<chapter-id>}} instead of "chapter N". index.html loads css/js with ?v=N: bump N when you change them.
                     Home link is a dashed .home-link first in .topbar-in.
+security/           The Security Sketchbook (single page, hash-routed like rust/ and kafka/: #/ home, #/<chapter-id>; three.js r128 from a
+                    CDN). 58 chapters + 4 bonus pages. Chapters register via SK.add() in js/ch-*.js (file order = chapter order;
+                    `after: "<id>"` places one behind another of the same part) (js/core.js: router, drawer TOC,
+                    highlighter and the HTML helpers SK.comic / flow / seq / sketch / flips / quiz / stepper…); bonus chapters have num: null.
+                    Hands-on labs are SK.labs.<id> in js/labs.js and labs-2.js, placed with SK.lab("<id>", title); js/crypt.js has the real SHA-256,
+                    HMAC, TOTP and modpow they use. 3D scenes are Kit.register()ed in js/scenes-1/2/3/4.js, scene id = chapter id, with
+                    shared props in window.Props (top of scenes-1.js); js/world.js is the landscape backdrop. TOPICS.md is the outline.
+                    Write {{ch:<chapter-id>}} instead of "chapter N" (not inside SK.seq / SK.stepper notes: those aren't expanded).
+                    Quiz options are shuffled on render. index.html loads css/js with ?v=N: bump N when you change them.
+                    Home link is a dashed .home-link first in .topbar-in. (Cybersecurity/ is a different, shorter book.)
+database/           The Database Sketchbook (single page, hash-routed like rust/ and kafka/: #/ home, #/<chapter-id>; three.js r128 from a
+                    CDN). 54 chapters + 3 bonus pages. Chapters register via DB.add() in js/ch-*.js (file order = chapter order inside a part;
+                    parts are DB.PARTS in js/core.js, which also has the router, drawer TOC, highlighter and the HTML helpers
+                    DB.comic / flow / seq / sketch / cells / flips / quiz / stepper…); bonus chapters have num: null.
+                    js/minisql.js is a small real SQL engine (the playground); hands-on labs are in js/labs.js, placed with
+                    DB.lab("<id>", title, sub). 3D scenes are Kit.register()ed in js/scenes-1/2/3/4/5.js, scene id = chapter id; shared
+                    builders (Kit.animal, Kit.db, Kit.row, Kit.blk…) are at the top of scenes-1.js, mascots at the top of scenes-3.js.
+                    Tweens only run once a scene is mounted: set start positions directly. js/world.js is the landscape backdrop.
+                    TOPICS.md is the outline. Write {{ch:<chapter-id>}} instead of "chapter N".
+                    The drawer searches the whole book (DB.search in core.js): it indexes every chapter's html() itself, cut at <h3>
+                    headings, so new chapters need nothing extra; keep html() free of side effects.
+                    index.html loads css/js with ?v=N: bump N when you change them. Home link is a dashed .home-link first in .topbar-in.
 <TOPIC>/            ← new sub-sites go in their own top-level folder
 ```
 
@@ -157,7 +179,7 @@ Checklist after any home-page change:
 ## Existing categories (ids)
 
 security, networking, systems, iot, web, data, ai, cloud, architecture, supply-chain, languages, algorithms, quantum, graphics
-(Only `security`, `networking`, `systems`, `iot`, `web`, `ai`, `cloud`, `architecture`, `supply-chain`, `languages`, `quantum` and `graphics` currently have sites.
+(Only `security`, `networking`, `systems`, `iot`, `web`, `data`, `ai`, `cloud`, `architecture`, `supply-chain`, `languages`, `quantum` and `graphics` currently have sites.
 `architecture` is shown as "System Design"; `iot` as "IoT & Electronics"; `supply-chain` as "Supply Chain & Manufacturing"; `languages` as "Programming Languages".)
 
 ## Theme

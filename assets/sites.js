@@ -480,5 +480,43 @@ window.SITES = [
     spine: "Kafka",
   },
 
+  {
+    id: "security-sketchbook",
+    title: "The Security Sketchbook",
+    path: "security/index.html",
+    category: "security",
+    topic: "Security",
+    format: "Interactive guide · 58 chapters + bonus",
+    description:
+      "All of security from \"what is it?\" to expert topics, explained so a kid could follow, with a raccoon who wants the cookie jar: the CIA triad, risk and threat modelling, " +
+      "ciphers, hashes, public keys, certificates and TLS, zero-knowledge proofs, hidden messages, blockchains, passwords, MFA, biometrics, passkeys, sessions and JWTs, OAuth 2 and OIDC in detail, digital ID wallets, authorization, " +
+      "phishing, malware, lateral movement, injection, XSS, bots, SSRF, wireless, memory bugs, side channels, supply chain and AI attacks, reverse engineering and reading assembly, ethical hacking, " +
+      "network, device, phone app, cloud and Kubernetes defence, power plants and cars, zero trust, privacy and online tracking, detection, incident response, secure development, design decisions, payments, best practices, family safety and famous break-ins. " +
+      "A 3D model in every chapter and 44 hands-on labs: crack a program, phish a passkey, break a login form, run a fire drill.",
+    tags: ["security", "information security", "cybersecurity", "beginners", "kids", "cia triad", "risk", "threat modeling", "threat modelling", "stride", "attack tree", "least privilege", "defense in depth", "cryptography", "encryption", "aes", "hashing", "sha-256", "hmac", "merkle tree", "rsa", "diffie-hellman", "elliptic curves", "post-quantum", "digital signatures", "certificates", "pki", "tls", "https", "kms", "key management", "zero-knowledge proofs", "zkp", "zk-snark", "zk-stark", "schnorr", "secret sharing", "homomorphic encryption", "tor", "passwords", "argon2", "mfa", "totp", "passkeys", "webauthn", "fido2", "sessions", "cookies", "jwt", "oauth", "oauth 2.1", "pkce", "oidc", "openid connect", "sso", "saml", "kerberos", "authorization", "rbac", "abac", "rebac", "idor", "phishing", "social engineering", "malware", "ransomware", "sql injection", "xss", "csrf", "cors", "csp", "ssrf", "owasp top 10", "api security", "buffer overflow", "memory safety", "spectre", "side channels", "supply chain", "sbom", "slsa", "prompt injection", "ai security", "reverse engineering", "assembly", "ghidra", "gdb", "malware analysis", "yara", "pentesting", "ethical hacking", "ctf", "bug bounty", "fuzzing", "firewall", "vpn", "ddos", "hardening", "cloud security", "containers", "kubernetes security", "zero trust", "privacy", "gdpr", "siem", "detection", "honeypot", "incident response", "forensics", "backups", "devsecops", "design decisions", "best practices", "compliance", "nist", "iso 27001", "steganography", "watermark", "c2pa", "deepfakes", "blockchain", "smart contracts", "proof of work", "biometrics", "face id", "digital identity", "eudi wallet", "verifiable credentials", "sd-jwt", "wireless", "bluetooth", "nfc", "rfid", "relay attack", "gps spoofing", "active directory", "lateral movement", "bots", "fraud", "rate limiting", "captcha", "mobile app security", "masvs", "ics", "scada", "ot security", "car security", "online tracking", "browser fingerprinting", "osint", "payments", "emv", "pci dss", "luhn", "online safety", "cyberbullying", "parents", "quiz", "glossary", "3d"],
+    added: "2026-12-13",
+    minutes: 860,
+    spine: "Security",
+  },
+
+  {
+    id: "database-sketchbook",
+    title: "The Database Sketchbook",
+    path: "database/index.html",
+    category: "data",
+    topic: "Databases",
+    format: "Interactive guide · 54 chapters + bonus",
+    description:
+      "Databases from \"what is one?\" to running them at planet scale, explained so a kid could follow, with a squirrel who must find her nuts again: tables, SQL, joins and tidy modelling, " +
+      "then what happens under the hood: pages, indexes, B+trees, LSM trees, the query planner, transactions, isolation, locks, MVCC and the write-ahead log. " +
+      "Growing big with caching, partitioning, sharding, replication, CAP, quorums and consensus. SQL vs NoSQL, with deep dives into PostgreSQL, MongoDB, Aerospike and ScyllaDB inside out, " +
+      "plus MySQL, SQLite, Redis, DynamoDB, graph, search, vector and analytics databases. Data security, encryption and SQL injection, design decisions, estimating size and servers, tuning, migrations, backups, patterns and true stories. " +
+      "A 3D model in every chapter and hands-on labs, including a real SQL playground and a B+tree you grow yourself, plus a recipe to run the real databases on your own computer.",
+    tags: ["database", "databases", "dbms", "sql", "nosql", "relational", "postgres", "postgresql", "mongodb", "aerospike", "scylladb", "scylla", "cassandra", "mysql", "innodb", "sqlite", "redis", "valkey", "dynamodb", "key-value", "document database", "wide-column", "graph database", "neo4j", "time series", "timescaledb", "elasticsearch", "full-text search", "vector database", "pgvector", "embeddings", "rag", "clickhouse", "duckdb", "snowflake", "bigquery", "data warehouse", "data lake", "lakehouse", "olap", "oltp", "etl", "cdc", "tables", "primary key", "foreign key", "joins", "group by", "window functions", "cte", "normalization", "normal forms", "data modelling", "er diagram", "storage engine", "pages", "buffer pool", "index", "indexes", "b-tree", "b+tree", "lsm tree", "sstable", "memtable", "compaction", "bloom filter", "query planner", "explain", "transactions", "acid", "isolation levels", "serializable", "mvcc", "locks", "deadlock", "vacuum", "wal", "write-ahead log", "crash recovery", "scaling", "caching", "partitioning", "sharding", "shard key", "consistent hashing", "replication", "failover", "cap theorem", "pacelc", "quorum", "eventual consistency", "raft", "consensus", "two-phase commit", "saga", "newsql", "cockroachdb", "spanner", "sql injection", "encryption", "row-level security", "least privilege", "gdpr", "uuid", "multi-tenancy", "pagination", "n+1", "performance", "migrations", "backups", "pitr", "rpo", "rto", "outbox", "cqrs", "event sourcing", "capacity planning", "sizing", "docker", "docker compose", "collation", "gossip", "merkle tree", "data quality", "data lineage", "triggers", "stored procedures", "union", "design decisions", "best practices", "sql playground", "beginners", "kids", "quiz", "glossary", "3d"],
+    added: "2026-12-13",
+    minutes: 910,
+    spine: "Databases",
+  },
+
   // ↓↓↓ ADD NEW SITES HERE ↓↓↓
 ];
