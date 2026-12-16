@@ -28,6 +28,7 @@
     tree: '<circle cx="12" cy="4.5" r="2"/><circle cx="6" cy="12" r="2"/><circle cx="18" cy="12" r="2"/><circle cx="3.5" cy="19.5" r="2"/><circle cx="8.5" cy="19.5" r="2"/><path d="M10.6 6l-3.2 4.5M13.4 6l3.2 4.5M5.2 13.8l-1 3.8M6.8 13.8l1 3.8"/>',
     code: '<path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/>',
     prism: '<path d="M12 3L3 19h18z"/><path d="M1 13l7.5-1.5M15.5 10.5L23 8M15.5 10.5L23 12M15.5 10.5L23 16"/>',
+    palette: '<path d="M12 3a9 9 0 1 0 0 18c1.6 0 2.2-1 1.8-2.2-.5-1.5.3-2.8 2-2.8H18a3 3 0 0 0 3-3C21 7 17 3 12 3z"/><circle cx="7.6" cy="11.5" r="1.1"/><circle cx="10.5" cy="7.4" r="1.1"/><circle cx="15.4" cy="8.2" r="1.1"/>',
     atom: '<circle cx="12" cy="12" r="1.8"/><ellipse cx="12" cy="12" rx="9.5" ry="3.8"/><ellipse cx="12" cy="12" rx="9.5" ry="3.8" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9.5" ry="3.8" transform="rotate(-60 12 12)"/>',
     clipboard: '<rect x="5" y="4.5" width="14" height="17" rx="2"/><rect x="9" y="2.5" width="6" height="4" rx="1"/><path d="M8.5 11l1.5 1.5 2.5-2.5M8.5 16.5l1.5 1.5 2.5-2.5M14.5 11.5h2M14.5 17h2"/>',
     blocks: '<rect x="3" y="3" width="7" height="6" rx="1.5"/><rect x="14" y="3" width="7" height="6" rx="1.5"/><rect x="8.5" y="15" width="7" height="6" rx="1.5"/><path d="M6.5 9v3h11V9M12 12v3"/>',

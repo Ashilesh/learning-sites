@@ -48,6 +48,7 @@ window.CATEGORIES = [
   { id: "algorithms", name: "Algorithms & Data Structures", icon: "tree", blurb: "The ideas underneath every fast program." },
   { id: "quantum",    name: "Quantum Computing",       icon: "atom",    blurb: "Qubits, entanglement and the machines being built from them." },
   { id: "graphics",   name: "Graphics & GPUs",         icon: "prism",   blurb: "Shaders, pixels and how the GPU paints every frame." },
+  { id: "design",     name: "Design & UX",             icon: "palette", blurb: "How things feel to use, and how colors work together." },
 ];
 
 /* ---------------------------------------------------------------------
@@ -590,6 +591,25 @@ window.SITES = [
     added: "2026-12-14",
     minutes: 540,
     spine: "Game Engines",
+  },
+
+  {
+    id: "ux-color-sketchbook",
+    title: "The UX & Color Sketchbook",
+    path: "ux-color/index.html",
+    category: "design",
+    topic: "UX & Color",
+    format: "Interactive guide · 61 chapters + bonus",
+    description:
+      "UX and color theory from \"why is this door so annoying?\" to a whole design system, explained so a kid could follow, with a penguin who owns an ice cream shop, a chameleon who knows every color and a very honest elephant: " +
+      "watching people, personas, journeys, how the brain decides, Fitts and Hick, menus, wireframes, layout, Gestalt and type. " +
+      "Then color from the light up: the eye, mixing, the color wheel, HSL, OKLCH and illusions, harmony, 60-30-10, palettes, contrast, color blindness, dark mode, charts and gradients. " +
+      "Buttons, forms, words, motion, mobile, accessibility, testing, A/B tests, dark patterns, design tokens, design decisions and best practices. " +
+      "A 3D model in every chapter and 47 hands-on labs, including a palette maker, a contrast checker and one ugly app to repair.",
+    tags: ["ux", "user experience", "ui", "user interface", "design", "color", "colour", "color theory", "color wheel", "usability", "design thinking", "double diamond", "user research", "interviews", "personas", "journey map", "jobs to be done", "cognitive load", "psychology", "fitts's law", "hick's law", "laws of ux", "nielsen", "heuristics", "norman", "affordance", "information architecture", "card sorting", "navigation", "wireframe", "prototype", "figma", "layout", "grid", "whitespace", "gestalt", "visual hierarchy", "typography", "fonts", "light", "eye", "cones", "rgb", "cmyk", "hsl", "hex", "oklch", "p3", "illusions", "harmony", "complementary", "60-30-10", "emotion", "culture", "palette", "contrast", "wcag", "apca", "color blindness", "dark mode", "data visualization", "charts", "gradients", "brand", "buttons", "forms", "feedback", "ux writing", "microcopy", "motion", "animation", "easing", "icons", "mobile", "touch", "responsive", "patterns", "accessibility", "a11y", "inclusive design", "i18n", "usability testing", "a/b testing", "metrics", "ethics", "dark patterns", "deceptive design", "design system", "design tokens", "handoff", "voice", "ar", "ai", "design decisions", "best practices", "cheat sheet", "glossary", "playground", "quiz", "beginners", "kids", "3d"],
+    added: "2026-12-14",
+    minutes: 514,
+    spine: "UX & Color",
   },
 
   // ↓↓↓ ADD NEW SITES HERE ↓↓↓

@@ -131,6 +131,18 @@ game-engine/        The Game Engine Sketchbook (single page, hash-routed like te
                     Version facts (Unreal, Unity, Godot, Bevy) were checked on 2026-12-13: recheck them when editing. Write {{ch:<chapter-id>}}
                     instead of "chapter N". index.html loads css/js with ?v=N: bump N when you change them.
                     Home link is a dashed .home-link first in .topbar-in.
+ux-color/           The UX & Color Sketchbook (single page, hash-routed like terraform/: #/ home, #/<chapter-id>; three.js r128 from a
+                    CDN). 61 chapters + 5 bonus pages. Chapters register via UX.add() in js/ch-*.js (file order = chapter order; parts are
+                    UX.PARTS in js/core.js, which also has the router, drawer TOC + search and the HTML helpers); bonus chapters have num: null.
+                    Every chapter has its own hue (--h), and css/style.css derives all accent colors from it with oklch().
+                    js/color.js (Hue) is the color library: OKLCH, contrast, color-blind simulation, ramps. Labs are UX.labs.<id> in
+                    js/labs-1/2/3.js, placed with UX.lab("<id>", title, sub). 3D scenes are Kit.register()ed in js/scenes-1…5.js, scene id =
+                    chapter id; shared builders (Kit.pip, Kit.cami, Kit.ella, Kit.phone, Kit.board…) are at the top of scenes-1.js;
+                    js/world.js is the paper landscape (never make its materials `transparent`: they would be drawn over the models).
+                    The bad examples (.ph-scr.bad, before/after) have poor contrast on purpose. TOPICS.md is the outline.
+                    Facts (WCAG, laws, Pantone, tools) were checked on 2026-12-14: recheck them when editing. Write {{ch:<chapter-id>}}
+                    instead of "chapter N". index.html loads css/js with ?v=N: bump N when you change them.
+                    Home link is a dashed .home-link first in the top bar.
 <TOPIC>/            ← new sub-sites go in their own top-level folder
 ```
 
@@ -218,9 +230,9 @@ Checklist after any home-page change:
 
 ## Existing categories (ids)
 
-security, networking, systems, iot, web, data, ai, cloud, architecture, supply-chain, languages, algorithms, quantum, graphics
-(Only `security`, `networking`, `systems`, `iot`, `web`, `data`, `ai`, `cloud`, `architecture`, `supply-chain`, `languages`, `quantum` and `graphics` currently have sites.
-`architecture` is shown as "System Design"; `iot` as "IoT & Electronics"; `supply-chain` as "Supply Chain & Manufacturing"; `languages` as "Programming Languages".)
+security, networking, systems, iot, web, data, ai, cloud, architecture, supply-chain, languages, algorithms, quantum, graphics, design
+(Only `security`, `networking`, `systems`, `iot`, `web`, `data`, `ai`, `cloud`, `architecture`, `supply-chain`, `languages`, `quantum`, `graphics` and `design` currently have sites.
+`architecture` is shown as "System Design"; `iot` as "IoT & Electronics"; `supply-chain` as "Supply Chain & Manufacturing"; `languages` as "Programming Languages"; `design` as "Design & UX".)
 
 ## Theme
 
