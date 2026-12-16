@@ -612,5 +612,23 @@ window.SITES = [
     spine: "UX & Color",
   },
 
+  {
+    id: "pki-sketchbook",
+    title: "The PKI Sketchbook",
+    path: "PKI/index.html",
+    category: "security",
+    topic: "PKI",
+    format: "Interactive guide · 39 chapters + bonus",
+    description:
+      "Certificates and the passport offices behind them, from \"why isn't a secret line enough?\" to running your own authority, explained so a kid could follow, with a pig who owns a bakery, a sleepy tortoise and a fox who'd love to be her: " +
+      "keys and signatures, the chain of trust, every field of an X.509 certificate, PEM and DER, wildcards, CSRs, trust stores, error pages, revocation, Certificate Transparency, " +
+      "ACME and Let's Encrypt, 47-day certificates, CAA, a two-level CA with OpenSSL, key ceremonies, cert-manager, mutual TLS, SPIFFE, code signing, famous disasters, monitoring, post-quantum and Merkle Tree Certificates. " +
+      "A 3D model in every chapter and 23 hands-on labs that make and check real certificates in your browser.",
+    tags: ["pki", "public key infrastructure", "certificates", "certificate", "x.509", "x509", "tls", "ssl", "https", "certificate authority", "ca", "root ca", "intermediate", "chain of trust", "trust store", "digital signatures", "public key", "private key", "pem", "der", "asn.1", "pfx", "pkcs12", "csr", "san", "wildcard", "rsa", "ecdsa", "p-384", "ed25519", "openssl", "let's encrypt", "certbot", "acme", "dns-01", "http-01", "mpic", "caa", "47 days", "lifetimes", "renewal", "revocation", "crl", "ocsp", "crlite", "certificate transparency", "sct", "cross-signing", "key ceremony", "hsm", "shamir", "private ca", "step-ca", "mkcert", "vault", "cert-manager", "kubernetes", "mtls", "mutual tls", "spiffe", "spire", "code signing", "s/mime", "ssh certificates", "matter", "diginotar", "monitoring", "expiry", "key compromise", "post-quantum", "ml-dsa", "merkle tree certificates", "mtc", "nginx", "caddy", "design decisions", "best practices", "cheat sheet", "glossary", "quiz", "beginners", "kids", "3d"],
+    added: "2026-12-17",
+    minutes: 350,
+    spine: "PKI",
+  },
+
   // ↓↓↓ ADD NEW SITES HERE ↓↓↓
 ];

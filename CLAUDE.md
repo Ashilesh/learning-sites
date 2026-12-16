@@ -143,6 +143,16 @@ ux-color/           The UX & Color Sketchbook (single page, hash-routed like ter
                     Facts (WCAG, laws, Pantone, tools) were checked on 2026-12-14: recheck them when editing. Write {{ch:<chapter-id>}}
                     instead of "chapter N". index.html loads css/js with ?v=N: bump N when you change them.
                     Home link is a dashed .home-link first in the top bar.
+PKI/                The PKI Sketchbook, about certificates (single page, hash-routed like terraform/: #/ home, #/<chapter-id>; three.js r128
+                    from a CDN). 39 chapters + 4 bonus pages. Chapters register via PK.add() in js/ch-*.js (file order = chapter order; parts are
+                    PK.PARTS in js/core.js, which also has the router, drawer TOC + search, highlighter and the HTML helpers); bonus chapters have num: null.
+                    js/minica.js (MiniCA) makes, signs, parses and validates REAL X.509 certificates with WebCrypto (which needs localhost or
+                    https; file:// works in most browsers). Labs are PK.labs.<id> in js/labs-1.js and labs-2.js, placed with PK.lab("<id>", title, sub); shared lab
+                    helpers are PK.U. js/props.js has the 3D builders (Kit.penny, Kit.rooty, Kit.cert, Kit.vault, Kit.gate…); the scenes are
+                    Kit.register()ed in js/scenes-1/2/3/4.js, scene id = chapter id, Kit.set(x, width, …) first; js/world.js is the landscape backdrop.
+                    TOPICS.md is the outline. Rules and dates (CA/Browser Forum, Let's Encrypt, Chrome, MTC) were checked on 2026-12-17 and
+                    change often: recheck them when editing. Write {{ch:<chapter-id>}} instead of "chapter N". index.html loads css/js with
+                    ?v=N: bump N when you change them. Home link is a dashed .home-link first in .topbar-in.
 <TOPIC>/            ← new sub-sites go in their own top-level folder
 ```
 
